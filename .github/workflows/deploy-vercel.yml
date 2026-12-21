@@ -62,7 +62,16 @@ jobs:
 
       - name: Deploy
         id: deploy
+        env:
+          APPS_SCRIPT_URL: ${{ secrets.APPS_SCRIPT_URL }}
+          APPS_SCRIPT_TOKEN: ${{ secrets.APPS_SCRIPT_TOKEN }}
+          EMAIL_ADMIN_KEY: ${{ secrets.EMAIL_ADMIN_KEY }}
         run: |
-          url=$(vercel deploy --prebuilt $PROD_FLAG)
+          # Variáveis de runtime da rota /api/emails (opcionais: sem elas a rota responde 503)
+          envs=()
+          for nome in APPS_SCRIPT_URL APPS_SCRIPT_TOKEN EMAIL_ADMIN_KEY; do
+            if [ -n "${!nome}" ]; then envs+=(--env "$nome=${!nome}"); fi
+          done
+          url=$(vercel deploy --prebuilt $PROD_FLAG "${envs[@]}")
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Deploy ($VERCEL_TARGET): $url" >> "$GITHUB_STEP_SUMMARY"
