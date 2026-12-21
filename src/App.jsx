@@ -25,7 +25,6 @@ import {
   CloudIcon,
   DiscordIcon,
   ExternalIcon,
-  GiftIcon,
   InstagramIcon,
   LinkedInIcon,
   MenuIcon,
@@ -168,11 +167,6 @@ function App() {
             <a href="#time" onClick={closeMenu}>Time</a>
             <a href="#certificados" onClick={closeMenu}>Certificados</a>
             <a href="#faq" onClick={closeMenu}>FAQ</a>
-            <ExternalLink className="sc-nav-sorteio" href={CLUB_LINKS.sorteio} onClick={closeMenu}>
-              <GiftIcon />
-              <span>Sorteios</span>
-              <ExternalIcon />
-            </ExternalLink>
             <ExternalLink className="sc-btn sc-btn--primary sc-nav-cta" href={CLUB_LINKS.meetup} onClick={closeMenu}>
               Entrar no Club
             </ExternalLink>
@@ -847,10 +841,6 @@ function App() {
             ))}
             <ExternalLink href={CLUB_LINKS.meetup}>
               <span>Meetup</span>
-              <ExternalIcon />
-            </ExternalLink>
-            <ExternalLink href={CLUB_LINKS.sorteio}>
-              <span>Sorteios</span>
               <ExternalIcon />
             </ExternalLink>
           </div>

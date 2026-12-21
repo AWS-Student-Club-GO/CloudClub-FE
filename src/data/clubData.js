@@ -4,7 +4,6 @@ import aluraLogo from '../assets/Alura.webp'
 import cloudClubLogo from '../assets/CloudClub_Purple.png'
 import fiapLogo from '../assets/Fiap-logo-novo-removebg-preview.png'
 import rocketseatLogo from '../assets/RocketSeat.png'
-import ricardoImg from '../assets/ricardo.png'
 import mariaImg from '../assets/Maria.png'
 import lucasImg from '../assets/Lucas.jpg'
 import allinnyImg from '../assets/Allinny.jpg'
@@ -21,12 +20,11 @@ import galEd1Publico from '../assets/gallery/edicao01-publico.png'
 
 export const CLUB_LINKS = {
   meetup: 'https://www.meetup.com/pt-br/aws-sbg-unifasam-south-american-university-center/',
-  sorteio: 'https://sorteio-student-club.vercel.app/',
   builderCenter: 'https://builder.aws.com/',
   whatsapp: 'https://chat.whatsapp.com/DgJZowP8HH0LmxLgYQT0Pk?mode=gi_t',
   discord: 'https://discord.gg/w7AxM4AbhE',
   linkedin: 'https://www.linkedin.com/company/110336050',
-  instagram: 'https://www.instagram.com/cloudclub.go',
+  instagram: 'https://www.instagram.com/studentclub.go',
   email: 'mailto:cloudclubs.sa@gmail.com',
 }
 
@@ -77,11 +75,11 @@ export const EVENTS = [
     title: 'AWS StudentClub GO #3 | Talks, Coffee Break e Sorteios',
     location: 'Hub Goiás — Goiânia, GO',
     time: '14h às 18h · Presencial',
-    price: 'Evento gratuito (Vagas Limitadas)',
+    price: 'Evento encerrado',
     link: 'https://www.sympla.com.br/evento/aws-student-club-go-3-talks-coffee-break-e-sorteios/3558014',
     ctaLabel: 'Página do evento',
     description:
-      'O AWS StudentClub GO esteve de volta com mais um encontro presencial em Goiânia. Uma tarde de talks com profissionais que atuam em grandes polos de tecnologia, seguida de coffee break e sorteios. Programação: 14h abertura, 14h15 talk com Arthur representando o PagBank e o CEIA, 15h50 nossa segunda talk, 17h20 encerramento e sorteios (presencial), 17h30 coffee break e networking, 18h fim. Para estudantes e profissionais em início de carreira — não é necessário conhecimento prévio.',
+      'Nosso terceiro encontro presencial em Goiânia: uma tarde de talks com profissionais que atuam em grandes polos de tecnologia, com participação de Arthur representando o PagBank e o CEIA, seguida de sorteios, coffee break e muito networking entre estudantes e profissionais em início de carreira.',
     tags: ['#presencial', '#hub-goias', '#talks', '#sorteios'],
   },
   {
@@ -189,22 +187,31 @@ export const MANIFESTO_PILLARS = [
 
 export const TEAM_MEMBERS = [
   {
-    name: 'Ricardo Neres',
+    name: 'Lucas Teófilo',
     role: 'Capitão / Líder',
-    work: 'CEO e DevOps @ Ya3',
-    img: ricardoImg,
-    linkedin: 'https://www.linkedin.com/in/9neres/',
+    work: 'Desenvolvedor @ IndiceMor',
+    img: lucasImg,
+    linkedin: 'https://www.linkedin.com/in/lucas-teófilo-monteiro-finotti-941bb0197',
+    captain: true,
+    accent: 'orange',
+  },
+  {
+    name: 'Janine',
+    role: 'Capitã / Líder',
+    work: 'Engenheira de Software',
+    img: janineImg,
+    linkedin: 'https://www.linkedin.com/in/janine-ferreira-leal-b95339265',
     captain: true,
     accent: 'orange',
   },
   {
     name: 'Maria Paula',
-    role: 'Capitã / Líder',
+    role: 'Co-líder',
     work: 'Cybersegurança @ AIC Soluções',
     img: mariaImg,
     linkedin: 'https://www.linkedin.com/in/mariapaulacr',
-    captain: true,
-    accent: 'orange',
+    captain: false,
+    accent: 'purple',
   },
   {
     name: 'Pedro Cardoso',
@@ -214,24 +221,6 @@ export const TEAM_MEMBERS = [
     linkedin: 'https://www.linkedin.com/in/printf-pedro-c/',
     captain: false,
     accent: 'blue',
-  },
-  {
-    name: 'Jéssica Canuto',
-    role: 'Marketing',
-    work: 'Analista de Suporte @ JM SISTEMAS, BPO & AUDITORIAS',
-    img: 'https://avatars.githubusercontent.com/u/108158611?v=4',
-    linkedin: 'https://www.linkedin.com/in/j%C3%A9ssica-canuto-637a7a263/',
-    captain: false,
-    accent: 'pink',
-  },
-  {
-    name: 'Lucas Téofilo',
-    role: 'Vice-líder',
-    work: 'Desenvolvedor @ IndiceMor',
-    img: lucasImg,
-    linkedin: 'https://www.linkedin.com/in/lucas-teófilo-monteiro-finotti-941bb0197',
-    captain: false,
-    accent: 'purple',
   },
   {
     name: 'Allinny',
@@ -250,15 +239,6 @@ export const TEAM_MEMBERS = [
     linkedin: 'https://www.linkedin.com/in/marco-antonio-oliveira-cavaco-9b3b24325',
     captain: false,
     accent: 'blue',
-  },
-  {
-    name: 'Janine',
-    role: 'Vice-líder',
-    work: 'Engenheira de Software',
-    img: janineImg,
-    linkedin: 'https://www.linkedin.com/in/janine-ferreira-leal-b95339265',
-    captain: false,
-    accent: 'purple',
   },
   {
     name: 'João Silva',

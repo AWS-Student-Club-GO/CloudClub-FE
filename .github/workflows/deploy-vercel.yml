@@ -1,0 +1,77 @@
+name: Deploy na Vercel
+
+# main    -> produção
+# homolog -> preview (homologação)
+on:
+  push:
+    branches: [main, homolog]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/homolog'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'production' || 'homolog' }}
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TARGET: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
+      PROD_FLAG: ${{ github.ref == 'refs/heads/main' && '--prod' || '' }}
+    steps:
+      - name: Conferir secrets
+        run: |
+          faltando=0
+          for nome in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            if [ -z "${!nome}" ]; then
+              echo "::error::Secret $nome não configurado em Settings > Secrets and variables > Actions"
+              faltando=1
+            fi
+          done
+          exit $faltando
+
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      - name: Instalar Vercel CLI
+        run: npm install --global vercel@69.6.1
+
+      - name: Baixar configuração do projeto
+        run: vercel pull --yes --environment="$VERCEL_TARGET"
+
+      - name: Build
+        run: vercel build $PROD_FLAG
+
+      - name: Deploy
+        id: deploy
+        env:
+          APPS_SCRIPT_URL: ${{ secrets.APPS_SCRIPT_URL }}
+          APPS_SCRIPT_TOKEN: ${{ secrets.APPS_SCRIPT_TOKEN }}
+          EMAIL_ADMIN_KEY: ${{ secrets.EMAIL_ADMIN_KEY }}
+        run: |
+          # Variáveis de runtime da rota /api/emails (opcionais: sem elas a rota responde 503)
+          envs=()
+          for nome in APPS_SCRIPT_URL APPS_SCRIPT_TOKEN EMAIL_ADMIN_KEY; do
+            if [ -n "${!nome}" ]; then envs+=(--env "$nome=${!nome}"); fi
+          done
+          url=$(vercel deploy --prebuilt $PROD_FLAG "${envs[@]}")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deploy ($VERCEL_TARGET): $url" >> "$GITHUB_STEP_SUMMARY"
