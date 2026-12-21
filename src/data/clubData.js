@@ -264,13 +264,11 @@ export const PHOTO_ALBUMS = [
   {
     edition: 'EDIÇÃO_02',
     label: 'Álbum completo — Edição #2',
-    count: '85 fotos e vídeos',
     href: 'https://photos.app.goo.gl/3UZasMbJAoYHwGMDA',
   },
   {
     edition: 'EDIÇÃO_01',
     label: 'Álbum completo — Edição #1',
-    count: '36 fotos e vídeos',
     href: 'https://photos.app.goo.gl/PVjKnB2p2dxw3dGx9',
   },
 ]
@@ -282,7 +280,7 @@ export const GALLERY_PHOTOS = [
     editionLabel: 'EDIÇÃO_02',
     accent: 'blue',
     src: galEd2Auditorio,
-    title: 'Auditório principal lotado',
+    title: 'Auditório lotado',
     caption: 'Foto oficial com a comunidade reunida no Hub Goiás durante a Edição #2.',
   },
   {
@@ -291,7 +289,7 @@ export const GALLERY_PHOTOS = [
     editionLabel: 'EDIÇÃO_02',
     accent: 'purple',
     src: galEd2Palestra,
-    title: 'Talks no palco principal',
+    title: 'Talks: Técnicas sobre AWS, Nuvem e Carreira',
     caption: 'Palestras técnicas sobre AWS, nuvem e carreira com profissionais da área.',
   },
   {
@@ -327,7 +325,7 @@ export const GALLERY_PHOTOS = [
     editionLabel: 'EDIÇÃO_01',
     accent: 'blue',
     src: galEd1Publico,
-    title: 'Casa cheia no Hub Goiás',
+    title: 'Casa sempre cheia',
     caption: 'Estudantes e profissionais acompanhando as palestras no miniauditório.',
   },
 ]

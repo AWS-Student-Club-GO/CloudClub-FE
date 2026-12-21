@@ -980,12 +980,6 @@
   font-size: 13px;
 }
 
-.sc-album-count {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
 /* Lightbox Modal */
 .sc-lightbox {
   width: min(100%, 920px);

@@ -204,7 +204,7 @@ function App() {
           <div className="sc-container sc-hero-grid">
             <div className="sc-hero-copy">
               <div className="sc-hero-badges">
-                <span className="sc-badge sc-badge--orange">AWS StudentClub</span>
+                <span className="sc-badge sc-badge--orange">AWS Student Builder Group</span>
                 <span className="sc-badge sc-badge--grey">Goiás + Online</span>
               </div>
 
@@ -549,7 +549,6 @@ function App() {
                 {PHOTO_ALBUMS.map((album) => (
                   <ExternalLink className="sc-btn sc-btn--outline sc-album-btn" href={album.href} key={album.edition}>
                     <span>{album.label}</span>
-                    <span className="sc-album-count">({album.count})</span>
                     <ExternalIcon />
                   </ExternalLink>
                 ))}
@@ -660,8 +659,8 @@ function App() {
                     <div className="sc-member-footer">
                       {member.linkedin ? (
                         <ExternalLink className="sc-follow-link" href={member.linkedin}>
+                          <LinkedInIcon />
                           <span>LinkedIn</span>
-                          <ExternalIcon />
                         </ExternalLink>
                       ) : (
                         <span className="sc-follow-muted">Perfil em breve</span>
