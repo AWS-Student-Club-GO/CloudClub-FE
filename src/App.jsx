@@ -21,6 +21,7 @@ import {
   ClockIcon,
   CloseIcon,
   CloudIcon,
+  DiscordIcon,
   ExternalIcon,
   GiftIcon,
   MenuIcon,
@@ -31,6 +32,7 @@ import {
   TerminalIcon,
   TicketIcon,
   UsersIcon,
+  WhatsAppIcon,
 } from './components/Icons'
 import './App.css'
 
@@ -221,7 +223,7 @@ function App() {
 
               <div className="sc-tags" aria-label="Tópicos">
                 {HERO_TOPICS.map((tag) => (
-                  <span className={`sc-tag sc-tag--${tag.accent}`} key={tag.label}>
+                  <span className="sc-tag sc-tag--neutral" key={tag.label}>
                     {tag.label}
                   </span>
                 ))}
@@ -262,7 +264,7 @@ function App() {
         <section className="sc-partners" aria-label="Parceiros e apoiadores">
           <div className="sc-container">
             <div className="sc-partners-head">
-              <span className="sc-kicker sc-kicker--blue">Apoio &amp; Ecossistema</span>
+              <span className="sc-kicker sc-kicker--purple">Apoio &amp; Ecossistema</span>
               <span className="sc-mono-muted">Parceiros da comunidade</span>
             </div>
             <div className="sc-partners-grid">
@@ -608,18 +610,18 @@ function App() {
                 <div className="sc-panel-actions">
                   <ExternalLink className="sc-btn sc-btn--primary" href={CLUB_LINKS.whatsapp}>
                     <span>Entrar no WhatsApp</span>
-                    <ArrowRightIcon />
+                    <WhatsAppIcon />
                   </ExternalLink>
                   <ExternalLink className="sc-btn sc-btn--outline" href={CLUB_LINKS.discord}>
                     <span>Entrar no Discord</span>
-                    <ExternalIcon />
+                    <DiscordIcon />
                   </ExternalLink>
                 </div>
 
-                <div className="sc-panel-meta">
-                  <span className="sc-meta-orange">#goias</span>
-                  <span className="sc-meta-purple">#student-builders</span>
-                  <span className="sc-meta-pink">#aws-community</span>
+                <div className="sc-panel-meta sc-panel-meta--purple">
+                  <span>#goias</span>
+                  <span>#student-builders</span>
+                  <span>#aws-community</span>
                 </div>
               </div>
             </div>
@@ -632,7 +634,7 @@ function App() {
         <section id="faq" className="sc-section sc-section--alt">
           <div className="sc-container sc-faq-container">
             <div className="sc-journey-header">
-              <span className="sc-kicker sc-kicker--pink">Sem letras miúdas</span>
+              <span className="sc-kicker sc-kicker--purple">Sem letras miúdas</span>
               <h2 className="sc-section-title">Perguntas frequentes.</h2>
             </div>
 
@@ -641,9 +643,7 @@ function App() {
                 const isOpen = openFaq === index
                 return (
                   <article
-                    className={`sc-faq-item sc-faq-item--${faq.accent} ${
-                      isOpen ? 'sc-faq-item--open' : ''
-                    }`}
+                    className={`sc-faq-item ${isOpen ? 'sc-faq-item--open' : ''}`}
                     key={faq.question}
                   >
                     <button

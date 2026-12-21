@@ -291,6 +291,11 @@
   transition: border-color 140ms ease, color 140ms ease;
 }
 
+.sc-tag--neutral {
+  border-color: var(--border-grid);
+  color: var(--text-primary);
+}
+
 .sc-tag--orange { border-color: color-mix(in srgb, var(--bc-orange) 45%, var(--border-grid)); color: var(--bc-orange); }
 .sc-tag--green { border-color: color-mix(in srgb, var(--bc-green) 45%, var(--border-grid)); color: var(--bc-green); }
 .sc-tag--blue { border-color: color-mix(in srgb, var(--bc-blue) 45%, var(--border-grid)); color: var(--bc-blue); }
@@ -363,16 +368,10 @@
   display: block;
 }
 
-.sc-keyword {
-  color: var(--bc-purple);
-}
-
-.sc-punct {
-  color: var(--bc-orange);
-}
-
+.sc-keyword,
+.sc-punct,
 .sc-fn-parens {
-  color: var(--bc-blue);
+  color: var(--bc-purple);
 }
 
 .sc-hero-lead {
@@ -1171,9 +1170,9 @@ a.sc-cert-item:hover {
   font-size: 12px;
 }
 
-.sc-meta-orange { color: var(--bc-orange); }
-.sc-meta-purple { color: var(--bc-purple); }
-.sc-meta-pink { color: var(--bc-pink); }
+.sc-panel-meta--purple {
+  color: var(--bc-purple);
+}
 
 /* --------------------------------------------------------------------------
    FAQ Accordion — 5-Color Mosaic Spectrum Indexes
@@ -1200,13 +1199,8 @@ a.sc-cert-item:hover {
 
 .sc-faq-item--open {
   background-color: var(--bg-elevated);
+  border-left-color: var(--bc-purple);
 }
-
-.sc-faq-item--orange.sc-faq-item--open { border-left-color: var(--bc-orange); }
-.sc-faq-item--green.sc-faq-item--open { border-left-color: var(--bc-green); }
-.sc-faq-item--blue.sc-faq-item--open { border-left-color: var(--bc-blue); }
-.sc-faq-item--purple.sc-faq-item--open { border-left-color: var(--bc-purple); }
-.sc-faq-item--pink.sc-faq-item--open { border-left-color: var(--bc-pink); }
 
 .sc-faq-trigger {
   display: grid;
@@ -1227,13 +1221,8 @@ a.sc-cert-item:hover {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
+  color: var(--bc-purple);
 }
-
-.sc-faq-item--orange .sc-faq-index { color: var(--bc-orange); }
-.sc-faq-item--green .sc-faq-index { color: var(--bc-green); }
-.sc-faq-item--blue .sc-faq-index { color: var(--bc-blue); }
-.sc-faq-item--purple .sc-faq-index { color: var(--bc-purple); }
-.sc-faq-item--pink .sc-faq-index { color: var(--bc-pink); }
 
 .sc-faq-question {
   font-size: 16px;
