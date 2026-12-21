@@ -1,42 +1,231 @@
-:root {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  color: #0a0a0a;
-  background: #f4f4f0;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  --paper: #f4f4f0;
-  --white: #ffffff;
-  --ink: #0a0a0a;
-  --purple: #9147ff;
-  --purple-dark: #3f147d;
-  --mint: #69d47a;
-  --yellow: #f8d447;
-  --pink: #dc4d9b;
-  --blue: #55ace0;
-  --red: #dc4a45;
-  --line: 4px solid var(--ink);
-  --shadow: 8px 8px 0 var(--ink);
-  --display: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+/* ==========================================================================
+   AWS StudentClub GO — AWS Builder Center (One Theme / Kernel) Design Tokens
+   Reference: https://builder.aws.com/ + Official 5x5 Builder Center Mosaic
+   ========================================================================== */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Typography */
+  --font-sans: 'Ember Modern Text UI', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'Ember Modern Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Core Surfaces */
+  --bg-main: #080808;
+  --bg-surface: #080808;
+  --bg-elevated: #121212;
+  --bg-hover: #1a1a1a;
+  --bg-active: #242424;
+  --bg-subtle: #0d0d0c;
+  --bg-dropdown: #161512;
+
+  /* Text Hierarchy */
+  --text-primary: #f9f9f9;
+  --text-heading: #f5f5f5;
+  --text-secondary: #e1e1e1;
+  --text-muted: #b7b7b7;
+  --text-subtle: #868279;
+  --text-disabled: #6b6b6b;
+
+  /* Borders & Hairlines (1px structural grid) */
+  --border-grid: #333333;
+  --border-default: #5f5f5f;
+  --border-subtle: #222222;
+  --border-interactive: #6f6b63;
+
+  /* Official 5-Color AWS Builder Center Mosaic Palette */
+  --bc-solid-orange: #ff6200;
+  --bc-solid-green: #6ee750;
+  --bc-solid-blue: #0578ff;
+  --bc-solid-purple: #b052ff;
+  --bc-solid-pink: #ff4d8b;
+
+  --bc-orange: #ff6200;
+  --bc-orange-deep: #a6360d;
+  --bc-orange-tint: rgba(255, 98, 0, 0.12);
+
+  --bc-green: #6ee750;
+  --bc-green-deep: #3b4400;
+  --bc-green-tint: rgba(110, 231, 80, 0.12);
+
+  --bc-blue: #0578ff;
+  --bc-blue-deep: #013357;
+  --bc-blue-tint: rgba(5, 120, 255, 0.14);
+
+  --bc-purple: #b052ff;
+  --bc-purple-deep: #580e98;
+  --bc-purple-tint: rgba(176, 82, 255, 0.14);
+
+  --bc-pink: #ff4d8b;
+  --bc-pink-deep: #8f0a3e;
+  --bc-pink-tint: rgba(255, 77, 139, 0.13);
+
+  /* Crisp 5-block spectrum strip */
+  --bc-spectrum: linear-gradient(
+    90deg,
+    #ff6200 0% 20%,
+    #6ee750 20% 40%,
+    #0578ff 40% 60%,
+    #b052ff 60% 80%,
+    #ff4d8b 80% 100%
+  );
+
+  /* Legacy / interactive aliases */
+  --purple-active-bg: #7900be;
+  --purple-active-text: #ffffff;
+  --purple-keyword: #b052ff;
+  --purple-accent: #ca9aff;
+
+  /* High-Contrast Buttons */
+  --btn-primary-bg: #ffffff;
+  --btn-primary-text: #080808;
+  --btn-primary-hover: #e6e6e6;
+
+  --btn-outline-bg: #080808;
+  --btn-outline-border: #f5f5f5;
+  --btn-outline-text: #ffffff;
+  --btn-outline-hover-bg: #1a1a1a;
+  --btn-outline-hover-border: #ca9aff;
+  --btn-outline-hover-text: #ca9aff;
+
+  /* Semantic & Program Badges */
+  --badge-orange-bg: #ff6200;
+  --badge-orange-text: #080808;
+  --badge-grey-bg: #222222;
+  --badge-grey-text: #f5f5f5;
+  --badge-blue-bg: #0578ff;
+  --badge-blue-text: #ffffff;
+  --badge-green-bg: #6ee750;
+  --badge-green-text: #080808;
+
+  /* Radii & Shadows (Zero-radius precision) */
+  --radius-none: 0px;
+  --radius-focus: 2px;
+  --shadow-overlay: 0 4px 20px 1px rgba(0, 0, 0, 0.92);
+
+  /* Layout Dimensions */
+  --topbar-height: 64px;
 }
 
-* {
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Core Surfaces */
+  --bg-main: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f7f7f5;
+  --bg-hover: #efefec;
+  --bg-active: #e6e5e0;
+  --bg-subtle: #f4f4f1;
+  --bg-dropdown: #ffffff;
+
+  /* Text Hierarchy */
+  --text-primary: #080808;
+  --text-heading: #080808;
+  --text-secondary: #2e2e2a;
+  --text-muted: #4c4942;
+  --text-subtle: #66635b;
+  --text-disabled: #a8a59e;
+
+  /* Borders & Hairlines (Crisper definition on white) */
+  --border-grid: #cfcec8;
+  --border-default: #8e8c85;
+  --border-subtle: #e5e4df;
+  --border-interactive: #76746e;
+
+  /* Solid vibrant mosaic block fills stay bold on Light Mode */
+  --bc-solid-orange: #ff6200;
+  --bc-solid-green: #6ee750;
+  --bc-solid-blue: #0578ff;
+  --bc-solid-purple: #b052ff;
+  --bc-solid-pink: #ff4d8b;
+
+  /* Accessible Light-Mode tones for the 5-Color Mosaic Palette */
+  --bc-orange: #d94e00;
+  --bc-orange-deep: #a6360d;
+  --bc-orange-tint: rgba(255, 98, 0, 0.1);
+
+  --bc-green: #2c8a18;
+  --bc-green-deep: #3b4400;
+  --bc-green-tint: rgba(110, 231, 80, 0.18);
+
+  --bc-blue: #0062d6;
+  --bc-blue-deep: #013357;
+  --bc-blue-tint: rgba(5, 120, 255, 0.1);
+
+  --bc-purple: #7e22ce;
+  --bc-purple-deep: #580e98;
+  --bc-purple-tint: rgba(176, 82, 255, 0.1);
+
+  --bc-pink: #d41c60;
+  --bc-pink-deep: #8f0a3e;
+  --bc-pink-tint: rgba(255, 77, 139, 0.1);
+
+  /* Builder Center Purple Spectrum (Light) */
+  --purple-active-bg: #ecddff;
+  --purple-active-text: #080808;
+  --purple-keyword: #7e22ce;
+  --purple-accent: #7900be;
+
+  /* High-Contrast Buttons (Light) */
+  --btn-primary-bg: #080808;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #242424;
+
+  --btn-outline-bg: #ffffff;
+  --btn-outline-border: #242424;
+  --btn-outline-text: #080808;
+  --btn-outline-hover-bg: #f5f5f5;
+  --btn-outline-hover-border: #7900be;
+  --btn-outline-hover-text: #7900be;
+
+  /* Semantic & Program Badges (Light) */
+  --badge-orange-bg: #ff6200;
+  --badge-orange-text: #ffffff;
+  --badge-grey-bg: #eeedeb;
+  --badge-grey-text: #080808;
+  --badge-blue-bg: #0578ff;
+  --badge-blue-text: #ffffff;
+  --badge-green-bg: #2c8a18;
+  --badge-green-text: #ffffff;
+
+  /* Shadows */
+  --shadow-overlay: 0 4px 20px 1px rgba(0, 7, 22, 0.14);
+}
+
+/* ==========================================================================
+   Global Base Reset
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 html {
+  font-family: var(--font-sans);
+  font-size: 16px;
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: calc(var(--topbar-height) + 24px);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
   overflow-x: hidden;
-  background: var(--paper);
-  color: var(--ink);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.5;
+  letter-spacing: 0.005em;
 }
 
 body.modal-open {
@@ -44,17 +233,20 @@ body.modal-open {
 }
 
 button,
+input,
 a {
   font: inherit;
+  color: inherit;
+}
+
+a {
+  text-decoration: none;
 }
 
 button {
-  color: inherit;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
 
 img {
@@ -68,26 +260,44 @@ a {
 }
 
 :focus-visible {
-  outline: 4px solid var(--blue);
-  outline-offset: 4px;
+  outline: 2px solid var(--bc-blue);
+  outline-offset: 2px;
+  border-radius: var(--radius-focus);
 }
 
 ::selection {
-  background: var(--purple);
-  color: var(--white);
+  background: var(--bc-purple);
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
-  width: 11px;
-  height: 11px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--paper);
-  border-left: 2px solid var(--ink);
+  background: var(--bg-main);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--purple);
-  border: 2px solid var(--ink);
+  background: var(--border-grid);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-default);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

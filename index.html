@@ -1,18 +1,40 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/NewLogoClub.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="AWS Cloud Club GO — comunidade em Goiás para aprender AWS, construir projetos e crescer com pessoas apaixonadas por cloud computing." />
-    <meta name="theme-color" content="#9147ff" />
-    <meta property="og:title" content="AWS Cloud Club GO" />
+    <meta
+      name="description"
+      content="AWS StudentClub GO — comunidade em Goiás para aprender AWS, construir projetos e crescer com pessoas apaixonadas por cloud computing."
+    />
+    <meta name="theme-color" content="#080808" />
+    <meta property="og:title" content="AWS StudentClub GO" />
     <meta property="og:description" content="Aprenda. Conecte. Construa. A comunidade AWS em Goiás." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/og.png" />
+    <meta property="og:image" content="/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="/og.png" />
-    <title>AWS Cloud Club GO</title>
+    <meta name="twitter:image" content="/og.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <title>AWS StudentClub GO</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('studentclub-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#080808' : '#ffffff');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
