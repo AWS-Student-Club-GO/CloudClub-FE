@@ -175,6 +175,20 @@
 .sc-nav > a:nth-child(5):hover { color: var(--bc-pink); }
 .sc-nav > a:nth-child(6):hover { color: var(--bc-purple); }
 
+.sc-nav > a.sc-nav-sorteio {
+  color: var(--bc-orange);
+  font-weight: 600;
+}
+
+.sc-nav > a.sc-nav-sorteio:hover {
+  color: var(--bc-orange);
+}
+
+.sc-nav > a.sc-nav-sorteio svg {
+  width: 13px;
+  height: 13px;
+}
+
 .sc-nav-cta {
   margin-left: 8px;
   height: 34px;
@@ -1750,7 +1764,7 @@ a.sc-cert-item:hover {
   }
 
   .sc-nav--open {
-    max-height: 480px;
+    max-height: 540px;
     opacity: 1;
     pointer-events: auto;
   }

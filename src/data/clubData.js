@@ -20,6 +20,8 @@ import galEd1Publico from '../assets/gallery/edicao01-publico.png'
 
 export const CLUB_LINKS = {
   meetup: 'https://www.meetup.com/pt-br/aws-sbg-unifasam-south-american-university-center/',
+  // Apenas em homolog: não levar para a main até a diretoria liberar
+  sorteio: 'https://sorteio-student-club.vercel.app/',
   builderCenter: 'https://builder.aws.com/',
   whatsapp: 'https://chat.whatsapp.com/DgJZowP8HH0LmxLgYQT0Pk?mode=gi_t',
   discord: 'https://discord.gg/w7AxM4AbhE',
