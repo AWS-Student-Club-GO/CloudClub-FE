@@ -7,9 +7,7 @@ import aluraLogo from './assets/Alura.webp'
 import cloudClubLogo from './assets/CloudClub_Purple.png'
 import fiapLogo from './assets/Fiap-logo-novo-removebg-preview.png'
 import rocketseatLogo from './assets/RocketSeat.png'
-import ricardoImg from './assets/ricardo.png'
 import mariaImg from './assets/Maria.png'
-import thaysaImg from './assets/Thaysa.jpg'
 import lucasImg from './assets/Lucas.jpg'
 import allinnyImg from './assets/Allinny.jpg'
 import marcoImg from './assets/Marco.jpg'
@@ -19,7 +17,6 @@ import juliaImg from './assets/Julia.jpeg'
 import './App.css'
 
 const meetupUrl = 'https://www.meetup.com/aws-cloud-club-at-faculdade-sul-americana/'
-const sorteioUrl = 'https://sorteio-student-club.vercel.app/'
 
 const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/110336050' },
@@ -37,9 +34,9 @@ const events = [
     title: 'AWS Student Club GO #3 | Talks, Coffee Break e Sorteios',
     location: 'Hub Goiás — Goiânia, GO',
     time: '14h às 18h · Presencial',
-    price: 'Evento gratuito (Vagas Limitadas)',
+    price: 'Evento encerrado',
     link: 'https://www.sympla.com.br/evento/aws-student-club-go-3-talks-coffee-break-e-sorteios/3558014',
-    description: 'O Student Club GO está de volta com mais um encontro presencial em Goiânia. Uma tarde de talks com profissionais que atuam em grandes polos de tecnologia, seguida de coffee break e sorteios. Programação: 14h abertura, 14h15 talk com Arthur representando o PagBank e o CEIA, 15h50 nossa segunda talk, 17h20 encerramento e sorteios (presencial), 17h30 coffee break e networking, 18h fim. Para estudantes e profissionais em início de carreira — não é necessário conhecimento prévio.',
+    description: 'Nosso terceiro encontro presencial em Goiânia: uma tarde de talks com profissionais que atuam em grandes polos de tecnologia, com participação de Arthur representando o PagBank e o CEIA, seguida de sorteios, coffee break e muito networking entre estudantes e profissionais em início de carreira.',
     accent: 'yellow',
   },
   {
@@ -106,14 +103,12 @@ const journey = [
 ]
 
 const team = [
-  { name: 'Ricardo Neres', role: 'Capitão / Líder', work: 'CEO e DevOps @ Ya3', img: ricardoImg, linkedin: 'https://www.linkedin.com/in/9neres/', captain: true },
-  { name: 'Maria Paula', role: 'Capitã / Líder', work: 'Cybersegurança @ AIC Soluções', img: mariaImg, linkedin: 'https://www.linkedin.com/in/mariapaulacr', captain: true },
+  { name: 'Lucas Teófilo', role: 'Capitão / Líder', work: 'Desenvolvedor @ IndiceMor', img: lucasImg, linkedin: 'https://www.linkedin.com/in/lucas-teófilo-monteiro-finotti-941bb0197', captain: true },
+  { name: 'Janine', role: 'Capitã / Líder', work: 'Engenheira de Software', img: janineImg, linkedin: 'https://www.linkedin.com/in/janine-ferreira-leal-b95339265', captain: true },
+  { name: 'Maria Paula', role: 'Co-líder', work: 'Cybersegurança @ AIC Soluções', img: mariaImg, linkedin: 'https://www.linkedin.com/in/mariapaulacr' },
   { name: 'Pedro Cardoso', role: 'Desenvolvimento', work: 'Engenheiro de Software @ Decisão Sistemas', img: 'https://github.com/Printf-PedroCardoso.png', linkedin: 'https://www.linkedin.com/in/printf-pedro-c/' },
-  { name: 'Jéssica Canuto', role: 'Marketing', work: 'Analista de Suporte @ JM SISTEMAS,BPO & AUDITORIAS', img: 'https://avatars.githubusercontent.com/u/108158611?v=4', linkedin: 'https://www.linkedin.com/in/j%C3%A9ssica-canuto-637a7a263/' },
-  { name: 'Lucas Téofilo', role: 'Vice-líder', work: 'Desenvolvedor @ IndiceMor', img: lucasImg, linkedin: 'https://www.linkedin.com/in/lucas-teófilo-monteiro-finotti-941bb0197' },
   { name: 'Allinny', role: 'Planejamento', work: 'Engenheira de Software', img: allinnyImg, linkedin: 'https://www.linkedin.com/in/alinny-gomes-damascena-070871332' },
   { name: 'Marco', role: 'Áudio e vídeo', work: 'Engenheiro de Software', img: marcoImg, linkedin: 'https://www.linkedin.com/in/marco-antonio-oliveira-cavaco-9b3b24325' },
-  { name: 'Janine', role: 'Vice-líder', work: 'Engenheira de Software', img: janineImg, linkedin: 'https://www.linkedin.com/in/janine-ferreira-leal-b95339265' },
   { name: 'João Silva', role: 'Áudio e vídeo', work: 'Software Engineer', img: joaoImg, linkedin: 'https://www.linkedin.com/in/joaoplssilva' },
   { name: 'Júlia Almeida', role: 'Design', work: 'Engenheira de Software', img: juliaImg },
 ]
@@ -173,8 +168,6 @@ function App() {
   const [openFaq, setOpenFaq] = useState(0)
   const [showWelcome, setShowWelcome] = useState(true)
   const [welcomeClosing, setWelcomeClosing] = useState(false)
-  const [showEventNotice, setShowEventNotice] = useState(false)
-  const [eventNoticeClosing, setEventNoticeClosing] = useState(false)
 
   useEffect(() => {
     if (!showWelcome) return undefined
@@ -197,19 +190,6 @@ function App() {
   }, [welcomeClosing])
 
   useEffect(() => {
-    const showTimer = window.setTimeout(() => setShowEventNotice(true), 1800)
-    return () => window.clearTimeout(showTimer)
-  }, [])
-
-  const closeEventNotice = () => {
-    setEventNoticeClosing(true)
-    window.setTimeout(() => {
-      setShowEventNotice(false)
-      setEventNoticeClosing(false)
-    }, 280)
-  }
-
-  useEffect(() => {
     if (!activeEvent) return undefined
     const onKeyDown = (event) => event.key === 'Escape' && setActiveEvent(null)
     document.body.classList.add('modal-open')
@@ -230,23 +210,6 @@ function App() {
             <img src={welcomeArtwork} alt="Bem-vindo" />
             <span>ENTRAR NO SITE <b>→</b></span>
           </button>
-        </div>
-      )}
-
-      {showEventNotice && (
-        <div className={eventNoticeClosing ? 'event-notice event-notice--closing' : 'event-notice'} role="dialog" aria-label="Novo evento">
-          <button className="event-notice-close" type="button" aria-label="Fechar aviso" onClick={closeEventNotice}>×</button>
-          <a
-            className="event-notice-body"
-            href="https://www.sympla.com.br/evento/aws-student-club-go-3-talks-coffee-break-e-sorteios/3558014"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="event-notice-kicker">💜 NOVO EVENTO</span>
-            <strong>AWS Student Club GO #3 | Talks, Coffee Break e Sorteios</strong>
-            <span className="event-notice-meta">📍 Hub Goiás · 12 de setembro, 14h–18h</span>
-            <span className="event-notice-cta">GARANTIR VAGA NO SYMPLA →</span>
-          </a>
         </div>
       )}
 
@@ -273,7 +236,6 @@ function App() {
           <a href="#time" onClick={closeMenu}>Time</a>
           <a href="#certificados" onClick={closeMenu}>Certificados</a>
           <a href="#faq" onClick={closeMenu}>FAQ</a>
-          <ExternalLink className="nav-sorteio" href={sorteioUrl} onClick={closeMenu}>🎁 SORTEIOS ↗</ExternalLink>
           <ExternalLink className="nav-cta" href={meetupUrl}>ENTRAR NO CLUB ↗</ExternalLink>
         </nav>
       </header>
@@ -291,7 +253,7 @@ function App() {
             </h1>
 
             <div className="hero-actions">
-              <a className="button button--primary" href="#eventos">VER PRÓXIMOS EVENTOS <span>→</span></a>
+              <a className="button button--primary" href="#eventos">VER NOSSOS EVENTOS <span>→</span></a>
               <a className="button button--secondary" href="#jornada">CONHECER O CLUB <span>↓</span></a>
             </div>
 
