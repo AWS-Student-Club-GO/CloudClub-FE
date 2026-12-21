@@ -25,7 +25,23 @@ const socialLinks = [
   { label: 'Discord', href: 'https://discord.gg/w7AxM4AbhE' },
 ]
 
+// MOCK: substituir data, local, horário e link quando o evento #4 for confirmado
+const nextEvent = {
+  id: 4,
+  edition: 'EDIÇÃO_04',
+  day: '??',
+  month: 'EM BREVE',
+  title: 'AWS Student Club GO #4',
+  location: 'Local a confirmar — Goiânia, GO',
+  time: 'Data e horário a confirmar',
+  price: 'Inscrições em breve',
+  link: meetupUrl,
+  description: 'O quarto encontro do AWS Student Club GO está em preparação. Data, local, programação e inscrições serão divulgados em breve no Meetup e nas nossas redes sociais.',
+  accent: 'mint',
+}
+
 const events = [
+  nextEvent,
   {
     id: 3,
     edition: 'EDIÇÃO_03',
@@ -253,7 +269,7 @@ function App() {
             </h1>
 
             <div className="hero-actions">
-              <a className="button button--primary" href="#eventos">VER NOSSOS EVENTOS <span>→</span></a>
+              <a className="button button--primary" href="#eventos">VER PRÓXIMOS EVENTOS <span>→</span></a>
               <a className="button button--secondary" href="#jornada">CONHECER O CLUB <span>↓</span></a>
             </div>
 
