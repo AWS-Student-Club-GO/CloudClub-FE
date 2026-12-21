@@ -533,24 +533,27 @@ function App() {
                     <img src={member.img} alt={member.name} loading="lazy" />
                   </div>
                   <div className="sc-member-info">
-                    <div className="sc-member-head">
+                    <div className="sc-member-top">
+                      {member.captain ? (
+                        <span className="sc-badge sc-badge--orange">{member.role}</span>
+                      ) : (
+                        <span className={`sc-badge sc-badge--grey sc-badge--dot sc-badge--dot-${member.accent}`}>
+                          {member.role}
+                        </span>
+                      )}
                       <h3>{member.name}</h3>
+                      <p className="sc-member-work">{member.work}</p>
+                    </div>
+                    <div className="sc-member-footer">
                       {member.linkedin ? (
                         <ExternalLink className="sc-follow-link" href={member.linkedin}>
-                          + LinkedIn
+                          <span>LinkedIn</span>
+                          <ExternalIcon />
                         </ExternalLink>
                       ) : (
-                        <span className="sc-follow-muted">Em breve</span>
+                        <span className="sc-follow-muted">Perfil em breve</span>
                       )}
                     </div>
-                    {member.captain ? (
-                      <span className="sc-badge sc-badge--orange">{member.role}</span>
-                    ) : (
-                      <span className={`sc-badge sc-badge--grey sc-badge--dot sc-badge--dot-${member.accent}`}>
-                        {member.role}
-                      </span>
-                    )}
-                    <p className="sc-member-work">{member.work}</p>
                   </div>
                 </article>
               ))}
