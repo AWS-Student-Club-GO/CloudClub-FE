@@ -24,6 +24,8 @@ import {
   DiscordIcon,
   ExternalIcon,
   GiftIcon,
+  InstagramIcon,
+  LinkedInIcon,
   MenuIcon,
   MoonIcon,
   PinIcon,
@@ -49,6 +51,13 @@ function JourneyIcon({ name }) {
   if (name === 'terminal') return <TerminalIcon />
   if (name === 'users') return <UsersIcon />
   return <SparkIcon />
+}
+
+function SocialIcon({ id }) {
+  if (id === 'linkedin') return <LinkedInIcon />
+  if (id === 'instagram') return <InstagramIcon />
+  if (id === 'whatsapp') return <WhatsAppIcon />
+  return <DiscordIcon />
 }
 
 function getInitialTheme() {
@@ -215,8 +224,8 @@ function App() {
                     className={`sc-social-link sc-accent-hover--${social.accent}`}
                     href={social.href}
                   >
+                    <SocialIcon id={social.id} />
                     <span>{social.label}</span>
-                    <ExternalIcon />
                   </ExternalLink>
                 ))}
               </div>
@@ -575,32 +584,18 @@ function App() {
                 </p>
 
                 <div className="sc-cert-list">
-                  {CERTIFICATES.map((cert) =>
-                    cert.href ? (
-                      <ExternalLink className="sc-cert-item" href={cert.href} key={cert.edition}>
-                        <div className="sc-cert-left">
-                          <span className="sc-mono-edition">{cert.edition}</span>
-                          <span className="sc-badge sc-badge--green">Disponível</span>
-                        </div>
-                        <span className="sc-cert-action">
-                          Acessar <ExternalIcon />
-                        </span>
-                      </ExternalLink>
-                    ) : (
-                      <div className="sc-cert-item sc-cert-item--soon" key={cert.edition}>
-                        <div className="sc-cert-left">
-                          <span className="sc-mono-edition">{cert.edition}</span>
-                          <span className="sc-badge sc-badge--blue">Em breve</span>
-                        </div>
-                        <span className="sc-cert-pending">Após evento #3</span>
+                  {CERTIFICATES.map((cert) => (
+                    <ExternalLink className="sc-cert-item" href={cert.href} key={cert.edition}>
+                      <div className="sc-cert-left">
+                        <span className="sc-mono-edition">{cert.edition}</span>
+                        <span className="sc-badge sc-badge--green">Disponível</span>
                       </div>
-                    ),
-                  )}
+                      <span className="sc-cert-action">
+                        Acessar <ExternalIcon />
+                      </span>
+                    </ExternalLink>
+                  ))}
                 </div>
-
-                <p className="sc-cert-note">
-                  Os certificados do evento #3 da comunidade saem em breve. Fique de olho nas nossas redes.
-                </p>
               </div>
 
               <div className="sc-panel sc-panel--community">
@@ -621,10 +616,10 @@ function App() {
                   </ExternalLink>
                 </div>
 
-                <div className="sc-panel-meta sc-panel-meta--purple">
-                  <span>#goias</span>
-                  <span>#student-builders</span>
-                  <span>#aws-community</span>
+                <div className="sc-tags sc-panel-meta">
+                  <span className="sc-tag sc-tag--neutral">#goias</span>
+                  <span className="sc-tag sc-tag--neutral">#student-builders</span>
+                  <span className="sc-tag sc-tag--neutral">#aws-community</span>
                 </div>
               </div>
             </div>

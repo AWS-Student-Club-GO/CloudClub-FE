@@ -400,12 +400,12 @@
 .sc-social-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
   font-family: var(--font-mono);
   font-size: 13px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   border-bottom: 1px solid var(--border-grid);
-  padding-bottom: 2px;
+  padding-bottom: 3px;
   transition: color 140ms ease, border-color 140ms ease;
 }
 
@@ -1171,17 +1171,8 @@ a.sc-cert-item:hover {
 }
 
 .sc-panel-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
   margin-top: auto;
   padding-top: 28px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
-.sc-panel-meta--purple {
-  color: var(--bc-purple);
 }
 
 /* --------------------------------------------------------------------------

@@ -25,10 +25,10 @@ export const CLUB_LINKS = {
 }
 
 export const SOCIAL_LINKS = [
-  { label: 'LinkedIn', href: CLUB_LINKS.linkedin, accent: 'blue' },
-  { label: 'Instagram', href: CLUB_LINKS.instagram, accent: 'pink' },
-  { label: 'WhatsApp', href: CLUB_LINKS.whatsapp, accent: 'green' },
-  { label: 'Discord', href: CLUB_LINKS.discord, accent: 'purple' },
+  { id: 'linkedin', label: 'LinkedIn', href: CLUB_LINKS.linkedin, accent: 'blue' },
+  { id: 'instagram', label: 'Instagram', href: CLUB_LINKS.instagram, accent: 'pink' },
+  { id: 'whatsapp', label: 'WhatsApp', href: CLUB_LINKS.whatsapp, accent: 'green' },
+  { id: 'discord', label: 'Discord', href: CLUB_LINKS.discord, accent: 'purple' },
 ]
 
 export const HERO_TOPICS = [
@@ -288,13 +288,6 @@ export const CERTIFICATES = [
     date: '04 ABR 2026',
     status: 'available',
     href: 'https://drive.google.com/drive/folders/14SOI66NCVs5CLUh0bKmQuQwRz75ywhjs?usp=drive_link',
-  },
-  {
-    edition: 'EDIÇÃO_03',
-    title: 'AWS StudentClub GO #3',
-    date: '12 SET 2026',
-    status: 'soon',
-    href: null,
   },
 ]
 
