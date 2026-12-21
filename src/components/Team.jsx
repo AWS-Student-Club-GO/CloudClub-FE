@@ -1,4 +1,3 @@
-import ricardoImg from '../assets/ricardo.png'
 import mariaImg from '../assets/Maria.png'
 import thaysaImg from '../assets/Thaysa.jpg'
 import lucasImg from '../assets/Lucas.jpg'
@@ -13,22 +12,30 @@ const linkedInIcon = 'https://static.licdn.com/aero-v1/sc/h/akt4ae504epesldzj74d
 
 const team = [
   {
-    name: 'Ricardo Neres',
+    name: 'Lucas Teófilo',
     roleClub: 'Capitão / Líder',
-    rolePro: 'Desenvolvedor @ AUVP',
-    img: ricardoImg,
-    linkedin: 'https://www.linkedin.com/in/9neres/',
-    linkedinLabel: '9Neres',
+    rolePro: 'Estagiário CyberSegurança @Aic Soluções',
+    img: lucasImg,
+    linkedin: 'https://www.linkedin.com/in/lucas-teófilo-monteiro-finotti-941bb0197',
+    linkedinLabel: 'Lucas Teófilo',
+    isCaptain: true,
+  },
+  {
+    name: 'Janine',
+    roleClub: 'Capitã / Líder',
+    rolePro: 'Engenheira de Software',
+    img: janineImg,
+    linkedin: 'https://www.linkedin.com/in/janine-ferreira-leal-b95339265',
+    linkedinLabel: 'Janine',
     isCaptain: true,
   },
   {
     name: 'Maria Clara',
-    roleClub: 'Capitã / Líder',
+    roleClub: 'Co-líder',
     rolePro: 'Supervisora de TI @ VIASOFT',
     img: mariaImg,
     linkedin: 'https://www.linkedin.com/in/mariapaulacr',
     linkedinLabel: 'Maria Clara',
-    isCaptain: true,
   },
   {
     name: 'Pedro Cardoso da Mata',
@@ -39,28 +46,12 @@ const team = [
     linkedinLabel: 'Printf-Pedro-C',
   },
   {
-    name: 'Jéssica Beatriz Canuto',
-    roleClub: 'Marketing',
-    rolePro: 'Estagiária em infraestrutura @Sanax',
-    img: 'https://avatars.githubusercontent.com/u/108158611?v=4',
-    linkedin: 'https://www.linkedin.com/in/j%C3%A9ssica-canuto-637a7a263/',
-    linkedinLabel: 'Jéssica Canuto',
-  },
-  {
     name: 'Thaysa Larissa',
     roleClub: 'Captação de recursos',
     rolePro: 'Supervisora de TI @ VIASOFT',
     img: thaysaImg,
     linkedin: '#',
     linkedinLabel: 'Thaysa Estanislau',
-  },
-  {
-    name: 'Lucas Téofilo',
-    roleClub: 'Vice Líder',
-    rolePro: 'Estagiário CyberSegurança @Aic Soluções',
-    img: lucasImg,
-    linkedin: 'https://www.linkedin.com/in/lucas-teófilo-monteiro-finotti-941bb0197',
-    linkedinLabel: 'Lucas Téofilo',
   },
   {
     name: 'Allinny',
@@ -77,14 +68,6 @@ const team = [
     img: marcoImg,
     linkedin: 'https://www.linkedin.com/in/marco-antonio-oliveira-cavaco-9b3b24325',
     linkedinLabel: 'Marco',
-  },
-  {
-    name: 'Janine',
-    roleClub: 'Vice Líder',
-    rolePro: 'Engenheira de Software',
-    img: janineImg,
-    linkedin: 'https://www.linkedin.com/in/janine-ferreira-leal-b95339265',
-    linkedinLabel: 'Janine',
   },
   {
     name: 'João Silva',
