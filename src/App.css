@@ -890,6 +890,158 @@
 }
 
 /* --------------------------------------------------------------------------
+   Gallery — Real Event Photos Grid + Lightbox
+   -------------------------------------------------------------------------- */
+
+.sc-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sc-gallery-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border: 1px solid var(--border-grid);
+  border-top: 2px solid var(--border-grid);
+  background-color: var(--bg-main);
+  overflow: hidden;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.sc-gallery-card:hover {
+  background-color: var(--bg-elevated);
+}
+
+.sc-gallery-card--orange { border-top-color: var(--bc-orange); }
+.sc-gallery-card--green { border-top-color: var(--bc-green); }
+.sc-gallery-card--blue { border-top-color: var(--bc-blue); }
+.sc-gallery-card--purple { border-top-color: var(--bc-purple); }
+.sc-gallery-card--pink { border-top-color: var(--bc-pink); }
+
+.sc-gallery-card--orange:hover { border-color: var(--bc-orange); }
+.sc-gallery-card--green:hover { border-color: var(--bc-green); }
+.sc-gallery-card--blue:hover { border-color: var(--bc-blue); }
+.sc-gallery-card--purple:hover { border-color: var(--bc-purple); }
+.sc-gallery-card--pink:hover { border-color: var(--bc-pink); }
+
+.sc-gallery-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-grid);
+  background-color: var(--bg-active);
+}
+
+.sc-gallery-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms ease;
+}
+
+.sc-gallery-card:hover .sc-gallery-media img {
+  transform: scale(1.04);
+}
+
+.sc-gallery-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 18px;
+  flex: 1;
+}
+
+.sc-gallery-caption h3 {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-heading);
+}
+
+.sc-gallery-caption p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.sc-albums-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-grid);
+}
+
+.sc-albums-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sc-album-btn {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.sc-album-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Lightbox Modal */
+.sc-lightbox {
+  width: min(100%, 920px);
+  max-height: 92vh;
+}
+
+.sc-lightbox-stage {
+  background-color: #050505;
+  border-bottom: 1px solid var(--border-grid);
+  display: grid;
+  place-items: center;
+}
+
+.sc-lightbox-stage img {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+}
+
+.sc-lightbox-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+}
+
+.sc-lightbox-footer h2 {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-heading);
+}
+
+.sc-lightbox-footer p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.sc-lightbox-nav {
+  display: flex;
+  gap: 8px;
+}
+
+/* --------------------------------------------------------------------------
    Manifesto — 3-Column Hairline Grid
    -------------------------------------------------------------------------- */
 
@@ -1557,6 +1709,10 @@ a.sc-cert-item:hover {
     grid-template-columns: 1fr;
   }
 
+  .sc-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .sc-panel {
     border-right: 0;
     border-bottom: 1px solid var(--border-grid);
@@ -1593,7 +1749,8 @@ a.sc-cert-item:hover {
   }
 
   .sc-manifesto-grid,
-  .sc-team-grid {
+  .sc-team-grid,
+  .sc-gallery-grid {
     grid-template-columns: 1fr;
   }
 

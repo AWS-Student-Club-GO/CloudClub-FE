@@ -7,9 +7,11 @@ import {
   CLUB_LINKS,
   EVENTS,
   FAQS,
+  GALLERY_PHOTOS,
   HERO_TOPICS,
   JOURNEY_STEPS,
   MANIFESTO_PILLARS,
+  PHOTO_ALBUMS,
   SOCIAL_LINKS,
   SPONSORS,
   TEAM_MEMBERS,
@@ -74,8 +76,10 @@ function App() {
   const [theme, setTheme] = useState(getInitialTheme)
   const [menuOpen, setMenuOpen] = useState(false)
   const [eventFilter, setEventFilter] = useState('all')
+  const [galleryFilter, setGalleryFilter] = useState('all')
   const [teamFilter, setTeamFilter] = useState('all')
   const [activeEvent, setActiveEvent] = useState(null)
+  const [activePhotoIndex, setActivePhotoIndex] = useState(null)
   const [openFaq, setOpenFaq] = useState(0)
 
   useEffect(() => {
@@ -89,21 +93,36 @@ function App() {
     }
   }, [theme])
 
+  const filteredGallery = useMemo(() => {
+    if (galleryFilter === 'ed2') return GALLERY_PHOTOS.filter((p) => p.edition === 'ed2')
+    if (galleryFilter === 'ed1') return GALLERY_PHOTOS.filter((p) => p.edition === 'ed1')
+    return GALLERY_PHOTOS
+  }, [galleryFilter])
+
   useEffect(() => {
-    if (!activeEvent && !menuOpen) return undefined
+    const hasOverlay = Boolean(activeEvent) || activePhotoIndex !== null || menuOpen
+    if (!hasOverlay) return undefined
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         setActiveEvent(null)
+        setActivePhotoIndex(null)
         setMenuOpen(false)
       }
+      if (activePhotoIndex !== null && filteredGallery.length > 0) {
+        if (event.key === 'ArrowRight') {
+          setActivePhotoIndex((i) => (i + 1) % filteredGallery.length)
+        } else if (event.key === 'ArrowLeft') {
+          setActivePhotoIndex((i) => (i - 1 + filteredGallery.length) % filteredGallery.length)
+        }
+      }
     }
-    if (activeEvent) document.body.classList.add('modal-open')
+    if (activeEvent || activePhotoIndex !== null) document.body.classList.add('modal-open')
     window.addEventListener('keydown', onKeyDown)
     return () => {
       document.body.classList.remove('modal-open')
       window.removeEventListener('keydown', onKeyDown)
     }
-  }, [activeEvent, menuOpen])
+  }, [activeEvent, activePhotoIndex, menuOpen, filteredGallery.length])
 
   const filteredEvents = useMemo(() => {
     if (eventFilter === 'upcoming') return EVENTS.filter((e) => e.status === 'upcoming')
@@ -145,6 +164,7 @@ function App() {
           >
             <a href="#jornada" onClick={closeMenu}>Sobre</a>
             <a href="#eventos" onClick={closeMenu}>Eventos</a>
+            <a href="#fotos" onClick={closeMenu}>Fotos</a>
             <a href="#time" onClick={closeMenu}>Time</a>
             <a href="#certificados" onClick={closeMenu}>Certificados</a>
             <a href="#faq" onClick={closeMenu}>FAQ</a>
@@ -455,9 +475,99 @@ function App() {
         </section>
 
         {/* ==================================================================
+            GALLERY — Real Event Photos + Google Photos Albums
+           ================================================================== */}
+        <section id="fotos" className="sc-section">
+          <div className="sc-container">
+            <div className="sc-split-heading">
+              <div>
+                <span className="sc-kicker sc-kicker--purple">Comunidade em ação</span>
+                <h2 className="sc-section-title">Como acontecem os encontros.</h2>
+                <p className="sc-section-subtitle">
+                  Palestras, auditório cheio, networking e sorteios nos nossos encontros presenciais em Goiânia.
+                </p>
+              </div>
+
+              <div className="sc-segmented" role="tablist" aria-label="Filtrar fotos por edição">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={galleryFilter === 'all'}
+                  className={galleryFilter === 'all' ? 'sc-segmented-btn sc-segmented-btn--active' : 'sc-segmented-btn'}
+                  onClick={() => {
+                    setGalleryFilter('all')
+                    setActivePhotoIndex(null)
+                  }}
+                >
+                  Todas ({GALLERY_PHOTOS.length})
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={galleryFilter === 'ed2'}
+                  className={galleryFilter === 'ed2' ? 'sc-segmented-btn sc-segmented-btn--active' : 'sc-segmented-btn'}
+                  onClick={() => {
+                    setGalleryFilter('ed2')
+                    setActivePhotoIndex(null)
+                  }}
+                >
+                  Edição #2
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={galleryFilter === 'ed1'}
+                  className={galleryFilter === 'ed1' ? 'sc-segmented-btn sc-segmented-btn--active' : 'sc-segmented-btn'}
+                  onClick={() => {
+                    setGalleryFilter('ed1')
+                    setActivePhotoIndex(null)
+                  }}
+                >
+                  Edição #1
+                </button>
+              </div>
+            </div>
+
+            <div className="sc-gallery-grid">
+              {filteredGallery.map((photo, index) => (
+                <button
+                  type="button"
+                  className={`sc-gallery-card sc-gallery-card--${photo.accent}`}
+                  key={photo.id}
+                  onClick={() => setActivePhotoIndex(index)}
+                  aria-label={`Ampliar foto: ${photo.title}`}
+                >
+                  <div className="sc-gallery-media">
+                    <img src={photo.src} alt={`${photo.title} — ${photo.caption}`} loading="lazy" />
+                  </div>
+                  <div className="sc-gallery-caption">
+                    <span className="sc-mono-edition">{photo.editionLabel}</span>
+                    <h3>{photo.title}</h3>
+                    <p>{photo.caption}</p>
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            <div className="sc-albums-bar">
+              <span className="sc-mono-muted">Quer ver todas as fotos? Acesse os álbuns oficiais:</span>
+              <div className="sc-albums-links">
+                {PHOTO_ALBUMS.map((album) => (
+                  <ExternalLink className="sc-btn sc-btn--outline sc-album-btn" href={album.href} key={album.edition}>
+                    <span>{album.label}</span>
+                    <span className="sc-album-count">({album.count})</span>
+                    <ExternalIcon />
+                  </ExternalLink>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================
             MANIFESTO
            ================================================================== */}
-        <section id="manifesto" className="sc-section">
+        <section id="manifesto" className="sc-section sc-section--alt">
           <div className="sc-container">
             <div className="sc-heading-block">
               <span className="sc-kicker sc-kicker--pink">Escolha seu caminho</span>
@@ -490,7 +600,7 @@ function App() {
         {/* ==================================================================
             TEAM GO — Restored v1 2-Column Builder Center Profile Cards + Filter
            ================================================================== */}
-        <section id="time" className="sc-section sc-section--alt">
+        <section id="time" className="sc-section">
           <div className="sc-container">
             <div className="sc-split-heading">
               <div>
@@ -573,7 +683,7 @@ function App() {
         {/* ==================================================================
             CERTIFICATES + WHATSAPP COMMUNITY SPLIT
            ================================================================== */}
-        <section id="certificados" className="sc-section">
+        <section id="certificados" className="sc-section sc-section--alt">
           <div className="sc-container">
             <div className="sc-community-grid">
               <div className="sc-panel sc-panel--certs">
@@ -629,7 +739,7 @@ function App() {
         {/* ==================================================================
             FAQ — 5-Color Mosaic Spectrum Indexes
            ================================================================== */}
-        <section id="faq" className="sc-section sc-section--alt">
+        <section id="faq" className="sc-section">
           <div className="sc-container sc-faq-container">
             <div className="sc-journey-header">
               <span className="sc-kicker sc-kicker--purple">Sem letras miúdas</span>
@@ -721,6 +831,7 @@ function App() {
             <a href="#inicio">Início</a>
             <a href="#jornada">Sobre</a>
             <a href="#eventos">Eventos</a>
+            <a href="#fotos">Fotos</a>
             <a href="#time">Time GO</a>
             <a href="#certificados">Certificados</a>
             <a href="#faq">FAQ</a>
@@ -760,6 +871,72 @@ function App() {
           <span>Desenvolvido por Ricardo Neres &amp; Pedro Cardoso.</span>
         </div>
       </footer>
+
+      {/* ====================================================================
+          GALLERY LIGHTBOX MODAL
+         ==================================================================== */}
+      {activePhotoIndex !== null && filteredGallery[activePhotoIndex] && (
+        <div
+          className="sc-modal-backdrop"
+          role="presentation"
+          onMouseDown={() => setActivePhotoIndex(null)}
+        >
+          <div
+            className="sc-modal sc-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="sc-lightbox-title"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            <div className="sc-frame-spectrum" aria-hidden="true" />
+            <div className="sc-modal-bar">
+              <span className="sc-modal-code">
+                gallery(<span>{filteredGallery[activePhotoIndex].editionLabel}</span>) · {activePhotoIndex + 1}/{filteredGallery.length}
+              </span>
+              <button
+                type="button"
+                className="sc-icon-btn"
+                aria-label="Fechar foto ampliada"
+                onClick={() => setActivePhotoIndex(null)}
+              >
+                <CloseIcon />
+              </button>
+            </div>
+
+            <div className="sc-lightbox-stage">
+              <img
+                src={filteredGallery[activePhotoIndex].src}
+                alt={filteredGallery[activePhotoIndex].title}
+              />
+            </div>
+
+            <div className="sc-lightbox-footer">
+              <div>
+                <h2 id="sc-lightbox-title">{filteredGallery[activePhotoIndex].title}</h2>
+                <p>{filteredGallery[activePhotoIndex].caption}</p>
+              </div>
+              <div className="sc-lightbox-nav">
+                <button
+                  type="button"
+                  className="sc-btn sc-btn--outline"
+                  onClick={() =>
+                    setActivePhotoIndex((i) => (i - 1 + filteredGallery.length) % filteredGallery.length)
+                  }
+                >
+                  ← Anterior
+                </button>
+                <button
+                  type="button"
+                  className="sc-btn sc-btn--outline"
+                  onClick={() => setActivePhotoIndex((i) => (i + 1) % filteredGallery.length)}
+                >
+                  Próxima →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ====================================================================
           EVENT DETAILS MODAL

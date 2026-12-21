@@ -12,9 +12,15 @@ import marcoImg from '../assets/Marco.jpg'
 import janineImg from '../assets/janine.jpg'
 import joaoImg from '../assets/joao.jpg'
 import juliaImg from '../assets/Julia.jpeg'
+import galEd2Auditorio from '../assets/gallery/edicao02-auditorio.png'
+import galEd2Palestra from '../assets/gallery/edicao02-palestra.png'
+import galEd2Brindes from '../assets/gallery/edicao02-brindes.png'
+import galEd1Turma from '../assets/gallery/edicao01-turma.png'
+import galEd1Talk from '../assets/gallery/edicao01-talk.png'
+import galEd1Publico from '../assets/gallery/edicao01-publico.png'
 
 export const CLUB_LINKS = {
-  meetup: 'https://www.meetup.com/aws-cloud-club-at-faculdade-sul-americana/',
+  meetup: 'https://www.meetup.com/pt-br/aws-sbg-unifasam-south-american-university-center/',
   sorteio: 'https://sorteio-student-club.vercel.app/',
   builderCenter: 'https://builder.aws.com/',
   whatsapp: 'https://chat.whatsapp.com/DgJZowP8HH0LmxLgYQT0Pk?mode=gi_t',
@@ -271,6 +277,78 @@ export const TEAM_MEMBERS = [
     linkedin: null,
     captain: false,
     accent: 'pink',
+  },
+]
+
+export const PHOTO_ALBUMS = [
+  {
+    edition: 'EDIÇÃO_02',
+    label: 'Álbum completo — Edição #2',
+    count: '85 fotos e vídeos',
+    href: 'https://photos.app.goo.gl/3UZasMbJAoYHwGMDA',
+  },
+  {
+    edition: 'EDIÇÃO_01',
+    label: 'Álbum completo — Edição #1',
+    count: '36 fotos e vídeos',
+    href: 'https://photos.app.goo.gl/PVjKnB2p2dxw3dGx9',
+  },
+]
+
+export const GALLERY_PHOTOS = [
+  {
+    id: 'ed2-auditorio',
+    edition: 'ed2',
+    editionLabel: 'EDIÇÃO_02',
+    accent: 'blue',
+    src: galEd2Auditorio,
+    title: 'Auditório principal lotado',
+    caption: 'Foto oficial com a comunidade reunida no Hub Goiás durante a Edição #2.',
+  },
+  {
+    id: 'ed2-palestra',
+    edition: 'ed2',
+    editionLabel: 'EDIÇÃO_02',
+    accent: 'purple',
+    src: galEd2Palestra,
+    title: 'Talks no palco principal',
+    caption: 'Palestras técnicas sobre AWS, nuvem e carreira com profissionais da área.',
+  },
+  {
+    id: 'ed2-brindes',
+    edition: 'ed2',
+    editionLabel: 'EDIÇÃO_02',
+    accent: 'orange',
+    src: galEd2Brindes,
+    title: 'Networking e sorteios',
+    caption: 'Premiação dos sorteios, brindes e muita troca entre participantes e organização.',
+  },
+  {
+    id: 'ed1-turma',
+    edition: 'ed1',
+    editionLabel: 'EDIÇÃO_01',
+    accent: 'green',
+    src: galEd1Turma,
+    title: 'O encontro que começou tudo',
+    caption: 'Turma reunida no primeiro encontro presencial do clube em Goiânia.',
+  },
+  {
+    id: 'ed1-talk',
+    edition: 'ed1',
+    editionLabel: 'EDIÇÃO_01',
+    accent: 'pink',
+    src: galEd1Talk,
+    title: 'Arquitetura e bancos de dados',
+    caption: 'Talk técnica "Dados e Gargalos: O Banco de Dados Sobrecarregado" na prática.',
+  },
+  {
+    id: 'ed1-publico',
+    edition: 'ed1',
+    editionLabel: 'EDIÇÃO_01',
+    accent: 'blue',
+    src: galEd1Publico,
+    title: 'Casa cheia no Hub Goiás',
+    caption: 'Estudantes e profissionais acompanhando as palestras no miniauditório.',
   },
 ]
 
