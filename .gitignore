@@ -25,3 +25,8 @@ dist-ssr
 
 # Vercel
 .vercel
+
+# Variáveis locais
+.env
+.env.*
+!.env.example
