@@ -169,8 +169,6 @@ function App() {
   const [openFaq, setOpenFaq] = useState(0)
   const [showWelcome, setShowWelcome] = useState(true)
   const [welcomeClosing, setWelcomeClosing] = useState(false)
-  const [showEventNotice, setShowEventNotice] = useState(false)
-  const [eventNoticeClosing, setEventNoticeClosing] = useState(false)
 
   useEffect(() => {
     if (!showWelcome) return undefined
@@ -193,19 +191,6 @@ function App() {
   }, [welcomeClosing])
 
   useEffect(() => {
-    const showTimer = window.setTimeout(() => setShowEventNotice(true), 1800)
-    return () => window.clearTimeout(showTimer)
-  }, [])
-
-  const closeEventNotice = () => {
-    setEventNoticeClosing(true)
-    window.setTimeout(() => {
-      setShowEventNotice(false)
-      setEventNoticeClosing(false)
-    }, 280)
-  }
-
-  useEffect(() => {
     if (!activeEvent) return undefined
     const onKeyDown = (event) => event.key === 'Escape' && setActiveEvent(null)
     document.body.classList.add('modal-open')
@@ -226,23 +211,6 @@ function App() {
             <img src={welcomeArtwork} alt="Bem-vindo" />
             <span>ENTRAR NO SITE <b>→</b></span>
           </button>
-        </div>
-      )}
-
-      {showEventNotice && (
-        <div className={eventNoticeClosing ? 'event-notice event-notice--closing' : 'event-notice'} role="dialog" aria-label="Novo evento">
-          <button className="event-notice-close" type="button" aria-label="Fechar aviso" onClick={closeEventNotice}>×</button>
-          <a
-            className="event-notice-body"
-            href="https://www.sympla.com.br/evento/aws-student-club-go-3-talks-coffee-break-e-sorteios/3558014"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="event-notice-kicker">💜 NOVO EVENTO</span>
-            <strong>AWS Student Club GO #3 | Talks, Coffee Break e Sorteios</strong>
-            <span className="event-notice-meta">📍 Hub Goiás · 12 de setembro, 14h–18h</span>
-            <span className="event-notice-cta">GARANTIR VAGA NO SYMPLA →</span>
-          </a>
         </div>
       )}
 
