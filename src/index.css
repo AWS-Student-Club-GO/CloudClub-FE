@@ -35,6 +35,12 @@
   --border-interactive: #6f6b63;
 
   /* Official 5-Color AWS Builder Center Mosaic Palette */
+  --bc-solid-orange: #ff6200;
+  --bc-solid-green: #6ee750;
+  --bc-solid-blue: #0578ff;
+  --bc-solid-purple: #b052ff;
+  --bc-solid-pink: #ff4d8b;
+
   --bc-orange: #ff6200;
   --bc-orange-deep: #a6360d;
   --bc-orange-tint: rgba(255, 98, 0, 0.12);
@@ -108,25 +114,32 @@
   /* Core Surfaces */
   --bg-main: #ffffff;
   --bg-surface: #ffffff;
-  --bg-elevated: #f9f9f8;
-  --bg-hover: #f3f3f1;
-  --bg-active: #eaeae6;
-  --bg-subtle: #f7f7f5;
+  --bg-elevated: #f7f7f5;
+  --bg-hover: #efefec;
+  --bg-active: #e6e5e0;
+  --bg-subtle: #f4f4f1;
   --bg-dropdown: #ffffff;
 
   /* Text Hierarchy */
   --text-primary: #080808;
   --text-heading: #080808;
-  --text-secondary: #3b3b35;
+  --text-secondary: #2e2e2a;
   --text-muted: #4c4942;
-  --text-subtle: #6f6b63;
-  --text-disabled: #b7b7b7;
+  --text-subtle: #66635b;
+  --text-disabled: #a8a59e;
 
-  /* Borders & Hairlines */
-  --border-grid: #e0dfdc;
-  --border-default: #b7b5af;
-  --border-subtle: #eeedeb;
-  --border-interactive: #909090;
+  /* Borders & Hairlines (Crisper definition on white) */
+  --border-grid: #cfcec8;
+  --border-default: #8e8c85;
+  --border-subtle: #e5e4df;
+  --border-interactive: #76746e;
+
+  /* Solid vibrant mosaic block fills stay bold on Light Mode */
+  --bc-solid-orange: #ff6200;
+  --bc-solid-green: #6ee750;
+  --bc-solid-blue: #0578ff;
+  --bc-solid-purple: #b052ff;
+  --bc-solid-pink: #ff4d8b;
 
   /* Accessible Light-Mode tones for the 5-Color Mosaic Palette */
   --bc-orange: #d94e00;

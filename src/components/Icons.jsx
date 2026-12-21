@@ -24,6 +24,158 @@ export function BuilderMosaicIcon({ className = '' }) {
   )
 }
 
+export function BuilderTileCluster({ className = '', variant = 'full' }) {
+  // Iconic AWS Builder Center modular geometric color tiles with bold #080808 cutouts
+  if (variant === 'mini') {
+    // Compact 3-tile horizontal strip (Orange dot, Blue opposing D-arcs, Green star)
+    return (
+      <svg
+        className={className}
+        width="108"
+        height="36"
+        viewBox="0 0 180 60"
+        fill="none"
+        aria-hidden="true"
+      >
+        {/* Orange circle tile */}
+        <rect x="0" y="0" width="60" height="60" fill="#ff6200" />
+        <circle cx="30" cy="30" r="14" fill="#080808" />
+
+        {/* Blue opposing half-circles tile */}
+        <rect x="60" y="0" width="60" height="60" fill="#0578ff" />
+        <path d="M72 13A17 17 0 0 1 72 47Z" fill="#080808" />
+        <path d="M108 13A17 17 0 0 0 108 47Z" fill="#080808" />
+
+        {/* Green 4-corner inward arcs tile */}
+        <rect x="120" y="0" width="60" height="60" fill="#6ee750" />
+        <path d="M130 22A12 12 0 0 0 142 10" stroke="#080808" strokeWidth="7" strokeLinecap="round" />
+        <path d="M170 22A12 12 0 0 1 158 10" stroke="#080808" strokeWidth="7" strokeLinecap="round" />
+        <path d="M130 38A12 12 0 0 1 142 50" stroke="#080808" strokeWidth="7" strokeLinecap="round" />
+        <path d="M170 38A12 12 0 0 0 158 50" stroke="#080808" strokeWidth="7" strokeLinecap="round" />
+      </svg>
+    )
+  }
+
+  // Exact 6-tile Builder Center cluster from reference image (4 cols x 3 rows, 60px each)
+  return (
+    <svg
+      className={className}
+      width="240"
+      height="180"
+      viewBox="0 0 240 180"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Row 0, Col 3: Purple quarter-arc tile */}
+      <rect x="180" y="0" width="60" height="60" fill="#b052ff" />
+      <path d="M198 44A24 24 0 0 1 222 20" stroke="#080808" strokeWidth="11" strokeLinecap="square" />
+
+      {/* Row 1, Col 0: Green 4-corner star tile */}
+      <rect x="0" y="60" width="60" height="60" fill="#6ee750" />
+      <path d="M10 83A13 13 0 0 0 23 70" stroke="#080808" strokeWidth="7.5" strokeLinecap="round" />
+      <path d="M50 83A13 13 0 0 1 37 70" stroke="#080808" strokeWidth="7.5" strokeLinecap="round" />
+      <path d="M10 97A13 13 0 0 1 23 110" stroke="#080808" strokeWidth="7.5" strokeLinecap="round" />
+      <path d="M50 97A13 13 0 0 0 37 110" stroke="#080808" strokeWidth="7.5" strokeLinecap="round" />
+
+      {/* Row 1, Col 2: Orange solid dot tile */}
+      <rect x="120" y="60" width="60" height="60" fill="#ff6200" />
+      <circle cx="150" cy="90" r="14.5" fill="#080808" />
+
+      {/* Row 1, Col 3: Blue opposing D-semicircles tile */}
+      <rect x="180" y="60" width="60" height="60" fill="#0578ff" />
+      <path d="M192 73A17 17 0 0 1 192 107Z" fill="#080808" />
+      <path d="M228 73A17 17 0 0 0 228 107Z" fill="#080808" />
+
+      {/* Row 2, Col 1: Pink solid dot tile */}
+      <rect x="60" y="120" width="60" height="60" fill="#ff4d8b" />
+      <circle cx="90" cy="150" r="14.5" fill="#080808" />
+
+      {/* Row 2, Col 3: Green opposing diagonal arcs tile */}
+      <rect x="180" y="120" width="60" height="60" fill="#6ee750" />
+      <path d="M193 145A15 15 0 0 0 208 130" stroke="#080808" strokeWidth="8.5" strokeLinecap="round" />
+      <path d="M227 155A15 15 0 0 0 212 170" stroke="#080808" strokeWidth="8.5" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function BuilderSideCluster({ className = '', pattern = 'a' }) {
+  // Architectural side-margin tile clusters for widescreen viewports (>= 1340px)
+  if (pattern === 'a') {
+    // 3-tile L-cluster: Purple arc + Blue D-arcs + Green diagonal arcs
+    return (
+      <svg className={className} width="104" height="156" viewBox="0 0 120 180" fill="none" aria-hidden="true">
+        <rect x="0" y="0" width="60" height="60" fill="#b052ff" />
+        <path d="M18 44A24 24 0 0 1 42 20" stroke="#080808" strokeWidth="11" strokeLinecap="square" />
+
+        <rect x="0" y="60" width="60" height="60" fill="#0578ff" />
+        <path d="M12 73A17 17 0 0 1 12 107Z" fill="#080808" />
+        <path d="M48 73A17 17 0 0 0 48 107Z" fill="#080808" />
+
+        <rect x="60" y="120" width="60" height="60" fill="#6ee750" />
+        <path d="M73 145A15 15 0 0 0 88 130" stroke="#080808" strokeWidth="8.5" strokeLinecap="round" />
+        <path d="M107 155A15 15 0 0 0 92 170" stroke="#080808" strokeWidth="8.5" strokeLinecap="round" />
+      </svg>
+    )
+  }
+
+  if (pattern === 'b') {
+    // 3-tile staggered cluster: Orange dot + Pink dot + Green 4-corner star
+    return (
+      <svg className={className} width="104" height="156" viewBox="0 0 120 180" fill="none" aria-hidden="true">
+        <rect x="60" y="0" width="60" height="60" fill="#ff6200" />
+        <circle cx="90" cy="30" r="14.5" fill="#080808" />
+
+        <rect x="0" y="60" width="60" height="60" fill="#ff4d8b" />
+        <circle cx="30" cy="90" r="14.5" fill="#080808" />
+
+        <rect x="60" y="120" width="60" height="60" fill="#6ee750" />
+        <path d="M70 143A13 13 0 0 0 83 130" stroke="#080808" strokeWidth="7.5" strokeLinecap="round" />
+        <path d="M110 143A13 13 0 0 1 97 130" stroke="#080808" strokeWidth="7.5" strokeLinecap="round" />
+        <path d="M70 157A13 13 0 0 1 83 170" stroke="#080808" strokeWidth="7.5" strokeLinecap="round" />
+        <path d="M110 157A13 13 0 0 0 97 170" stroke="#080808" strokeWidth="7.5" strokeLinecap="round" />
+      </svg>
+    )
+  }
+
+  if (pattern === 'c') {
+    // 4-tile diagonal stair: Green star + Blue D-arcs + Orange dot + Purple arc
+    return (
+      <svg className={className} width="104" height="208" viewBox="0 0 120 240" fill="none" aria-hidden="true">
+        <rect x="0" y="0" width="60" height="60" fill="#6ee750" />
+        <path d="M10 23A13 13 0 0 0 23 10" stroke="#080808" strokeWidth="7.5" strokeLinecap="round" />
+        <path d="M50 23A13 13 0 0 1 37 10" stroke="#080808" strokeWidth="7.5" strokeLinecap="round" />
+        <path d="M10 37A13 13 0 0 1 23 50" stroke="#080808" strokeWidth="7.5" strokeLinecap="round" />
+        <path d="M50 37A13 13 0 0 0 37 50" stroke="#080808" strokeWidth="7.5" strokeLinecap="round" />
+
+        <rect x="60" y="60" width="60" height="60" fill="#0578ff" />
+        <path d="M72 73A17 17 0 0 1 72 107Z" fill="#080808" />
+        <path d="M108 73A17 17 0 0 0 108 107Z" fill="#080808" />
+
+        <rect x="0" y="120" width="60" height="60" fill="#ff6200" />
+        <circle cx="30" cy="150" r="14.5" fill="#080808" />
+
+        <rect x="0" y="180" width="60" height="60" fill="#b052ff" />
+        <path d="M18 224A24 24 0 0 1 42 200" stroke="#080808" strokeWidth="11" strokeLinecap="square" />
+      </svg>
+    )
+  }
+
+  // Pattern 'd': 3-tile mirror cluster: Pink dot + Purple arc + Blue D-arcs
+  return (
+    <svg className={className} width="104" height="156" viewBox="0 0 120 180" fill="none" aria-hidden="true">
+      <rect x="60" y="0" width="60" height="60" fill="#ff4d8b" />
+      <circle cx="90" cy="30" r="14.5" fill="#080808" />
+
+      <rect x="60" y="60" width="60" height="60" fill="#b052ff" />
+      <path d="M78 104A24 24 0 0 1 102 80" stroke="#080808" strokeWidth="11" strokeLinecap="square" />
+
+      <rect x="0" y="120" width="60" height="60" fill="#0578ff" />
+      <path d="M12 133A17 17 0 0 1 12 167Z" fill="#080808" />
+      <path d="M48 133A17 17 0 0 0 48 167Z" fill="#080808" />
+    </svg>
+  )
+}
+
 export function TerminalIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">

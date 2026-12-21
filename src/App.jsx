@@ -19,6 +19,8 @@ import {
 import {
   ArrowRightIcon,
   BuilderMosaicIcon,
+  BuilderSideCluster,
+  BuilderTileCluster,
   ChevronIcon,
   ClockIcon,
   CloseIcon,
@@ -123,6 +125,25 @@ function App() {
     }
   }, [activeEvent, activePhotoIndex, menuOpen, filteredGallery.length])
 
+  useEffect(() => {
+    const ornaments = document.querySelectorAll('.sc-side-ornament')
+    if (!ornaments.length) return undefined
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('sc-side-ornament--visible')
+          }
+        })
+      },
+      { threshold: 0.12 },
+    )
+
+    ornaments.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
+
   const filteredEvents = useMemo(() => {
     if (eventFilter === 'upcoming') return EVENTS.filter((e) => e.status === 'upcoming')
     if (eventFilter === 'past') return EVENTS.filter((e) => e.status === 'past')
@@ -200,7 +221,13 @@ function App() {
         {/* ==================================================================
             HERO
            ================================================================== */}
-        <section id="inicio" className="sc-hero">
+        <section id="inicio" className="sc-hero sc-has-ornaments">
+          <div className="sc-side-ornament sc-side-ornament--left sc-side-ornament--top" aria-hidden="true">
+            <BuilderSideCluster pattern="a" />
+          </div>
+          <div className="sc-side-ornament sc-side-ornament--right sc-side-ornament--bottom" aria-hidden="true">
+            <BuilderSideCluster pattern="b" />
+          </div>
           <div className="sc-container sc-hero-grid">
             <div className="sc-hero-copy">
               <div className="sc-hero-badges">
@@ -276,6 +303,10 @@ function App() {
                     alt="AWS StudentClub GO"
                   />
                 </div>
+                <div className="sc-hero-frame-footer">
+                  <span className="sc-mono-muted">builder_blocks // go</span>
+                  <BuilderTileCluster className="sc-hero-tiles-mini" variant="mini" />
+                </div>
               </div>
             </div>
           </div>
@@ -313,7 +344,13 @@ function App() {
         {/* ==================================================================
             JOURNEY — Original alternating vertical timeline + 5-color accents
            ================================================================== */}
-        <section id="jornada" className="sc-section">
+        <section id="jornada" className="sc-section sc-has-ornaments">
+          <div className="sc-side-ornament sc-side-ornament--right sc-side-ornament--mid" aria-hidden="true">
+            <BuilderSideCluster pattern="c" />
+          </div>
+          <div className="sc-side-ornament sc-side-ornament--left sc-side-ornament--low" aria-hidden="true">
+            <BuilderSideCluster pattern="d" />
+          </div>
           <div className="sc-container">
             <div className="sc-journey-header">
               <span className="sc-kicker sc-kicker--orange">A jornada de quem faz</span>
@@ -354,7 +391,13 @@ function App() {
         {/* ==================================================================
             EVENTS — Original 3-column horizontal cards + mosaic color accents
            ================================================================== */}
-        <section id="eventos" className="sc-section sc-section--alt">
+        <section id="eventos" className="sc-section sc-section--alt sc-has-ornaments">
+          <div className="sc-side-ornament sc-side-ornament--left sc-side-ornament--mid" aria-hidden="true">
+            <BuilderSideCluster pattern="b" />
+          </div>
+          <div className="sc-side-ornament sc-side-ornament--right sc-side-ornament--low" aria-hidden="true">
+            <BuilderSideCluster pattern="a" />
+          </div>
           <div className="sc-container">
             <div className="sc-split-heading">
               <div>
@@ -471,7 +514,10 @@ function App() {
         {/* ==================================================================
             GALLERY — Real Event Photos + Google Photos Albums
            ================================================================== */}
-        <section id="fotos" className="sc-section">
+        <section id="fotos" className="sc-section sc-has-ornaments">
+          <div className="sc-side-ornament sc-side-ornament--right sc-side-ornament--top" aria-hidden="true">
+            <BuilderSideCluster pattern="d" />
+          </div>
           <div className="sc-container">
             <div className="sc-split-heading">
               <div>
@@ -535,7 +581,9 @@ function App() {
                     <img src={photo.src} alt={`${photo.title} — ${photo.caption}`} loading="lazy" />
                   </div>
                   <div className="sc-gallery-caption">
-                    <span className="sc-mono-edition">{photo.editionLabel}</span>
+                    <span className={`sc-gallery-chip sc-gallery-chip--${photo.edition}`}>
+                      {photo.editionLabel}
+                    </span>
                     <h3>{photo.title}</h3>
                     <p>{photo.caption}</p>
                   </div>
@@ -578,12 +626,14 @@ function App() {
                   className={`sc-manifesto-card sc-manifesto-card--${pillar.accent}`}
                   key={pillar.number}
                 >
-                  <div className="sc-manifesto-top">
-                    <span className="sc-badge sc-badge--grey">{pillar.badge}</span>
+                  <div className="sc-manifesto-band">
+                    <span className="sc-manifesto-badge">{pillar.badge}</span>
                     <span className="sc-manifesto-num">{pillar.number}</span>
                   </div>
-                  <h3>{pillar.title}</h3>
-                  <p>{pillar.text}</p>
+                  <div className="sc-manifesto-body">
+                    <h3>{pillar.title}</h3>
+                    <p>{pillar.text}</p>
+                  </div>
                 </article>
               ))}
             </div>
@@ -593,7 +643,13 @@ function App() {
         {/* ==================================================================
             TEAM GO — Restored v1 2-Column Builder Center Profile Cards + Filter
            ================================================================== */}
-        <section id="time" className="sc-section">
+        <section id="time" className="sc-section sc-has-ornaments">
+          <div className="sc-side-ornament sc-side-ornament--left sc-side-ornament--mid" aria-hidden="true">
+            <BuilderSideCluster pattern="c" />
+          </div>
+          <div className="sc-side-ornament sc-side-ornament--right sc-side-ornament--low" aria-hidden="true">
+            <BuilderSideCluster pattern="b" />
+          </div>
           <div className="sc-container">
             <div className="sc-split-heading">
               <div>
@@ -730,9 +786,15 @@ function App() {
         </section>
 
         {/* ==================================================================
-            FAQ — 5-Color Mosaic Spectrum Indexes
+            FAQ — Unified Purple Accordion
            ================================================================== */}
-        <section id="faq" className="sc-section">
+        <section id="faq" className="sc-section sc-has-ornaments">
+          <div className="sc-side-ornament sc-side-ornament--left sc-side-ornament--mid" aria-hidden="true">
+            <BuilderSideCluster pattern="a" />
+          </div>
+          <div className="sc-side-ornament sc-side-ornament--right sc-side-ornament--top" aria-hidden="true">
+            <BuilderSideCluster pattern="d" />
+          </div>
           <div className="sc-container sc-faq-container">
             <div className="sc-journey-header">
               <span className="sc-kicker sc-kicker--purple">Sem letras miúdas</span>
@@ -771,29 +833,32 @@ function App() {
         </section>
 
         {/* ==================================================================
-            FINAL CTA — Minimalist Card with 3px 5-Color Spectrum Top Border
+            FINAL CTA — Minimalist Card with Builder Center Geometric Tile Cluster
            ================================================================== */}
         <section className="sc-final-cta">
           <div className="sc-container">
             <div className="sc-final-cta-card">
               <div className="sc-frame-spectrum" aria-hidden="true" />
               <div className="sc-final-cta-inner">
-                <div>
-                  <span className="sc-kicker sc-kicker--orange">// proximo_passo</span>
+                <div className="sc-final-cta-copy">
+                  <span className="sc-badge sc-badge--orange">// proximo_passo</span>
                   <h2>A nuvem é grande. Comece em comunidade.</h2>
                   <p>
                     Acompanhe a agenda do AWS StudentClub GO no Meetup e participe dos próximos encontros presenciais e online.
                   </p>
+                  <div className="sc-final-cta-actions">
+                    <ExternalLink className="sc-btn sc-btn--primary" href={CLUB_LINKS.meetup}>
+                      <span>Quero participar</span>
+                      <ExternalIcon />
+                    </ExternalLink>
+                    <ExternalLink className="sc-btn sc-btn--outline" href={CLUB_LINKS.builderCenter}>
+                      <span>AWS Builder Center</span>
+                      <ExternalIcon />
+                    </ExternalLink>
+                  </div>
                 </div>
-                <div className="sc-final-cta-actions">
-                  <ExternalLink className="sc-btn sc-btn--primary" href={CLUB_LINKS.meetup}>
-                    <span>Quero participar</span>
-                    <ExternalIcon />
-                  </ExternalLink>
-                  <ExternalLink className="sc-btn sc-btn--outline" href={CLUB_LINKS.builderCenter}>
-                    <span>AWS Builder Center</span>
-                    <ExternalIcon />
-                  </ExternalLink>
+                <div className="sc-final-cta-art" aria-hidden="true">
+                  <BuilderTileCluster className="sc-tile-cluster" variant="full" />
                 </div>
               </div>
             </div>
