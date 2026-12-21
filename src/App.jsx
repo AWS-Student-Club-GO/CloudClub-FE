@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import awsLogoDark from './assets/AWS_WHT.png'
 import awsLogoLight from './assets/AWS_BLK.png'
-import cloudClubArtwork from './assets/NewLogoClub.png'
+import clubArtwork from './assets/NewLogoClub.png'
 import {
   CERTIFICATES,
   CLUB_LINKS,
@@ -10,29 +10,22 @@ import {
   HERO_TOPICS,
   JOURNEY_STEPS,
   MANIFESTO_PILLARS,
-  SOCIAL_CHANNELS,
+  SOCIAL_LINKS,
   SPONSORS,
   TEAM_MEMBERS,
-  TRENDING_TOPICS,
 } from './data/clubData'
 import {
   ArrowRightIcon,
-  AwardIcon,
-  BookIcon,
   BuilderMosaicIcon,
-  CalendarIcon,
   ChevronIcon,
   ClockIcon,
   CloseIcon,
   CloudIcon,
   ExternalIcon,
   GiftIcon,
-  HelpIcon,
-  HomeIcon,
   MenuIcon,
   MoonIcon,
   PinIcon,
-  SearchIcon,
   SparkIcon,
   SunIcon,
   TerminalIcon,
@@ -40,8 +33,6 @@ import {
   UsersIcon,
 } from './components/Icons'
 import './App.css'
-
-const SECTION_IDS = ['inicio', 'parceiros', 'jornada', 'eventos', 'manifesto', 'time', 'certificados', 'faq']
 
 function ExternalLink({ children, ...props }) {
   return (
@@ -60,7 +51,7 @@ function JourneyIcon({ name }) {
 
 function getInitialTheme() {
   try {
-    const saved = localStorage.getItem('cloudclub-theme')
+    const saved = localStorage.getItem('studentclub-theme')
     if (saved === 'light' || saved === 'dark') return saved
   } catch {
     // ignore storage errors
@@ -70,76 +61,28 @@ function getInitialTheme() {
 
 function App() {
   const [theme, setTheme] = useState(getInitialTheme)
-  const [drawerOpen, setDrawerOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState('inicio')
-  const [searchQuery, setSearchQuery] = useState('')
-  const [searchFocused, setSearchFocused] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const [eventFilter, setEventFilter] = useState('all')
-  const [teamFilter, setTeamFilter] = useState('all')
   const [activeEvent, setActiveEvent] = useState(null)
   const [openFaq, setOpenFaq] = useState(0)
-  const [collapsedGroups, setCollapsedGroups] = useState({
-    explorar: false,
-    comunidade: false,
-    links: false,
-  })
 
-  // Apply theme attribute & persist
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     const meta = document.querySelector('meta[name="theme-color"]')
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#080808' : '#ffffff')
     try {
-      localStorage.setItem('cloudclub-theme', theme)
+      localStorage.setItem('studentclub-theme', theme)
     } catch {
       // ignore storage errors
     }
   }, [theme])
 
-  // Accurate scroll spy for left navigation rail
   useEffect(() => {
-    let ticking = false
-
-    const updateActiveSection = () => {
-      ticking = false
-      const scrollBottom = window.scrollY + window.innerHeight
-      const docHeight = document.documentElement.scrollHeight
-      if (docHeight - scrollBottom < 60) {
-        setActiveSection(SECTION_IDS[SECTION_IDS.length - 1])
-        return
-      }
-
-      const threshold = 150
-      let current = SECTION_IDS[0]
-      for (const id of SECTION_IDS) {
-        const el = document.getElementById(id)
-        if (!el) continue
-        if (el.getBoundingClientRect().top <= threshold) {
-          current = id
-        }
-      }
-      setActiveSection(current)
-    }
-
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true
-        window.requestAnimationFrame(updateActiveSection)
-      }
-    }
-
-    updateActiveSection()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  // Modal & drawer Escape handling + body scroll lock
-  useEffect(() => {
-    if (!activeEvent && !drawerOpen) return undefined
+    if (!activeEvent && !menuOpen) return undefined
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         setActiveEvent(null)
-        setDrawerOpen(false)
+        setMenuOpen(false)
       }
     }
     if (activeEvent) document.body.classList.add('modal-open')
@@ -148,10 +91,7 @@ function App() {
       document.body.classList.remove('modal-open')
       window.removeEventListener('keydown', onKeyDown)
     }
-  }, [activeEvent, drawerOpen])
-
-  const featuredEvent = EVENTS[0]
-  const captains = useMemo(() => TEAM_MEMBERS.filter((m) => m.captain), [])
+  }, [activeEvent, menuOpen])
 
   const filteredEvents = useMemo(() => {
     if (eventFilter === 'upcoming') return EVENTS.filter((e) => e.status === 'upcoming')
@@ -159,981 +99,628 @@ function App() {
     return EVENTS
   }, [eventFilter])
 
-  const filteredTeam = useMemo(() => {
-    if (teamFilter === 'captains') return TEAM_MEMBERS.filter((m) => m.captain)
-    if (teamFilter === 'org') return TEAM_MEMBERS.filter((m) => !m.captain)
-    return TEAM_MEMBERS
-  }, [teamFilter])
-
-  // Instant search across events, team, FAQs, and sections
-  const searchResults = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase()
-    if (!q) return []
-    const results = []
-
-    EVENTS.forEach((ev) => {
-      const hay = `${ev.title} ${ev.edition} ${ev.location} ${ev.description} ${ev.tags.join(' ')}`.toLowerCase()
-      if (hay.includes(q)) {
-        results.push({ type: 'Evento', title: ev.title, meta: `${ev.day} ${ev.month} · ${ev.location}`, action: () => setActiveEvent(ev) })
-      }
-    })
-
-    TEAM_MEMBERS.forEach((member) => {
-      const hay = `${member.name} ${member.role} ${member.work}`.toLowerCase()
-      if (hay.includes(q)) {
-        results.push({ type: 'Time GO', title: member.name, meta: `${member.role} · ${member.work}`, href: '#time' })
-      }
-    })
-
-    FAQS.forEach((faq, index) => {
-      const hay = `${faq.question} ${faq.answer}`.toLowerCase()
-      if (hay.includes(q)) {
-        results.push({
-          type: 'FAQ',
-          title: faq.question,
-          meta: 'Pergunta frequente',
-          href: '#faq',
-          action: () => setOpenFaq(index),
-        })
-      }
-    })
-
-    CERTIFICATES.forEach((cert) => {
-      const hay = `${cert.edition} ${cert.title} certificado`.toLowerCase()
-      if (hay.includes(q)) {
-        results.push({ type: 'Certificado', title: `${cert.edition} — ${cert.title}`, meta: cert.date, href: '#certificados' })
-      }
-    })
-
-    return results.slice(0, 6)
-  }, [searchQuery])
-
-  const toggleGroup = (key) => {
-    setCollapsedGroups((prev) => ({ ...prev, [key]: !prev[key] }))
-  }
-
-  const handleNavClick = (sectionId) => {
-    setActiveSection(sectionId)
-    setDrawerOpen(false)
-  }
-
-  const handleTopicClick = (topic) => {
-    const clean = topic.replace(/^#/, '').replaceAll('-', ' ')
-    setSearchQuery(clean)
-    setSearchFocused(true)
-  }
-
-  const handleResultSelect = (item) => {
-    setSearchFocused(false)
-    setSearchQuery('')
-    if (item.action) item.action()
-    if (item.href) {
-      const el = document.querySelector(item.href)
-      if (el) el.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
+  const closeMenu = () => setMenuOpen(false)
 
   return (
-    <div className="bc-app">
+    <div className="sc-shell">
       {/* ====================================================================
-          TOPBAR — AWS Builder Center Header
+          HEADER — Minimalist AWS Builder Center Topbar
          ==================================================================== */}
-      <header className="bc-topbar">
-        <div className="bc-topbar-left">
-          <button
-            type="button"
-            className="bc-icon-btn bc-menu-btn"
-            aria-label={drawerOpen ? 'Fechar navegação' : 'Abrir navegação'}
-            aria-expanded={drawerOpen}
-            onClick={() => setDrawerOpen((v) => !v)}
-          >
-            {drawerOpen ? <CloseIcon /> : <MenuIcon />}
-          </button>
-
-          <a href="#inicio" className="bc-brand" onClick={() => handleNavClick('inicio')}>
+      <header className="sc-header">
+        <div className="sc-container sc-header-inner">
+          <a href="#inicio" className="sc-brand" onClick={closeMenu}>
             <img
-              className="bc-aws-logo"
+              className="sc-aws-logo"
               src={theme === 'dark' ? awsLogoDark : awsLogoLight}
               alt="AWS"
             />
-            <BuilderMosaicIcon className="bc-mosaic" />
-            <span className="bc-wordmark">Cloud Club GO</span>
+            <BuilderMosaicIcon className="sc-mosaic" />
+            <span className="sc-wordmark">StudentClub GO</span>
           </a>
-        </div>
 
-        <div className="bc-search-wrap">
-          <div className="bc-search-box">
-            <span className="bc-search-icon">
-              <SearchIcon />
-            </span>
-            <input
-              type="search"
-              className="bc-search-input"
-              placeholder="Pesquisar eventos, time, FAQ..."
-              aria-label="Pesquisar no AWS Cloud Club GO"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => window.setTimeout(() => setSearchFocused(false), 180)}
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                className="bc-search-clear"
-                aria-label="Limpar busca"
-                onClick={() => setSearchQuery('')}
-              >
-                <CloseIcon />
-              </button>
-            )}
-          </div>
-
-          {searchFocused && searchQuery.trim().length > 0 && (
-            <div className="bc-search-results" role="listbox" aria-label="Resultados da busca">
-              {searchResults.length > 0 ? (
-                searchResults.map((item, idx) => (
-                  <button
-                    key={`${item.type}-${idx}`}
-                    type="button"
-                    className="bc-search-result-item"
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => handleResultSelect(item)}
-                  >
-                    <span className="bc-badge bc-badge--grey">{item.type}</span>
-                    <div className="bc-search-result-copy">
-                      <strong>{item.title}</strong>
-                      <span>{item.meta}</span>
-                    </div>
-                  </button>
-                ))
-              ) : (
-                <div className="bc-search-empty">Nenhum resultado encontrado para “{searchQuery}”.</div>
-              )}
-            </div>
-          )}
-        </div>
-
-        <div className="bc-topbar-right">
-          <ExternalLink className="bc-topbar-utility" href={CLUB_LINKS.sorteio} title="Sorteios do clube">
-            <GiftIcon />
-            <span>Sorteios</span>
-          </ExternalLink>
-
-          <button
-            type="button"
-            className="bc-icon-btn bc-theme-btn"
-            onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-            aria-label={theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
-            title={theme === 'dark' ? 'Modo claro' : 'Modo escuro'}
+          <nav
+            className={menuOpen ? 'sc-nav sc-nav--open' : 'sc-nav'}
+            aria-label="Navegação principal"
           >
-            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-          </button>
+            <a href="#jornada" onClick={closeMenu}>Sobre</a>
+            <a href="#eventos" onClick={closeMenu}>Eventos</a>
+            <a href="#time" onClick={closeMenu}>Time</a>
+            <a href="#certificados" onClick={closeMenu}>Certificados</a>
+            <a href="#faq" onClick={closeMenu}>FAQ</a>
+            <ExternalLink className="sc-nav-sorteio" href={CLUB_LINKS.sorteio} onClick={closeMenu}>
+              <GiftIcon />
+              <span>Sorteios</span>
+              <ExternalIcon />
+            </ExternalLink>
+            <ExternalLink className="sc-btn sc-btn--primary sc-nav-cta" href={CLUB_LINKS.meetup} onClick={closeMenu}>
+              Entrar no Club
+            </ExternalLink>
+          </nav>
 
-          <ExternalLink className="bc-btn bc-btn--primary bc-topbar-cta" href={CLUB_LINKS.meetup}>
-            Entrar no Club
-          </ExternalLink>
+          <div className="sc-header-controls">
+            <button
+              type="button"
+              className="sc-icon-btn"
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              aria-label={theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
+              title={theme === 'dark' ? 'Modo claro' : 'Modo escuro'}
+            >
+              {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+            </button>
+
+            <button
+              type="button"
+              className="sc-icon-btn sc-menu-toggle"
+              aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              {menuOpen ? <CloseIcon /> : <MenuIcon />}
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Mobile Drawer Backdrop */}
-      {drawerOpen && (
-        <div
-          className="bc-drawer-backdrop"
-          aria-hidden="true"
-          onClick={() => setDrawerOpen(false)}
-        />
-      )}
+      <main>
+        {/* ==================================================================
+            HERO
+           ================================================================== */}
+        <section id="inicio" className="sc-hero">
+          <div className="sc-container sc-hero-grid">
+            <div className="sc-hero-copy">
+              <div className="sc-hero-badges">
+                <span className="sc-badge sc-badge--orange">AWS StudentClub</span>
+                <span className="sc-badge sc-badge--grey">Goiás + Online</span>
+              </div>
 
-      {/* ====================================================================
-          3-COLUMN KERNEL SHELL
-         ==================================================================== */}
-      <div className="bc-shell">
-        {/* LEFT NAVIGATION RAIL */}
-        <aside className={drawerOpen ? 'bc-left-rail bc-left-rail--open' : 'bc-left-rail'} aria-label="Navegação lateral">
-          <nav className="bc-side-nav">
-            <a
-              href="#inicio"
-              className={`bc-nav-link ${activeSection === 'inicio' ? 'bc-nav-link--active' : ''}`}
-              onClick={() => handleNavClick('inicio')}
-            >
-              <HomeIcon />
-              <span>Página inicial</span>
-            </a>
-
-            {/* Group: Explorar */}
-            <div className="bc-nav-group">
-              <button
-                type="button"
-                className="bc-nav-group-btn"
-                aria-expanded={!collapsedGroups.explorar}
-                onClick={() => toggleGroup('explorar')}
-              >
-                <span className="bc-nav-group-label">
-                  <BookIcon />
-                  <span>Explorar</span>
+              <h1 className="sc-hero-title">
+                <span className="sc-hero-line">
+                  <span className="sc-keyword">if</span> building:
                 </span>
-                <ChevronIcon open={!collapsedGroups.explorar} />
-              </button>
+                <span className="sc-hero-line">student_club_go()</span>
+              </h1>
 
-              {!collapsedGroups.explorar && (
-                <div className="bc-nav-group-items">
-                  <a
-                    href="#parceiros"
-                    className={`bc-nav-sublink ${activeSection === 'parceiros' ? 'bc-nav-sublink--active' : ''}`}
-                    onClick={() => handleNavClick('parceiros')}
-                  >
-                    <span>Ecossistema</span>
-                  </a>
-                  <a
-                    href="#jornada"
-                    className={`bc-nav-sublink ${activeSection === 'jornada' ? 'bc-nav-sublink--active' : ''}`}
-                    onClick={() => handleNavClick('jornada')}
-                  >
-                    <span>A jornada</span>
-                  </a>
-                  <a
-                    href="#manifesto"
-                    className={`bc-nav-sublink ${activeSection === 'manifesto' ? 'bc-nav-sublink--active' : ''}`}
-                    onClick={() => handleNavClick('manifesto')}
-                  >
-                    <span>Manifesto</span>
-                  </a>
-                </div>
-              )}
-            </div>
+              <p className="sc-hero-lead">
+                A comunidade oficial AWS em Goiás para estudantes e entusiastas aprenderem computação em nuvem, construírem projetos reais e criarem conexões.
+              </p>
 
-            {/* Group: Comunidade */}
-            <div className="bc-nav-group">
-              <button
-                type="button"
-                className="bc-nav-group-btn"
-                aria-expanded={!collapsedGroups.comunidade}
-                onClick={() => toggleGroup('comunidade')}
-              >
-                <span className="bc-nav-group-label">
-                  <TerminalIcon />
-                  <span>Comunidade</span>
-                </span>
-                <ChevronIcon open={!collapsedGroups.comunidade} />
-              </button>
-
-              {!collapsedGroups.comunidade && (
-                <div className="bc-nav-group-items">
-                  <a
-                    href="#eventos"
-                    className={`bc-nav-sublink ${activeSection === 'eventos' ? 'bc-nav-sublink--active' : ''}`}
-                    onClick={() => handleNavClick('eventos')}
-                  >
-                    <span>Eventos</span>
-                    <em className="bc-new-pill">Novo</em>
-                  </a>
-                  <a
-                    href="#time"
-                    className={`bc-nav-sublink ${activeSection === 'time' ? 'bc-nav-sublink--active' : ''}`}
-                    onClick={() => handleNavClick('time')}
-                  >
-                    <span>Time GO</span>
-                  </a>
-                  <a
-                    href="#certificados"
-                    className={`bc-nav-sublink ${activeSection === 'certificados' ? 'bc-nav-sublink--active' : ''}`}
-                    onClick={() => handleNavClick('certificados')}
-                  >
-                    <span>Certificados</span>
-                  </a>
-                  <a
-                    href="#faq"
-                    className={`bc-nav-sublink ${activeSection === 'faq' ? 'bc-nav-sublink--active' : ''}`}
-                    onClick={() => handleNavClick('faq')}
-                  >
-                    <span>FAQ</span>
-                  </a>
-                </div>
-              )}
-            </div>
-
-            {/* Group: Programas & Links */}
-            <div className="bc-nav-group">
-              <button
-                type="button"
-                className="bc-nav-group-btn"
-                aria-expanded={!collapsedGroups.links}
-                onClick={() => toggleGroup('links')}
-              >
-                <span className="bc-nav-group-label">
-                  <UsersIcon />
-                  <span>Conectar</span>
-                </span>
-                <ChevronIcon open={!collapsedGroups.links} />
-              </button>
-
-              {!collapsedGroups.links && (
-                <div className="bc-nav-group-items">
-                  <ExternalLink className="bc-nav-sublink" href={CLUB_LINKS.sorteio} onClick={() => setDrawerOpen(false)}>
-                    <span>Sorteios</span>
-                    <ExternalIcon />
-                  </ExternalLink>
-                  <ExternalLink className="bc-nav-sublink" href={CLUB_LINKS.meetup} onClick={() => setDrawerOpen(false)}>
-                    <span>Meetup Oficial</span>
-                    <ExternalIcon />
-                  </ExternalLink>
-                  <ExternalLink className="bc-nav-sublink" href={CLUB_LINKS.whatsapp} onClick={() => setDrawerOpen(false)}>
-                    <span>Grupo WhatsApp</span>
-                    <ExternalIcon />
-                  </ExternalLink>
-                  <ExternalLink className="bc-nav-sublink" href={CLUB_LINKS.discord} onClick={() => setDrawerOpen(false)}>
-                    <span>Servidor Discord</span>
-                    <ExternalIcon />
-                  </ExternalLink>
-                  <ExternalLink className="bc-nav-sublink" href={CLUB_LINKS.builderCenter} onClick={() => setDrawerOpen(false)}>
-                    <span>AWS Builder Center</span>
-                    <ExternalIcon />
-                  </ExternalLink>
-                </div>
-              )}
-            </div>
-          </nav>
-
-          <div className="bc-left-rail-footer">
-            <span className="bc-rail-meta">AWS Student Builder Group</span>
-            <span className="bc-rail-meta">Goiânia, GO · Brasil</span>
-          </div>
-        </aside>
-
-        {/* CENTER CONTENT + RIGHT ASIDE + FOOTER WRAPPER */}
-        <div className="bc-workspace">
-          <div className="bc-columns">
-            {/* MAIN EDITORIAL COLUMN */}
-            <main className="bc-main">
-              {/* HERO */}
-              <section id="inicio" className="bc-hero">
-                <div className="bc-hero-copy">
-                  <div className="bc-hero-eyebrow">
-                    <span className="bc-badge bc-badge--orange">AWS Student Club</span>
-                    <span className="bc-badge bc-badge--grey">Goiás + Online</span>
-                  </div>
-
-                  <h1 className="bc-hero-title">
-                    <span className="bc-hero-line">
-                      <span className="bc-keyword">if</span> building:
-                    </span>
-                    <span className="bc-hero-line">cloud_club_go()</span>
-                  </h1>
-
-                  <p className="bc-hero-lead">
-                    Junte-se à comunidade oficial de estudantes e builders apaixonados por AWS em Goiás.
-                    Aprenda computação em nuvem na prática, construa projetos reais e conecte-se com quem faz a nuvem acontecer.
-                  </p>
-
-                  <div className="bc-hero-actions">
-                    <a className="bc-btn bc-btn--primary" href="#eventos">
-                      Ver próximos eventos
-                    </a>
-                    <ExternalLink className="bc-btn bc-btn--outline" href={CLUB_LINKS.meetup}>
-                      <span>Entrar no Meetup</span>
-                      <ExternalIcon />
-                    </ExternalLink>
-                    <a className="bc-text-link" href="#jornada">
-                      <span>Conhecer a jornada</span>
-                      <ArrowRightIcon />
-                    </a>
-                  </div>
-
-                  <div className="bc-tags" aria-label="Tópicos do clube">
-                    {HERO_TOPICS.map((tag) => (
-                      <button
-                        key={tag}
-                        type="button"
-                        className="bc-tag"
-                        onClick={() => handleTopicClick(tag)}
-                      >
-                        {tag}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="bc-hero-visual">
-                  <div className="bc-hero-frame">
-                    <div className="bc-hero-frame-bar">
-                      <span>cloud_club_go.svg</span>
-                      <span className="bc-status-dot">online</span>
-                    </div>
-                    <div className="bc-hero-frame-body">
-                      <img
-                        className="bc-hero-logo"
-                        src={cloudClubArtwork}
-                        alt="AWS Student Club GO — Mapa pixelado de Goiás"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              {/* PARTNERS / ECOSYSTEM */}
-              <section id="parceiros" className="bc-section">
-                <div className="bc-section-header">
-                  <h2 className="bc-section-title">Apoio &amp; Ecossistema</h2>
-                  <span className="bc-section-meta">Parceiros que fortalecem a comunidade</span>
-                </div>
-
-                <div className="bc-partners-grid">
-                  {SPONSORS.map((sponsor) => (
-                    <div className="bc-partner-cell" key={sponsor.name}>
-                      <img
-                        src={theme === 'dark' ? sponsor.srcDark : sponsor.srcLight}
-                        alt={sponsor.name}
-                        className={[
-                          'bc-partner-logo',
-                          sponsor.isClub ? 'bc-partner-logo--club' : '',
-                          sponsor.monoInvertDark && theme === 'dark' ? 'bc-partner-logo--invert' : '',
-                        ]
-                          .filter(Boolean)
-                          .join(' ')}
-                      />
-                    </div>
-                  ))}
-                </div>
-              </section>
-
-              {/* JOURNEY (SPOTLIGHT GRID) */}
-              <section id="jornada" className="bc-section">
-                <div className="bc-section-header">
-                  <div>
-                    <h2 className="bc-section-title">A jornada</h2>
-                    <p className="bc-section-subtitle">
-                      Você não precisa saber tudo. Só precisa começar e construir junto com a comunidade.
-                    </p>
-                  </div>
-                  <span className="bc-mono-counter">01 → 04</span>
-                </div>
-
-                <div className="bc-journey-grid">
-                  {JOURNEY_STEPS.map((step) => (
-                    <article className="bc-journey-card" key={step.number}>
-                      <div className="bc-journey-top">
-                        <span className="bc-journey-step">
-                          {step.number} // {step.eyebrow}
-                        </span>
-                        <span className="bc-journey-icon">
-                          <JourneyIcon name={step.icon} />
-                        </span>
-                      </div>
-                      <h3>{step.title}</h3>
-                      <p>{step.text}</p>
-                      <span className="bc-tag bc-tag--static">{step.tag}</span>
-                    </article>
-                  ))}
-                </div>
-              </section>
-
-              {/* EVENTS (EXPLORAR FEED STYLE) */}
-              <section id="eventos" className="bc-section">
-                <div className="bc-section-header bc-section-header--wrap">
-                  <div>
-                    <h2 className="bc-section-title">Eventos</h2>
-                    <p className="bc-section-subtitle">
-                      Pontos de encontro para experimentar, perguntar, errar rápido e sair com novas conexões.
-                    </p>
-                  </div>
-
-                  <div className="bc-segmented" role="tablist" aria-label="Filtrar eventos">
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={eventFilter === 'all'}
-                      className={eventFilter === 'all' ? 'bc-segmented-btn bc-segmented-btn--active' : 'bc-segmented-btn'}
-                      onClick={() => setEventFilter('all')}
-                    >
-                      Todos
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={eventFilter === 'upcoming'}
-                      className={eventFilter === 'upcoming' ? 'bc-segmented-btn bc-segmented-btn--active' : 'bc-segmented-btn'}
-                      onClick={() => setEventFilter('upcoming')}
-                    >
-                      Próximo
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={eventFilter === 'past'}
-                      className={eventFilter === 'past' ? 'bc-segmented-btn bc-segmented-btn--active' : 'bc-segmented-btn'}
-                      onClick={() => setEventFilter('past')}
-                    >
-                      Anteriores
-                    </button>
-                  </div>
-                </div>
-
-                <div className="bc-feed">
-                  {filteredEvents.map((event) => (
-                    <article className="bc-event-card" key={event.id}>
-                      <div className="bc-event-head">
-                        <div className="bc-event-date-block" aria-label={`${event.day} de ${event.month}`}>
-                          <strong>{event.day}</strong>
-                          <span>{event.month}</span>
-                        </div>
-
-                        <div className="bc-event-head-meta">
-                          <div className="bc-event-badges">
-                            <span className="bc-mono-edition">{event.edition}</span>
-                            <span
-                              className={`bc-badge ${
-                                event.status === 'upcoming' ? 'bc-badge--orange' : 'bc-badge--grey'
-                              }`}
-                            >
-                              {event.statusLabel}
-                            </span>
-                          </div>
-                          <h3 className="bc-event-title">{event.title}</h3>
-                        </div>
-                      </div>
-
-                      <p className="bc-event-summary">{event.summary}</p>
-
-                      <div className="bc-event-facts">
-                        <span>
-                          <PinIcon /> {event.location}
-                        </span>
-                        <span>
-                          <ClockIcon /> {event.time}
-                        </span>
-                        <span>
-                          <TicketIcon /> {event.price}
-                        </span>
-                      </div>
-
-                      <div className="bc-tags">
-                        {event.tags.map((tag) => (
-                          <span className="bc-tag bc-tag--static" key={tag}>
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="bc-event-actions">
-                        <button
-                          type="button"
-                          className="bc-btn bc-btn--outline"
-                          onClick={() => setActiveEvent(event)}
-                        >
-                          Ver detalhes
-                        </button>
-                        <ExternalLink
-                          className={
-                            event.status === 'upcoming'
-                              ? 'bc-btn bc-btn--primary'
-                              : 'bc-text-link'
-                          }
-                          href={event.link}
-                        >
-                          <span>{event.status === 'upcoming' ? 'Garantir vaga no Sympla' : 'Página do evento'}</span>
-                          <ExternalIcon />
-                        </ExternalLink>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-
-                <ExternalLink className="bc-load-more" href={CLUB_LINKS.meetup}>
-                  <span>Acompanhar agenda completa no Meetup</span>
+              <div className="sc-hero-actions">
+                <a className="sc-btn sc-btn--primary" href="#eventos">
+                  <span>Ver próximos eventos</span>
                   <ArrowRightIcon />
-                </ExternalLink>
-              </section>
+                </a>
+                <a className="sc-btn sc-btn--outline" href="#jornada">
+                  <span>Conhecer o Club</span>
+                </a>
+              </div>
 
-              {/* MANIFESTO */}
-              <section id="manifesto" className="bc-section">
-                <div className="bc-section-header">
-                  <div>
-                    <h2 className="bc-section-title">Nós somos a nuvem</h2>
-                    <p className="bc-section-subtitle">
-                      Uma comunidade funciona quando todo mundo encontra espaço para aprender e algo para compartilhar.
-                    </p>
+              <div className="sc-social-row" aria-label="Redes sociais">
+                {SOCIAL_LINKS.map((social) => (
+                  <ExternalLink key={social.label} className="sc-social-link" href={social.href}>
+                    <span>{social.label}</span>
+                    <ExternalIcon />
+                  </ExternalLink>
+                ))}
+              </div>
+
+              <div className="sc-tags" aria-label="Tópicos">
+                {HERO_TOPICS.map((tag) => (
+                  <span className="sc-tag" key={tag}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="sc-hero-visual">
+              <div className="sc-hero-frame">
+                <div className="sc-hero-frame-bar">
+                  <span>aws_studentclub_go.svg</span>
+                  <span className="sc-status-dot">online</span>
+                </div>
+                <div className="sc-hero-frame-body">
+                  <img
+                    className="sc-hero-logo"
+                    src={clubArtwork}
+                    alt="AWS StudentClub GO"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            PARTNERS / ECOSYSTEM
+           ================================================================== */}
+        <section className="sc-partners" aria-label="Parceiros e apoiadores">
+          <div className="sc-container">
+            <div className="sc-partners-head">
+              <span className="sc-kicker">Apoio &amp; Ecossistema</span>
+              <span className="sc-mono-muted">Parceiros da comunidade</span>
+            </div>
+            <div className="sc-partners-grid">
+              {SPONSORS.map((sponsor) => (
+                <div className="sc-partner-cell" key={sponsor.name}>
+                  <img
+                    src={theme === 'dark' ? sponsor.srcDark : sponsor.srcLight}
+                    alt={sponsor.name}
+                    className={[
+                      'sc-partner-logo',
+                      sponsor.isClub ? 'sc-partner-logo--club' : '',
+                      sponsor.monoInvertDark && theme === 'dark' ? 'sc-partner-logo--invert' : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            JOURNEY — Original alternating vertical timeline + Builder Center style
+           ================================================================== */}
+        <section id="jornada" className="sc-section">
+          <div className="sc-container">
+            <div className="sc-journey-header">
+              <span className="sc-kicker">A jornada de quem faz</span>
+              <h2 className="sc-section-title">O que acontece aqui.</h2>
+              <p className="sc-section-lead">
+                Você não precisa saber tudo. Só precisa começar.
+              </p>
+            </div>
+
+            <div className="sc-journey-timeline">
+              <div className="sc-journey-line" aria-hidden="true">
+                <span className="sc-journey-marker" />
+              </div>
+
+              {JOURNEY_STEPS.map((step, index) => (
+                <article
+                  className={`sc-journey-card ${index % 2 ? 'sc-journey-card--right' : ''}`}
+                  key={step.number}
+                >
+                  <div className="sc-journey-meta">
+                    <span>{step.eyebrow}</span>
+                    <b>ETAPA_{step.number}</b>
                   </div>
-                </div>
+                  <div className="sc-journey-icon" aria-hidden="true">
+                    <JourneyIcon name={step.icon} />
+                  </div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                  <span className="sc-tag">{step.tag}</span>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-                <div className="bc-manifesto-grid">
-                  {MANIFESTO_PILLARS.map((pillar) => (
-                    <article
-                      className={`bc-manifesto-card bc-manifesto-card--${pillar.accent}`}
-                      key={pillar.number}
-                    >
-                      <div className="bc-manifesto-top">
-                        <span className="bc-badge bc-badge--grey">{pillar.badge}</span>
-                        <span className="bc-manifesto-num">{pillar.number}</span>
-                      </div>
-                      <h3>{pillar.title}</h3>
-                      <p>{pillar.text}</p>
-                    </article>
-                  ))}
-                </div>
-              </section>
+        {/* ==================================================================
+            EVENTS — Original 3-column horizontal cards + Builder Center style
+           ================================================================== */}
+        <section id="eventos" className="sc-section sc-section--alt">
+          <div className="sc-container">
+            <div className="sc-split-heading">
+              <div>
+                <span className="sc-kicker">Agenda // StudentClub</span>
+                <h2 className="sc-section-title">Eventos não são plateia.</h2>
+                <p className="sc-section-subtitle">
+                  São pontos de encontro para experimentar, perguntar, errar rápido e sair com novas conexões.
+                </p>
+              </div>
 
-              {/* TEAM GO */}
-              <section id="time" className="bc-section">
-                <div className="bc-section-header bc-section-header--wrap">
-                  <div>
-                    <h2 className="bc-section-title">Time GO</h2>
-                    <p className="bc-section-subtitle">
-                      Gente que organiza, comunica, cria, grava, conecta parceiros e mantém a comunidade no ar.
-                    </p>
+              <div className="sc-segmented" role="tablist" aria-label="Filtrar eventos">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={eventFilter === 'all'}
+                  className={eventFilter === 'all' ? 'sc-segmented-btn sc-segmented-btn--active' : 'sc-segmented-btn'}
+                  onClick={() => setEventFilter('all')}
+                >
+                  Todos
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={eventFilter === 'upcoming'}
+                  className={eventFilter === 'upcoming' ? 'sc-segmented-btn sc-segmented-btn--active' : 'sc-segmented-btn'}
+                  onClick={() => setEventFilter('upcoming')}
+                >
+                  Próximo
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={eventFilter === 'past'}
+                  className={eventFilter === 'past' ? 'sc-segmented-btn sc-segmented-btn--active' : 'sc-segmented-btn'}
+                  onClick={() => setEventFilter('past')}
+                >
+                  Anteriores
+                </button>
+              </div>
+            </div>
+
+            <div className="sc-events-list">
+              {filteredEvents.map((event) => (
+                <article
+                  className={`sc-event-card ${event.status === 'upcoming' ? 'sc-event-card--upcoming' : ''}`}
+                  key={event.id}
+                >
+                  <div className="sc-event-date">
+                    <strong>{event.day}</strong>
+                    <span>{event.month}</span>
                   </div>
 
-                  <div className="bc-segmented" role="tablist" aria-label="Filtrar time">
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={teamFilter === 'all'}
-                      className={teamFilter === 'all' ? 'bc-segmented-btn bc-segmented-btn--active' : 'bc-segmented-btn'}
-                      onClick={() => setTeamFilter('all')}
-                    >
-                      Todos ({TEAM_MEMBERS.length})
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={teamFilter === 'captains'}
-                      className={teamFilter === 'captains' ? 'bc-segmented-btn bc-segmented-btn--active' : 'bc-segmented-btn'}
-                      onClick={() => setTeamFilter('captains')}
-                    >
-                      Capitania
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={teamFilter === 'org'}
-                      className={teamFilter === 'org' ? 'bc-segmented-btn bc-segmented-btn--active' : 'bc-segmented-btn'}
-                      onClick={() => setTeamFilter('org')}
-                    >
-                      Organização
-                    </button>
-                  </div>
-                </div>
-
-                <div className="bc-team-grid">
-                  {filteredTeam.map((member) => (
-                    <article className="bc-member-card" key={member.name}>
-                      <div className="bc-member-avatar">
-                        <img src={member.img} alt={member.name} loading="lazy" />
-                      </div>
-                      <div className="bc-member-info">
-                        <div className="bc-member-head">
-                          <h3>{member.name}</h3>
-                          {member.linkedin ? (
-                            <ExternalLink className="bc-follow-link" href={member.linkedin}>
-                              + LinkedIn
-                            </ExternalLink>
-                          ) : (
-                            <span className="bc-follow-muted">Em breve</span>
-                          )}
-                        </div>
-                        <span
-                          className={`bc-badge ${member.captain ? 'bc-badge--orange' : 'bc-badge--grey'}`}
-                        >
-                          {member.role}
-                        </span>
-                        <p className="bc-member-work">{member.work}</p>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </section>
-
-              {/* CERTIFICATES */}
-              <section id="certificados" className="bc-section">
-                <div className="bc-section-header">
-                  <div>
-                    <h2 className="bc-section-title">Certificados</h2>
-                    <p className="bc-section-subtitle">
-                      Participou de uma edição? Encontre e baixe o seu certificado oficial de participação.
-                    </p>
-                  </div>
-                  <AwardIcon />
-                </div>
-
-                <div className="bc-cert-list">
-                  {CERTIFICATES.map((cert) => (
-                    <div className="bc-cert-row" key={cert.edition}>
-                      <div className="bc-cert-info">
-                        <div className="bc-cert-meta">
-                          <span className="bc-mono-edition">{cert.edition}</span>
-                          <span className="bc-cert-date">{cert.date}</span>
-                          {cert.status === 'available' ? (
-                            <span className="bc-badge bc-badge--green">Disponível</span>
-                          ) : (
-                            <span className="bc-badge bc-badge--blue">Em breve</span>
-                          )}
-                        </div>
-                        <h3>{cert.title}</h3>
-                      </div>
-
-                      {cert.href ? (
-                        <ExternalLink className="bc-btn bc-btn--outline" href={cert.href}>
-                          <span>Acessar pasta</span>
-                          <ExternalIcon />
-                        </ExternalLink>
-                      ) : (
-                        <span className="bc-cert-pending">Disponível após o evento #3</span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </section>
-
-              {/* FAQ */}
-              <section id="faq" className="bc-section">
-                <div className="bc-section-header">
-                  <div>
-                    <h2 className="bc-section-title">Perguntas frequentes</h2>
-                    <p className="bc-section-subtitle">
-                      Tudo o que você precisa saber para participar, aprender e contribuir com o clube.
-                    </p>
-                  </div>
-                  <HelpIcon />
-                </div>
-
-                <div className="bc-faq-list">
-                  {FAQS.map((faq, index) => {
-                    const isOpen = openFaq === index
-                    return (
-                      <article
-                        className={isOpen ? 'bc-faq-item bc-faq-item--open' : 'bc-faq-item'}
-                        key={faq.question}
+                  <div className="sc-event-main">
+                    <div className="sc-event-badges">
+                      <span className="sc-mono-edition">{event.edition}</span>
+                      <span
+                        className={`sc-badge ${
+                          event.status === 'upcoming' ? 'sc-badge--orange' : 'sc-badge--grey'
+                        }`}
                       >
-                        <button
-                          type="button"
-                          className="bc-faq-trigger"
-                          aria-expanded={isOpen}
-                          aria-controls={`faq-panel-${index}`}
-                          onClick={() => setOpenFaq(isOpen ? null : index)}
-                        >
-                          <span className="bc-faq-index">{String(index + 1).padStart(2, '0')}</span>
-                          <span className="bc-faq-question">{faq.question}</span>
-                          <ChevronIcon open={isOpen} />
-                        </button>
-                        <div id={`faq-panel-${index}`} className="bc-faq-panel" aria-hidden={!isOpen}>
-                          <div className="bc-faq-panel-inner">
-                            <p>{faq.answer}</p>
-                          </div>
-                        </div>
-                      </article>
-                    )
-                  })}
-                </div>
-              </section>
+                        {event.statusLabel}
+                      </span>
+                    </div>
 
-              {/* KERNEL MINT PROMO BANNER (FINAL CTA) */}
-              <section className="bc-section bc-section--last">
-                <div className="bc-kernel-banner">
-                  <div className="bc-kernel-banner-copy">
-                    <span className="bc-kernel-kicker">// proximo_passo</span>
-                    <h2>A nuvem é grande. Comece em comunidade.</h2>
-                    <p>
-                      Entre no Meetup para receber avisos das próximas edições ou conecte-se direto no nosso grupo do WhatsApp.
-                    </p>
-                  </div>
-                  <div className="bc-kernel-banner-actions">
-                    <ExternalLink className="bc-btn bc-btn--banner-solid" href={CLUB_LINKS.meetup}>
-                      <span>Quero participar</span>
-                      <ExternalIcon />
-                    </ExternalLink>
-                    <ExternalLink className="bc-btn bc-btn--banner-outline" href={CLUB_LINKS.whatsapp}>
-                      <span>Entrar no WhatsApp</span>
-                      <ArrowRightIcon />
-                    </ExternalLink>
-                  </div>
-                </div>
-              </section>
-            </main>
+                    <h3>{event.title}</h3>
 
-            {/* RIGHT UTILITY ASIDE — Builder Center Widgets */}
-            <aside className="bc-right-rail" aria-label="Destaques e canais da comunidade">
-              {/* Widget: Próximo evento */}
-              <section className="bc-widget">
-                <div className="bc-widget-head">
-                  <h2 className="bc-widget-title">Próximo evento</h2>
-                  <span className="bc-badge bc-badge--blue">Inscrições abertas</span>
-                </div>
+                    <div className="sc-event-facts">
+                      <span>
+                        <PinIcon /> {event.location}
+                      </span>
+                      <span>
+                        <ClockIcon /> {event.time}
+                      </span>
+                      <span>
+                        <TicketIcon /> {event.price}
+                      </span>
+                    </div>
 
-                <div className="bc-aside-event">
-                  <div className="bc-aside-event-top">
-                    <span className="bc-mono-edition">{featuredEvent.edition}</span>
-                    <ExternalLink className="bc-follow-link" href={featuredEvent.link}>
-                      + Inscrever
-                    </ExternalLink>
+                    <div className="sc-tags">
+                      {event.tags.map((tag) => (
+                        <span className="sc-tag" key={tag}>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <h3>{featuredEvent.title}</h3>
-                  <div className="bc-aside-meta-list">
-                    <span>
-                      <CalendarIcon /> 12 de setembro · 14h–18h
-                    </span>
-                    <span>
-                      <PinIcon /> {featuredEvent.location}
-                    </span>
-                    <span>
-                      <TicketIcon /> {featuredEvent.price}
-                    </span>
-                  </div>
-                  <div className="bc-aside-event-actions">
-                    <button
-                      type="button"
-                      className="bc-btn bc-btn--outline bc-btn--sm"
-                      onClick={() => setActiveEvent(featuredEvent)}
-                    >
+
+                  <div className="sc-event-actions">
+                    <button type="button" onClick={() => setActiveEvent(event)}>
                       Detalhes
                     </button>
-                    <ExternalLink className="bc-btn bc-btn--primary bc-btn--sm" href={featuredEvent.link}>
-                      Garantir vaga
+                    <ExternalLink
+                      className={event.status === 'upcoming' ? 'sc-event-link--primary' : ''}
+                      href={event.link}
+                    >
+                      <span>{event.status === 'upcoming' ? 'Inscrever-se' : 'Página do evento'}</span>
+                      <ExternalIcon />
                     </ExternalLink>
                   </div>
-                </div>
-              </section>
+                </article>
+              ))}
+            </div>
 
-              {/* Widget: Espaços / Canais */}
-              <section className="bc-widget">
-                <h2 className="bc-widget-title">Canais da comunidade</h2>
-                <div className="bc-channel-list">
-                  {SOCIAL_CHANNELS.map((channel) => (
-                    <div className="bc-channel-item" key={channel.id}>
-                      <div className="bc-channel-head">
-                        <div className="bc-channel-badge-sq" aria-hidden="true">
-                          {channel.label.slice(0, 2).toUpperCase()}
-                        </div>
-                        <div className="bc-channel-titles">
-                          <strong>{channel.label}</strong>
-                          <span>{channel.handle}</span>
-                        </div>
-                        <ExternalLink className="bc-follow-link" href={channel.href}>
-                          + {channel.actionLabel}
-                        </ExternalLink>
-                      </div>
-                      <p className="bc-channel-desc">{channel.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </section>
+            <div className="sc-events-bottom">
+              <p>O próximo encontro pode começar com você.</p>
+              <ExternalLink className="sc-btn sc-btn--outline" href={CLUB_LINKS.meetup}>
+                <span>Acompanhar a agenda no Meetup</span>
+                <ArrowRightIcon />
+              </ExternalLink>
+            </div>
+          </div>
+        </section>
 
-              {/* Widget: Tópicos em alta */}
-              <section className="bc-widget">
-                <h2 className="bc-widget-title">Tópicos em alta</h2>
-                <div className="bc-tags">
-                  {TRENDING_TOPICS.map((topic) => (
-                    <button
-                      key={topic}
-                      type="button"
-                      className="bc-tag"
-                      onClick={() => handleTopicClick(topic)}
-                    >
-                      {topic}
-                    </button>
-                  ))}
-                </div>
-              </section>
+        {/* ==================================================================
+            MANIFESTO
+           ================================================================== */}
+        <section id="manifesto" className="sc-section">
+          <div className="sc-container">
+            <div className="sc-heading-block">
+              <span className="sc-kicker">Escolha seu caminho</span>
+              <h2 className="sc-section-title">
+                Nós somos <span className="sc-accent-text">a nuvem.</span>
+              </h2>
+              <p className="sc-section-subtitle">
+                Uma comunidade funciona quando todo mundo encontra espaço para aprender e algo para compartilhar.
+              </p>
+            </div>
 
-              {/* Widget: Apoie o clube (mirrors Wishlist) */}
-              <section className="bc-widget">
-                <h2 className="bc-widget-title">Apoie o clube</h2>
-                <p className="bc-widget-copy">
-                  Sua empresa quer apoiar encontros presenciais, workshops ou conectar-se com talentos de cloud em Goiás?
+            <div className="sc-manifesto-grid">
+              {MANIFESTO_PILLARS.map((pillar) => (
+                <article
+                  className={`sc-manifesto-card sc-manifesto-card--${pillar.accent}`}
+                  key={pillar.number}
+                >
+                  <div className="sc-manifesto-top">
+                    <span className="sc-badge sc-badge--grey">{pillar.badge}</span>
+                    <span className="sc-manifesto-num">{pillar.number}</span>
+                  </div>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            TEAM GO
+           ================================================================== */}
+        <section id="time" className="sc-section sc-section--alt">
+          <div className="sc-container">
+            <div className="sc-split-heading">
+              <div>
+                <span className="sc-kicker">Por trás do Club</span>
+                <h2 className="sc-section-title">Time GO.</h2>
+                <p className="sc-section-subtitle">
+                  Gente que organiza, comunica, cria, grava, conecta parceiros e mantém a comunidade no ar.
                 </p>
-                <a className="bc-btn bc-btn--outline bc-btn--sm" href={CLUB_LINKS.email}>
-                  Enviar proposta
-                </a>
-              </section>
+              </div>
+              <span className="sc-mono-muted">{TEAM_MEMBERS.length} organizadores</span>
+            </div>
 
-              {/* Widget: Capitania (mirrors Quem seguir) */}
-              <section className="bc-widget">
-                <h2 className="bc-widget-title">Capitania</h2>
-                <div className="bc-captains-list">
-                  {captains.map((cap) => (
-                    <div className="bc-captain-row" key={cap.name}>
-                      <img src={cap.img} alt={cap.name} className="bc-captain-avatar" loading="lazy" />
-                      <div className="bc-captain-meta">
-                        <strong>{cap.name}</strong>
-                        <span className="bc-badge bc-badge--orange">{cap.role}</span>
-                      </div>
-                      <ExternalLink className="bc-follow-link" href={cap.linkedin}>
-                        + Seguir
+            <div className="sc-team-track" aria-label="Integrantes do time GO">
+              {TEAM_MEMBERS.map((member, index) => (
+                <article className="sc-team-card" key={member.name}>
+                  <div className="sc-team-bar">
+                    <span>member_{String(index + 1).padStart(2, '0')}</span>
+                    <span className={`sc-badge ${member.captain ? 'sc-badge--orange' : 'sc-badge--grey'}`}>
+                      {member.captain ? 'Capitania' : member.role}
+                    </span>
+                  </div>
+
+                  <div className="sc-team-photo">
+                    <img src={member.img} alt={member.name} loading="lazy" />
+                  </div>
+
+                  <div className="sc-team-body">
+                    <h3>{member.name}</h3>
+                    <span className="sc-team-role">{member.role}</span>
+                    <p>{member.work}</p>
+                    {member.linkedin ? (
+                      <ExternalLink className="sc-team-link" href={member.linkedin}>
+                        <span>LinkedIn</span>
+                        <ExternalIcon />
                       </ExternalLink>
-                    </div>
-                  ))}
+                    ) : (
+                      <span className="sc-team-link sc-team-link--muted">Perfil em breve</span>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="sc-drag-hint">← arraste para conhecer todo o time →</p>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            CERTIFICATES + WHATSAPP COMMUNITY SPLIT
+           ================================================================== */}
+        <section id="certificados" className="sc-section">
+          <div className="sc-container">
+            <div className="sc-community-grid">
+              <div className="sc-panel">
+                <span className="sc-kicker">Seu histórico na nuvem</span>
+                <h2 className="sc-panel-title">Certificados dos encontros.</h2>
+                <p className="sc-panel-copy">
+                  Participou de uma edição? Encontre e baixe o seu certificado oficial de participação.
+                </p>
+
+                <div className="sc-cert-list">
+                  {CERTIFICATES.map((cert) =>
+                    cert.href ? (
+                      <ExternalLink className="sc-cert-item" href={cert.href} key={cert.edition}>
+                        <div className="sc-cert-left">
+                          <span className="sc-mono-edition">{cert.edition}</span>
+                          <span className="sc-badge sc-badge--green">Disponível</span>
+                        </div>
+                        <span className="sc-cert-action">
+                          Acessar <ExternalIcon />
+                        </span>
+                      </ExternalLink>
+                    ) : (
+                      <div className="sc-cert-item sc-cert-item--soon" key={cert.edition}>
+                        <div className="sc-cert-left">
+                          <span className="sc-mono-edition">{cert.edition}</span>
+                          <span className="sc-badge sc-badge--blue">Em breve</span>
+                        </div>
+                        <span className="sc-cert-pending">Após evento #3</span>
+                      </div>
+                    ),
+                  )}
                 </div>
-                <a className="bc-text-link bc-widget-more" href="#time">
-                  <span>Ver todo o time</span>
-                  <ArrowRightIcon />
-                </a>
-              </section>
-            </aside>
+
+                <p className="sc-cert-note">
+                  Os certificados do evento #3 da comunidade saem em breve. Fique de olho nas nossas redes.
+                </p>
+              </div>
+
+              <div className="sc-panel sc-panel--community">
+                <span className="sc-kicker">Comunidade exclusiva</span>
+                <h2 className="sc-panel-title">Entre para o grupo.</h2>
+                <p className="sc-panel-copy">
+                  Receba avisos dos próximos encontros, oportunidades, vagas e troque ideia com quem também está construindo na nuvem.
+                </p>
+
+                <div className="sc-panel-actions">
+                  <ExternalLink className="sc-btn sc-btn--primary" href={CLUB_LINKS.whatsapp}>
+                    <span>Entrar no WhatsApp</span>
+                    <ArrowRightIcon />
+                  </ExternalLink>
+                  <ExternalLink className="sc-btn sc-btn--outline" href={CLUB_LINKS.discord}>
+                    <span>Entrar no Discord</span>
+                    <ExternalIcon />
+                  </ExternalLink>
+                </div>
+
+                <div className="sc-panel-meta">
+                  <span>#goias</span>
+                  <span>#student-builders</span>
+                  <span>#aws-community</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            FAQ
+           ================================================================== */}
+        <section id="faq" className="sc-section sc-section--alt">
+          <div className="sc-container sc-faq-container">
+            <div className="sc-journey-header">
+              <span className="sc-kicker">Sem letras miúdas</span>
+              <h2 className="sc-section-title">Perguntas frequentes.</h2>
+            </div>
+
+            <div className="sc-faq-list">
+              {FAQS.map((faq, index) => {
+                const isOpen = openFaq === index
+                return (
+                  <article
+                    className={isOpen ? 'sc-faq-item sc-faq-item--open' : 'sc-faq-item'}
+                    key={faq.question}
+                  >
+                    <button
+                      type="button"
+                      className="sc-faq-trigger"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-answer-${index}`}
+                      onClick={() => setOpenFaq(isOpen ? null : index)}
+                    >
+                      <span className="sc-faq-index">{String(index + 1).padStart(2, '0')}</span>
+                      <span className="sc-faq-question">{faq.question}</span>
+                      <ChevronIcon open={isOpen} />
+                    </button>
+                    <div id={`faq-answer-${index}`} className="sc-faq-answer" aria-hidden={!isOpen}>
+                      <div className="sc-faq-answer-inner">
+                        <p>{faq.answer}</p>
+                      </div>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            FINAL CTA — Clean Minimalist Builder Center Surface (No Green Block)
+           ================================================================== */}
+        <section className="sc-final-cta">
+          <div className="sc-container sc-final-cta-inner">
+            <div>
+              <span className="sc-kicker">// proximo_passo</span>
+              <h2>A nuvem é grande. Comece em comunidade.</h2>
+              <p>
+                Acompanhe a agenda do AWS StudentClub GO no Meetup e participe dos próximos encontros presenciais e online.
+              </p>
+            </div>
+            <div className="sc-final-cta-actions">
+              <ExternalLink className="sc-btn sc-btn--primary" href={CLUB_LINKS.meetup}>
+                <span>Quero participar</span>
+                <ExternalIcon />
+              </ExternalLink>
+              <ExternalLink className="sc-btn sc-btn--outline" href={CLUB_LINKS.builderCenter}>
+                <span>AWS Builder Center</span>
+                <ExternalIcon />
+              </ExternalLink>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* ====================================================================
+          FOOTER
+         ==================================================================== */}
+      <footer className="sc-footer">
+        <div className="sc-container sc-footer-grid">
+          <div className="sc-footer-brand">
+            <div className="sc-brand">
+              <img
+                className="sc-aws-logo"
+                src={theme === 'dark' ? awsLogoDark : awsLogoLight}
+                alt="AWS"
+              />
+              <BuilderMosaicIcon className="sc-mosaic" />
+              <span className="sc-wordmark">StudentClub GO</span>
+            </div>
+            <p className="sc-footer-tagline">APRENDA. CONECTE. CONSTRUA.</p>
           </div>
 
-          {/* FOOTER — AWS Builder Center Minimal Footer */}
-          <footer className="bc-footer">
-            <div className="bc-footer-row">
-              <a href="#inicio">Início</a>
-              <a href="#jornada">A jornada</a>
-              <a href="#eventos">Eventos</a>
-              <a href="#time">Time GO</a>
-              <a href="#certificados">Certificados</a>
-              <a href="#faq">Perguntas frequentes</a>
-              <ExternalLink href={CLUB_LINKS.sorteio}>
-                Sorteios <ExternalIcon />
+          <div className="sc-footer-col">
+            <b>Navegação</b>
+            <a href="#inicio">Início</a>
+            <a href="#jornada">Sobre</a>
+            <a href="#eventos">Eventos</a>
+            <a href="#time">Time GO</a>
+            <a href="#certificados">Certificados</a>
+            <a href="#faq">FAQ</a>
+          </div>
+
+          <div className="sc-footer-col">
+            <b>Comunidade</b>
+            {SOCIAL_LINKS.map((social) => (
+              <ExternalLink key={social.label} href={social.href}>
+                <span>{social.label}</span>
+                <ExternalIcon />
               </ExternalLink>
-            </div>
-            <div className="bc-footer-row">
-              <ExternalLink href={CLUB_LINKS.meetup}>
-                Meetup <ExternalIcon />
-              </ExternalLink>
-              <ExternalLink href={CLUB_LINKS.whatsapp}>
-                WhatsApp <ExternalIcon />
-              </ExternalLink>
-              <ExternalLink href={CLUB_LINKS.discord}>
-                Discord <ExternalIcon />
-              </ExternalLink>
-              <ExternalLink href={CLUB_LINKS.linkedin}>
-                LinkedIn <ExternalIcon />
-              </ExternalLink>
-              <ExternalLink href={CLUB_LINKS.instagram}>
-                Instagram <ExternalIcon />
-              </ExternalLink>
-              <ExternalLink href={CLUB_LINKS.builderCenter}>
-                AWS Builder Center <ExternalIcon />
-              </ExternalLink>
-              <a href={CLUB_LINKS.email}>cloudclubs.sa@gmail.com</a>
-            </div>
-            <div className="bc-footer-copy">
-              <span>© 2026 AWS Cloud Club GO · Goiânia, Goiás (Online + presencial).</span>
-              <span>Desenvolvido por Ricardo Neres &amp; Pedro Cardoso.</span>
-            </div>
-          </footer>
+            ))}
+            <ExternalLink href={CLUB_LINKS.meetup}>
+              <span>Meetup</span>
+              <ExternalIcon />
+            </ExternalLink>
+            <ExternalLink href={CLUB_LINKS.sorteio}>
+              <span>Sorteios</span>
+              <ExternalIcon />
+            </ExternalLink>
+          </div>
+
+          <div className="sc-footer-col">
+            <b>Contato</b>
+            <a href={CLUB_LINKS.email}>cloudclubs.sa@gmail.com</a>
+            <small>
+              Goiânia, Goiás — Brasil
+              <br />
+              Online + presencial
+            </small>
+          </div>
         </div>
-      </div>
+
+        <div className="sc-container sc-footer-bottom">
+          <span>© 2026 AWS StudentClub GO.</span>
+          <span>Desenvolvido por Ricardo Neres &amp; Pedro Cardoso.</span>
+        </div>
+      </footer>
 
       {/* ====================================================================
           EVENT DETAILS MODAL
          ==================================================================== */}
       {activeEvent && (
         <div
-          className="bc-modal-backdrop"
+          className="sc-modal-backdrop"
           role="presentation"
           onMouseDown={() => setActiveEvent(null)}
         >
           <div
-            className="bc-modal"
+            className="sc-modal"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="bc-modal-title"
+            aria-labelledby="sc-modal-title"
             onMouseDown={(event) => event.stopPropagation()}
           >
-            <div className="bc-modal-bar">
-              <span className="bc-modal-code">
+            <div className="sc-modal-bar">
+              <span className="sc-modal-code">
                 event_details(<span>{String(activeEvent.id).padStart(2, '0')}</span>)
               </span>
               <button
                 type="button"
-                className="bc-icon-btn"
+                className="sc-icon-btn"
                 aria-label="Fechar detalhes do evento"
                 onClick={() => setActiveEvent(null)}
               >
@@ -1141,22 +728,22 @@ function App() {
               </button>
             </div>
 
-            <div className="bc-modal-body">
-              <div className="bc-event-badges">
-                <span className="bc-mono-edition">{activeEvent.edition}</span>
+            <div className="sc-modal-body">
+              <div className="sc-event-badges">
+                <span className="sc-mono-edition">{activeEvent.edition}</span>
                 <span
-                  className={`bc-badge ${
-                    activeEvent.status === 'upcoming' ? 'bc-badge--orange' : 'bc-badge--grey'
+                  className={`sc-badge ${
+                    activeEvent.status === 'upcoming' ? 'sc-badge--orange' : 'sc-badge--grey'
                   }`}
                 >
                   {activeEvent.statusLabel}
                 </span>
               </div>
 
-              <h2 id="bc-modal-title">{activeEvent.title}</h2>
-              <p className="bc-modal-desc">{activeEvent.description}</p>
+              <h2 id="sc-modal-title">{activeEvent.title}</h2>
+              <p className="sc-modal-desc">{activeEvent.description}</p>
 
-              <dl className="bc-modal-meta">
+              <dl className="sc-modal-meta">
                 <div>
                   <dt>Data</dt>
                   <dd>
@@ -1177,22 +764,22 @@ function App() {
                 </div>
               </dl>
 
-              <div className="bc-tags">
+              <div className="sc-tags">
                 {activeEvent.tags.map((tag) => (
-                  <span className="bc-tag bc-tag--static" key={tag}>
+                  <span className="sc-tag" key={tag}>
                     {tag}
                   </span>
                 ))}
               </div>
 
-              <div className="bc-modal-actions">
-                <ExternalLink className="bc-btn bc-btn--primary" href={activeEvent.link}>
+              <div className="sc-modal-actions">
+                <ExternalLink className="sc-btn sc-btn--primary" href={activeEvent.link}>
                   <span>Abrir página do evento</span>
                   <ExternalIcon />
                 </ExternalLink>
                 <button
                   type="button"
-                  className="bc-btn bc-btn--outline"
+                  className="sc-btn sc-btn--outline"
                   onClick={() => setActiveEvent(null)}
                 >
                   Fechar

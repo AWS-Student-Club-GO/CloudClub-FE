@@ -24,71 +24,18 @@ export const CLUB_LINKS = {
   email: 'mailto:cloudclubs.sa@gmail.com',
 }
 
-export const SOCIAL_CHANNELS = [
-  {
-    id: 'whatsapp',
-    label: 'WhatsApp',
-    handle: 'grupo-cloudclub-go',
-    description: 'Avisos em tempo real, vagas, dúvidas técnicas e networking da galera de Goiás.',
-    actionLabel: 'Entrar',
-    badge: 'Ativo',
-    href: CLUB_LINKS.whatsapp,
-  },
-  {
-    id: 'discord',
-    label: 'Discord',
-    handle: 'cloudclub-go',
-    description: 'Canais de estudo, certificações AWS, labs hands-on e troca de projetos.',
-    actionLabel: 'Entrar',
-    badge: 'Comunidade',
-    href: CLUB_LINKS.discord,
-  },
-  {
-    id: 'meetup',
-    label: 'Meetup',
-    handle: 'aws-cloud-club-go',
-    description: 'Agenda oficial de encontros presenciais e transmissões do clube.',
-    actionLabel: 'Seguir',
-    badge: 'Oficial',
-    href: CLUB_LINKS.meetup,
-  },
-  {
-    id: 'linkedin',
-    label: 'LinkedIn',
-    handle: 'aws-cloud-club-go',
-    description: 'Cobertura dos eventos, palestrantes, parceiros e destaques da comunidade.',
-    actionLabel: 'Seguir',
-    badge: 'Rede',
-    href: CLUB_LINKS.linkedin,
-  },
-  {
-    id: 'instagram',
-    label: 'Instagram',
-    handle: '@cloudclub.go',
-    description: 'Bastidores dos encontros no Hub Goiás, reels e anúncios de novas edições.',
-    actionLabel: 'Seguir',
-    badge: 'Social',
-    href: CLUB_LINKS.instagram,
-  },
+export const SOCIAL_LINKS = [
+  { label: 'LinkedIn', href: CLUB_LINKS.linkedin },
+  { label: 'Instagram', href: CLUB_LINKS.instagram },
+  { label: 'WhatsApp', href: CLUB_LINKS.whatsapp },
+  { label: 'Discord', href: CLUB_LINKS.discord },
 ]
 
 export const HERO_TOPICS = [
-  '#aws-cloud-club',
+  '#aws-studentclub',
   '#goias',
   '#student-builders',
   '#presencial-e-online',
-  '#gratuito',
-]
-
-export const TRENDING_TOPICS = [
-  '#aws',
-  '#cloud-computing',
-  '#goias',
-  '#student-builders',
-  '#serverless',
-  '#devops',
-  '#cyberseguranca',
-  '#carreira-cloud',
 ]
 
 export const EVENTS = [
@@ -100,15 +47,13 @@ export const EVENTS = [
     day: '12',
     month: 'SET',
     year: '2026',
-    title: 'AWS Student Club GO #3 | Talks, Coffee Break e Sorteios',
+    title: 'AWS StudentClub GO #3 | Talks, Coffee Break e Sorteios',
     location: 'Hub Goiás — Goiânia, GO',
     time: '14h às 18h · Presencial',
     price: 'Evento gratuito (Vagas Limitadas)',
     link: 'https://www.sympla.com.br/evento/aws-student-club-go-3-talks-coffee-break-e-sorteios/3558014',
-    summary:
-      'Uma tarde presencial em Goiânia com talks de profissionais de grandes polos de tecnologia, coffee break, networking e sorteios. Aberto para estudantes e iniciantes.',
     description:
-      'O Student Club GO está de volta com mais um encontro presencial em Goiânia. Uma tarde de talks com profissionais que atuam em grandes polos de tecnologia, seguida de coffee break e sorteios. Programação: 14h abertura, 14h15 talk com Arthur representando o PagBank e o CEIA, 15h50 nossa segunda talk, 17h20 encerramento e sorteios (presencial), 17h30 coffee break e networking, 18h fim. Para estudantes e profissionais em início de carreira — não é necessário conhecimento prévio.',
+      'O AWS StudentClub GO está de volta com mais um encontro presencial em Goiânia. Uma tarde de talks com profissionais que atuam em grandes polos de tecnologia, seguida de coffee break e sorteios. Programação: 14h abertura, 14h15 talk com Arthur representando o PagBank e o CEIA, 15h50 nossa segunda talk, 17h20 encerramento e sorteios (presencial), 17h30 coffee break e networking, 18h fim. Para estudantes e profissionais em início de carreira — não é necessário conhecimento prévio.',
     tags: ['#presencial', '#hub-goias', '#talks', '#sorteios'],
   },
   {
@@ -124,8 +69,6 @@ export const EVENTS = [
     time: '19h às 21h45 · Presencial + transmissão',
     price: 'Evento com vagas limitadas',
     link: 'https://www.sympla.com.br/evento/conhecendo-aws-2-aws-cloud-club/3362325',
-    summary:
-      'Uma noite de aprendizado sobre serviços AWS, carreira em nuvem, networking e oportunidades para quem quer construir junto com a comunidade.',
     description:
       'Uma noite de aprendizado sobre serviços AWS, carreira em nuvem, networking e oportunidades para quem quer construir junto com a comunidade.',
     tags: ['#hibrido', '#carreira', '#servicos-aws'],
@@ -138,13 +81,11 @@ export const EVENTS = [
     day: '19',
     month: 'JAN',
     year: '2026',
-    title: 'Conhecendo AWS Cloud Club #1',
+    title: 'Conhecendo AWS StudentClub #1',
     location: 'Hub Goiás — Miniauditório (2º andar)',
     time: '19h30 às 22h · Presencial',
     price: 'O encontro que iniciou a nossa história',
     link: 'https://www.sympla.com.br/evento/aws-cloud-club-sa-conhecendo-aws-cloud-club-1/3276397?share_id=copiarlink',
-    summary:
-      'Nosso primeiro encontro: introdução ao mundo AWS, palestras, networking e muita troca de conhecimento entre estudantes e profissionais.',
     description:
       'Nosso primeiro encontro: introdução ao mundo AWS, palestras, networking e muita troca de conhecimento entre estudantes e profissionais.',
     tags: ['#edicao-01', '#fundamentos', '#networking'],
@@ -154,33 +95,33 @@ export const EVENTS = [
 export const JOURNEY_STEPS = [
   {
     number: '01',
-    eyebrow: 'comece_aqui',
-    title: 'Descubra a nuvem',
-    text: 'Conteúdo direto ao ponto para entender AWS, cloud computing e as possibilidades reais de carreira.',
+    eyebrow: 'COMECE AQUI',
+    title: 'Descubra a nuvem.',
+    text: 'Conteúdo direto ao ponto para entender AWS, cloud computing e as possibilidades de carreira.',
     icon: 'cloud',
     tag: '#fundamentos',
   },
   {
     number: '02',
-    eyebrow: 'mao_na_massa',
-    title: 'Construa projetos',
-    text: 'Workshops, demos ao vivo e desafios práticos para transformar teoria em experiência de portfólio.',
+    eyebrow: 'MÃO NA MASSA',
+    title: 'Construa projetos.',
+    text: 'Workshops, demos e desafios para transformar teoria em experiências que cabem no portfólio.',
     icon: 'terminal',
     tag: '#hands-on',
   },
   {
     number: '03',
-    eyebrow: 'gente_de_verdade',
-    title: 'Crie conexões',
+    eyebrow: 'GENTE DE VERDADE',
+    title: 'Crie conexões.',
     text: 'Conheça estudantes, profissionais e empresas que também acreditam no poder da comunidade.',
     icon: 'users',
     tag: '#networking',
   },
   {
     number: '04',
-    eyebrow: 'proximo_nivel',
-    title: 'Compartilhe e lidere',
-    text: 'Ensine o que aprendeu, participe da organização e ajude o ecossistema de nuvem goiano a crescer.',
+    eyebrow: 'PRÓXIMO NÍVEL',
+    title: 'Compartilhe e lidere.',
+    text: 'Ensine o que aprendeu, participe da organização e ajude a nuvem goiana a crescer.',
     icon: 'spark',
     tag: '#lideranca',
   },
@@ -191,22 +132,22 @@ export const MANIFESTO_PILLARS = [
     number: '01',
     badge: '100% curiosidade',
     title: 'Aprender',
-    text: 'Para quem está dando os primeiros passos em AWS e busca um caminho claro e acolhedor.',
+    text: 'Para quem está dando os primeiros passos em AWS e quer um caminho possível.',
     accent: 'purple',
   },
   {
     number: '02',
     badge: '100% prática',
     title: 'Construir',
-    text: 'Para quem aprende melhor abrindo o console, testando arquiteturas e colocando projetos no ar.',
+    text: 'Para quem aprende melhor abrindo o console, testando serviços e criando projetos.',
     accent: 'orange',
   },
   {
     number: '03',
     badge: '100% comunidade',
     title: 'Conectar',
-    text: 'Para quem acredita que tecnologia evolui mais rápido quando o conhecimento circula livremente.',
-    accent: 'mint',
+    text: 'Para quem acredita que tecnologia cresce mais rápido quando o conhecimento circula.',
+    accent: 'blue',
   },
 ]
 
@@ -296,7 +237,7 @@ export const TEAM_MEMBERS = [
 export const CERTIFICATES = [
   {
     edition: 'EDIÇÃO_01',
-    title: 'Conhecendo AWS Cloud Club #1',
+    title: 'Conhecendo AWS StudentClub #1',
     date: '19 JAN 2026',
     status: 'available',
     href: 'https://drive.google.com/drive/folders/1VoI089mon6JDo6cI0BKNT30Vh2RVYAgw?usp=drive_link',
@@ -310,7 +251,7 @@ export const CERTIFICATES = [
   },
   {
     edition: 'EDIÇÃO_03',
-    title: 'AWS Student Club GO #3 | Talks, Coffee Break e Sorteios',
+    title: 'AWS StudentClub GO #3',
     date: '12 SET 2026',
     status: 'soon',
     href: null,
@@ -319,7 +260,7 @@ export const CERTIFICATES = [
 
 export const FAQS = [
   {
-    question: 'O que é o AWS Cloud Club GO?',
+    question: 'O que é o AWS StudentClub GO?',
     answer:
       'É uma comunidade apoiada pela AWS, feita para estudantes e profissionais que querem aprender e se desenvolver em cloud computing. O “GO” representa Goiás, mas todo mundo é bem-vindo.',
   },
@@ -348,7 +289,7 @@ export const FAQS = [
 export const SPONSORS = [
   { name: 'AWS', srcDark: awsLogoDark, srcLight: awsLogoLight, monoInvertDark: false, isClub: false },
   { name: 'Alura', srcDark: aluraLogo, srcLight: aluraLogo, monoInvertDark: true, isClub: false },
-  { name: 'AWS Cloud Clubs', srcDark: cloudClubLogo, srcLight: cloudClubLogo, monoInvertDark: true, isClub: true },
+  { name: 'AWS Student Club', srcDark: cloudClubLogo, srcLight: cloudClubLogo, monoInvertDark: true, isClub: true },
   { name: 'FIAP', srcDark: fiapLogo, srcLight: fiapLogo, monoInvertDark: false, isClub: false },
   { name: 'Rocketseat', srcDark: rocketseatLogo, srcLight: rocketseatLogo, monoInvertDark: false, isClub: false },
 ]
