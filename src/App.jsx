@@ -425,7 +425,7 @@ function App() {
                       className={event.status === 'upcoming' ? 'sc-event-link--primary' : ''}
                       href={event.link}
                     >
-                      <span>{event.status === 'upcoming' ? 'Inscrever-se' : 'Página do evento'}</span>
+                      <span>{event.ctaLabel || (event.status === 'upcoming' ? 'Inscrever-se' : 'Página do evento')}</span>
                       <ExternalIcon />
                     </ExternalLink>
                   </div>

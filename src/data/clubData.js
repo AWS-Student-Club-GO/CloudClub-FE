@@ -41,11 +41,30 @@ export const HERO_TOPICS = [
 
 export const EVENTS = [
   {
-    id: 3,
-    edition: 'EDIÇÃO_03',
+    id: 4,
+    edition: 'EDIÇÃO_04',
     status: 'upcoming',
     statusLabel: 'Próximo encontro',
     accent: 'orange',
+    day: '16',
+    month: 'JAN',
+    year: '2027',
+    title: 'Conhecendo AWS #4 — AWS Student Builder Group GO',
+    location: 'Hub Goiás (Auditório Principal) — Goiânia, GO',
+    time: '09h às 12h · Presencial',
+    price: 'Evento gratuito · Aberto ao público',
+    link: CLUB_LINKS.meetup,
+    ctaLabel: 'Ver no Meetup',
+    description:
+      'O AWS Student Builder Group GO está de volta com mais um encontro presencial em Goiânia. No dia 16 de janeiro de 2027, das 09h às 12h, no Auditório Principal do Hub Goiás, vamos reunir a comunidade para uma manhã de talks com profissionais que atuam em grandes polos de tecnologia, seguida de coffee break e sorteios. Voltado para estudantes e profissionais em início de carreira — não é necessário conhecimento prévio. Incluso: acesso a todas as talks, networking com a comunidade e palestrantes, coffee break e participação nos sorteios.',
+    tags: ['#presencial', '#hub-goias', '#talks', '#coffee-break', '#sorteios'],
+  },
+  {
+    id: 3,
+    edition: 'EDIÇÃO_03',
+    status: 'past',
+    statusLabel: 'Realizado',
+    accent: 'green',
     day: '12',
     month: 'SET',
     year: '2026',
@@ -54,8 +73,9 @@ export const EVENTS = [
     time: '14h às 18h · Presencial',
     price: 'Evento gratuito (Vagas Limitadas)',
     link: 'https://www.sympla.com.br/evento/aws-student-club-go-3-talks-coffee-break-e-sorteios/3558014',
+    ctaLabel: 'Página do evento',
     description:
-      'O AWS StudentClub GO está de volta com mais um encontro presencial em Goiânia. Uma tarde de talks com profissionais que atuam em grandes polos de tecnologia, seguida de coffee break e sorteios. Programação: 14h abertura, 14h15 talk com Arthur representando o PagBank e o CEIA, 15h50 nossa segunda talk, 17h20 encerramento e sorteios (presencial), 17h30 coffee break e networking, 18h fim. Para estudantes e profissionais em início de carreira — não é necessário conhecimento prévio.',
+      'O AWS StudentClub GO esteve de volta com mais um encontro presencial em Goiânia. Uma tarde de talks com profissionais que atuam em grandes polos de tecnologia, seguida de coffee break e sorteios. Programação: 14h abertura, 14h15 talk com Arthur representando o PagBank e o CEIA, 15h50 nossa segunda talk, 17h20 encerramento e sorteios (presencial), 17h30 coffee break e networking, 18h fim. Para estudantes e profissionais em início de carreira — não é necessário conhecimento prévio.',
     tags: ['#presencial', '#hub-goias', '#talks', '#sorteios'],
   },
   {
@@ -72,6 +92,7 @@ export const EVENTS = [
     time: '19h às 21h45 · Presencial + transmissão',
     price: 'Evento com vagas limitadas',
     link: 'https://www.sympla.com.br/evento/conhecendo-aws-2-aws-cloud-club/3362325',
+    ctaLabel: 'Página do evento',
     description:
       'Uma noite de aprendizado sobre serviços AWS, carreira em nuvem, networking e oportunidades para quem quer construir junto com a comunidade.',
     tags: ['#hibrido', '#carreira', '#servicos-aws'],
@@ -90,6 +111,7 @@ export const EVENTS = [
     time: '19h30 às 22h · Presencial',
     price: 'O encontro que iniciou a nossa história',
     link: 'https://www.sympla.com.br/evento/aws-cloud-club-sa-conhecendo-aws-cloud-club-1/3276397?share_id=copiarlink',
+    ctaLabel: 'Página do evento',
     description:
       'Nosso primeiro encontro: introdução ao mundo AWS, palestras, networking e muita troca de conhecimento entre estudantes e profissionais.',
     tags: ['#edicao-01', '#fundamentos', '#networking'],

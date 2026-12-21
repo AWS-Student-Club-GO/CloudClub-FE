@@ -756,10 +756,12 @@
 }
 
 .sc-event-card--orange { border-left-color: var(--bc-orange); }
+.sc-event-card--green { border-left-color: var(--bc-green); }
 .sc-event-card--blue { border-left-color: var(--bc-blue); }
 .sc-event-card--purple { border-left-color: var(--bc-purple); }
 
 .sc-event-card--orange:hover { border-color: var(--bc-orange); }
+.sc-event-card--green:hover { border-color: var(--bc-green); }
 .sc-event-card--blue:hover { border-color: var(--bc-blue); }
 .sc-event-card--purple:hover { border-color: var(--bc-purple); }
 
@@ -790,6 +792,7 @@
 }
 
 .sc-event-card--orange .sc-event-date span { color: var(--bc-orange); }
+.sc-event-card--green .sc-event-date span { color: var(--bc-green); }
 .sc-event-card--blue .sc-event-date span { color: var(--bc-blue); }
 .sc-event-card--purple .sc-event-date span { color: var(--bc-purple); }
 
