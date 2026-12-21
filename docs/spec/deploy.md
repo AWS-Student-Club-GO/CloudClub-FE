@@ -21,7 +21,7 @@ Ficam em GitHub → Settings → Secrets and variables → Actions. Situação e
 | `VERCEL_ORG_ID` | Conta do clube na Vercel | Configurada |
 | `VERCEL_PROJECT_ID` | Projeto `studentclubgo` | Configurada |
 | `VERCEL_TOKEN` | Autoriza o deploy | **Falta** |
-| `APPS_SCRIPT_URL` | URL do App da Web do Apps Script | **Falta** |
+| `APPS_SCRIPT_URL` | URL do App da Web do Apps Script | Configurada |
 | `APPS_SCRIPT_TOKEN` | O `API_TOKEN` do Apps Script | **Falta** |
 | `EMAIL_ADMIN_KEY` | Senha para chamar `/api/emails` | **Falta** |
 

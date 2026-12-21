@@ -47,7 +47,8 @@ Para acompanhar: `{ "acao": "status", "campaign_id": "teste-01" }`.
 
 ## Ativar (feito por quem tem acesso à conta do clube)
 
-Em 21/12/2026 o script ainda não foi executado nem implantado.
+Em 21/12/2026 o script já está implantado e `APPS_SCRIPT_URL` está gravada: ele responde e recusa
+pedidos sem token. Falta confirmar que o `setup` foi executado e gravar os outros dois secrets.
 
 1. No editor, executar `setup` e autorizar. Isso cria a planilha, o token e o agendamento.
 2. Implantar → Nova implantação → App da Web, executando como a conta do clube, com acesso para
