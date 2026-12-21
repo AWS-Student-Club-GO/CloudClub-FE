@@ -46,6 +46,7 @@ Fluxo: branch de trabalho → `homolog` → PR para `main`. Use **merge commit**
 | [docs/spec/conteudo.md](docs/spec/conteudo.md) | Mexer em time, eventos, sorteios ou certificados |
 | [docs/spec/deploy.md](docs/spec/deploy.md) | Mexer em deploy, Vercel ou variáveis |
 | [docs/spec/emails.md](docs/spec/emails.md) | Mexer no disparo de e-mails |
+| [docs/spec/commits.md](docs/spec/commits.md) | Antes de qualquer commit |
 | [docs/spec/historico.md](docs/spec/historico.md) | Entender o que foi feito, por quê e o que falta |
 
 ## Onde fica cada coisa (`homolog`)
@@ -76,6 +77,8 @@ Fluxo: branch de trabalho → `homolog` → PR para `main`. Use **merge commit**
 - Mock fica só em `homolog`, marcado com `MOCK` no código.
 
 **Trabalho**
+- Commits pequenos, um assunto cada: tipo em inglês, descrição em português.
+  Veja [docs/spec/commits.md](docs/spec/commits.md).
 - Não faça push direto na `main` nem force push em branch compartilhada.
 - Não sobrescreva o trabalho de outra pessoa para resolver conflito: concilie ou pergunte.
 - Peça aprovação humana antes de publicar em produção ou disparar e-mail real.
