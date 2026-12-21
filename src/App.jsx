@@ -17,6 +17,7 @@ import juliaImg from './assets/Julia.jpeg'
 import './App.css'
 
 const meetupUrl = 'https://www.meetup.com/aws-cloud-club-at-faculdade-sul-americana/'
+const sorteioUrl = 'https://sorteio-student-club.vercel.app/'
 
 const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/110336050' },
@@ -25,7 +26,23 @@ const socialLinks = [
   { label: 'Discord', href: 'https://discord.gg/w7AxM4AbhE' },
 ]
 
+// MOCK: substituir data, local, horário e link quando o evento #4 for confirmado
+const nextEvent = {
+  id: 4,
+  edition: 'EDIÇÃO_04',
+  day: '??',
+  month: 'EM BREVE',
+  title: 'AWS Student Club GO #4',
+  location: 'Local a confirmar — Goiânia, GO',
+  time: 'Data e horário a confirmar',
+  price: 'Inscrições em breve',
+  link: meetupUrl,
+  description: 'O quarto encontro do AWS Student Club GO está em preparação. Data, local, programação e inscrições serão divulgados em breve no Meetup e nas nossas redes sociais.',
+  accent: 'mint',
+}
+
 const events = [
+  nextEvent,
   {
     id: 3,
     edition: 'EDIÇÃO_03',
@@ -168,6 +185,8 @@ function App() {
   const [openFaq, setOpenFaq] = useState(0)
   const [showWelcome, setShowWelcome] = useState(true)
   const [welcomeClosing, setWelcomeClosing] = useState(false)
+  const [showEventNotice, setShowEventNotice] = useState(false)
+  const [eventNoticeClosing, setEventNoticeClosing] = useState(false)
 
   useEffect(() => {
     if (!showWelcome) return undefined
@@ -190,6 +209,19 @@ function App() {
   }, [welcomeClosing])
 
   useEffect(() => {
+    const showTimer = window.setTimeout(() => setShowEventNotice(true), 1800)
+    return () => window.clearTimeout(showTimer)
+  }, [])
+
+  const closeEventNotice = () => {
+    setEventNoticeClosing(true)
+    window.setTimeout(() => {
+      setShowEventNotice(false)
+      setEventNoticeClosing(false)
+    }, 280)
+  }
+
+  useEffect(() => {
     if (!activeEvent) return undefined
     const onKeyDown = (event) => event.key === 'Escape' && setActiveEvent(null)
     document.body.classList.add('modal-open')
@@ -210,6 +242,23 @@ function App() {
             <img src={welcomeArtwork} alt="Bem-vindo" />
             <span>ENTRAR NO SITE <b>→</b></span>
           </button>
+        </div>
+      )}
+
+      {showEventNotice && (
+        <div className={eventNoticeClosing ? 'event-notice event-notice--closing' : 'event-notice'} role="dialog" aria-label="Novo evento">
+          <button className="event-notice-close" type="button" aria-label="Fechar aviso" onClick={closeEventNotice}>×</button>
+          <a
+            className="event-notice-body"
+            href={nextEvent.link}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="event-notice-kicker">💜 VEM AÍ</span>
+            <strong>{nextEvent.title}</strong>
+            <span className="event-notice-meta">📍 {nextEvent.location}</span>
+            <span className="event-notice-cta">ACOMPANHAR NO MEETUP →</span>
+          </a>
         </div>
       )}
 
@@ -236,6 +285,7 @@ function App() {
           <a href="#time" onClick={closeMenu}>Time</a>
           <a href="#certificados" onClick={closeMenu}>Certificados</a>
           <a href="#faq" onClick={closeMenu}>FAQ</a>
+          <ExternalLink className="nav-sorteio" href={sorteioUrl} onClick={closeMenu}>🎁 SORTEIOS ↗</ExternalLink>
           <ExternalLink className="nav-cta" href={meetupUrl}>ENTRAR NO CLUB ↗</ExternalLink>
         </nav>
       </header>
@@ -253,7 +303,7 @@ function App() {
             </h1>
 
             <div className="hero-actions">
-              <a className="button button--primary" href="#eventos">VER NOSSOS EVENTOS <span>→</span></a>
+              <a className="button button--primary" href="#eventos">VER PRÓXIMOS EVENTOS <span>→</span></a>
               <a className="button button--secondary" href="#jornada">CONHECER O CLUB <span>↓</span></a>
             </div>
 
