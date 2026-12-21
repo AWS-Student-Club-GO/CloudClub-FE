@@ -58,6 +58,10 @@ jobs:
         run: vercel pull --yes --environment="$VERCEL_TARGET"
 
       - name: Build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_MOCK_MODE: ${{ secrets.VITE_MOCK_MODE }}
         run: vercel build $PROD_FLAG
 
       - name: Deploy
@@ -65,11 +69,13 @@ jobs:
         env:
           APPS_SCRIPT_URL: ${{ secrets.APPS_SCRIPT_URL }}
           APPS_SCRIPT_TOKEN: ${{ secrets.APPS_SCRIPT_TOKEN }}
-          EMAIL_ADMIN_KEY: ${{ secrets.EMAIL_ADMIN_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
+          MOCK_EMAIL_API: ${{ secrets.MOCK_EMAIL_API }}
         run: |
           # Variáveis de runtime da rota /api/emails (opcionais: sem elas a rota responde 503)
           envs=()
-          for nome in APPS_SCRIPT_URL APPS_SCRIPT_TOKEN EMAIL_ADMIN_KEY; do
+          for nome in APPS_SCRIPT_URL APPS_SCRIPT_TOKEN SUPABASE_URL SUPABASE_ANON_KEY MOCK_EMAIL_API; do
             if [ -n "${!nome}" ]; then envs+=(--env "$nome=${!nome}"); fi
           done
           url=$(vercel deploy --prebuilt $PROD_FLAG "${envs[@]}")
