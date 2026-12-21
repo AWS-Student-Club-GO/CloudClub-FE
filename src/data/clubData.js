@@ -25,17 +25,18 @@ export const CLUB_LINKS = {
 }
 
 export const SOCIAL_LINKS = [
-  { label: 'LinkedIn', href: CLUB_LINKS.linkedin },
-  { label: 'Instagram', href: CLUB_LINKS.instagram },
-  { label: 'WhatsApp', href: CLUB_LINKS.whatsapp },
-  { label: 'Discord', href: CLUB_LINKS.discord },
+  { label: 'LinkedIn', href: CLUB_LINKS.linkedin, accent: 'blue' },
+  { label: 'Instagram', href: CLUB_LINKS.instagram, accent: 'pink' },
+  { label: 'WhatsApp', href: CLUB_LINKS.whatsapp, accent: 'green' },
+  { label: 'Discord', href: CLUB_LINKS.discord, accent: 'purple' },
 ]
 
 export const HERO_TOPICS = [
-  '#aws-studentclub',
-  '#goias',
-  '#student-builders',
-  '#presencial-e-online',
+  { label: '#aws-studentclub', accent: 'orange' },
+  { label: '#goias', accent: 'green' },
+  { label: '#student-builders', accent: 'blue' },
+  { label: '#presencial-e-online', accent: 'purple' },
+  { label: '#gratuito', accent: 'pink' },
 ]
 
 export const EVENTS = [
@@ -44,6 +45,7 @@ export const EVENTS = [
     edition: 'EDIÇÃO_03',
     status: 'upcoming',
     statusLabel: 'Próximo encontro',
+    accent: 'orange',
     day: '12',
     month: 'SET',
     year: '2026',
@@ -61,6 +63,7 @@ export const EVENTS = [
     edition: 'EDIÇÃO_02',
     status: 'past',
     statusLabel: 'Realizado',
+    accent: 'blue',
     day: '04',
     month: 'ABR',
     year: '2026',
@@ -78,6 +81,7 @@ export const EVENTS = [
     edition: 'EDIÇÃO_01',
     status: 'past',
     statusLabel: 'Realizado',
+    accent: 'purple',
     day: '19',
     month: 'JAN',
     year: '2026',
@@ -100,6 +104,7 @@ export const JOURNEY_STEPS = [
     text: 'Conteúdo direto ao ponto para entender AWS, cloud computing e as possibilidades de carreira.',
     icon: 'cloud',
     tag: '#fundamentos',
+    accent: 'blue',
   },
   {
     number: '02',
@@ -108,6 +113,7 @@ export const JOURNEY_STEPS = [
     text: 'Workshops, demos e desafios para transformar teoria em experiências que cabem no portfólio.',
     icon: 'terminal',
     tag: '#hands-on',
+    accent: 'orange',
   },
   {
     number: '03',
@@ -116,6 +122,7 @@ export const JOURNEY_STEPS = [
     text: 'Conheça estudantes, profissionais e empresas que também acreditam no poder da comunidade.',
     icon: 'users',
     tag: '#networking',
+    accent: 'green',
   },
   {
     number: '04',
@@ -124,6 +131,7 @@ export const JOURNEY_STEPS = [
     text: 'Ensine o que aprendeu, participe da organização e ajude a nuvem goiana a crescer.',
     icon: 'spark',
     tag: '#lideranca',
+    accent: 'pink',
   },
 ]
 
@@ -147,7 +155,7 @@ export const MANIFESTO_PILLARS = [
     badge: '100% comunidade',
     title: 'Conectar',
     text: 'Para quem acredita que tecnologia cresce mais rápido quando o conhecimento circula.',
-    accent: 'blue',
+    accent: 'green',
   },
 ]
 
@@ -159,6 +167,7 @@ export const TEAM_MEMBERS = [
     img: ricardoImg,
     linkedin: 'https://www.linkedin.com/in/9neres/',
     captain: true,
+    accent: 'orange',
   },
   {
     name: 'Maria Paula',
@@ -167,6 +176,7 @@ export const TEAM_MEMBERS = [
     img: mariaImg,
     linkedin: 'https://www.linkedin.com/in/mariapaulacr',
     captain: true,
+    accent: 'orange',
   },
   {
     name: 'Pedro Cardoso',
@@ -175,6 +185,7 @@ export const TEAM_MEMBERS = [
     img: 'https://github.com/Printf-PedroCardoso.png',
     linkedin: 'https://www.linkedin.com/in/printf-pedro-c/',
     captain: false,
+    accent: 'blue',
   },
   {
     name: 'Jéssica Canuto',
@@ -183,6 +194,7 @@ export const TEAM_MEMBERS = [
     img: 'https://avatars.githubusercontent.com/u/108158611?v=4',
     linkedin: 'https://www.linkedin.com/in/j%C3%A9ssica-canuto-637a7a263/',
     captain: false,
+    accent: 'pink',
   },
   {
     name: 'Lucas Téofilo',
@@ -191,6 +203,7 @@ export const TEAM_MEMBERS = [
     img: lucasImg,
     linkedin: 'https://www.linkedin.com/in/lucas-teófilo-monteiro-finotti-941bb0197',
     captain: false,
+    accent: 'purple',
   },
   {
     name: 'Allinny',
@@ -199,6 +212,7 @@ export const TEAM_MEMBERS = [
     img: allinnyImg,
     linkedin: 'https://www.linkedin.com/in/alinny-gomes-damascena-070871332',
     captain: false,
+    accent: 'green',
   },
   {
     name: 'Marco',
@@ -207,6 +221,7 @@ export const TEAM_MEMBERS = [
     img: marcoImg,
     linkedin: 'https://www.linkedin.com/in/marco-antonio-oliveira-cavaco-9b3b24325',
     captain: false,
+    accent: 'blue',
   },
   {
     name: 'Janine',
@@ -215,6 +230,7 @@ export const TEAM_MEMBERS = [
     img: janineImg,
     linkedin: 'https://www.linkedin.com/in/janine-ferreira-leal-b95339265',
     captain: false,
+    accent: 'purple',
   },
   {
     name: 'João Silva',
@@ -223,6 +239,7 @@ export const TEAM_MEMBERS = [
     img: joaoImg,
     linkedin: 'https://www.linkedin.com/in/joaoplssilva',
     captain: false,
+    accent: 'green',
   },
   {
     name: 'Júlia Almeida',
@@ -231,6 +248,7 @@ export const TEAM_MEMBERS = [
     img: juliaImg,
     linkedin: null,
     captain: false,
+    accent: 'pink',
   },
 ]
 
@@ -263,26 +281,31 @@ export const FAQS = [
     question: 'O que é o AWS StudentClub GO?',
     answer:
       'É uma comunidade apoiada pela AWS, feita para estudantes e profissionais que querem aprender e se desenvolver em cloud computing. O “GO” representa Goiás, mas todo mundo é bem-vindo.',
+    accent: 'orange',
   },
   {
     question: 'Como participo dos eventos?',
     answer:
       'As inscrições são divulgadas no Meetup e nas nossas redes sociais. Acompanhe a agenda para garantir sua vaga assim que um novo encontro for anunciado.',
+    accent: 'green',
   },
   {
     question: 'Preciso já saber AWS?',
     answer:
       'Não. A comunidade foi criada justamente para aproximar quem está começando de quem já trabalha com nuvem. Curiosidade e vontade de aprender são o melhor ponto de partida.',
+    accent: 'blue',
   },
   {
     question: 'Os eventos são pagos?',
     answer:
       'Somos uma comunidade sem fins lucrativos. Algumas atividades são gratuitas e outras podem ter um valor simbólico para cobrir infraestrutura e coffee break.',
+    accent: 'purple',
   },
   {
     question: 'Minha empresa pode apoiar o clube?',
     answer:
       'Sim. Envie uma proposta para cloudclubs.sa@gmail.com e vamos construir juntos uma parceria que gere impacto real para a comunidade de tecnologia local.',
+    accent: 'pink',
   },
 ]
 

@@ -1,12 +1,24 @@
 /* ==========================================================================
    AWS StudentClub GO — Minimalist AWS Builder Center Visual Identity
-   Original landing-page organization styled with AWS One Theme / Kernel tokens
+   Official 5-Color Builder Center Mosaic Accents (Orange, Green, Blue, Purple, Pink)
    ========================================================================== */
 
 .sc-shell {
   min-height: 100vh;
   background-color: var(--bg-main);
   color: var(--text-primary);
+}
+
+.sc-spectrum-bar {
+  width: 100%;
+  height: 3px;
+  background: var(--bc-spectrum);
+}
+
+.sc-frame-spectrum {
+  width: 100%;
+  height: 3px;
+  background: var(--bc-spectrum);
 }
 
 .sc-container {
@@ -52,8 +64,8 @@
 
 .sc-mosaic {
   display: block;
-  width: 22px;
-  height: 28px;
+  width: 25px;
+  height: 25px;
   flex-shrink: 0;
 }
 
@@ -87,13 +99,23 @@
 
 .sc-nav > a:not(.sc-btn):hover {
   background-color: var(--bg-hover);
-  color: var(--purple-accent);
+  color: var(--text-heading);
 }
+
+.sc-nav > a:nth-child(1):hover { color: var(--bc-blue); }
+.sc-nav > a:nth-child(2):hover { color: var(--bc-orange); }
+.sc-nav > a:nth-child(3):hover { color: var(--bc-purple); }
+.sc-nav > a:nth-child(4):hover { color: var(--bc-green); }
+.sc-nav > a:nth-child(5):hover { color: var(--bc-pink); }
 
 .sc-nav-sorteio {
   border-left: 1px solid var(--border-subtle);
   margin-left: 4px;
   padding-left: 14px !important;
+}
+
+.sc-nav-sorteio:hover {
+  color: var(--bc-orange) !important;
 }
 
 .sc-nav-cta {
@@ -122,7 +144,7 @@
 }
 
 .sc-icon-btn:hover {
-  color: var(--purple-accent);
+  color: var(--bc-blue);
   background-color: var(--bg-hover);
   border-color: var(--border-grid);
 }
@@ -168,19 +190,26 @@
 
 .sc-btn--outline:hover {
   background-color: var(--btn-outline-hover-bg);
-  border-color: var(--btn-outline-hover-border);
-  color: var(--btn-outline-hover-text);
+  border-color: var(--bc-blue);
+  color: var(--bc-blue);
 }
 
+/* Color-coded Kickers */
 .sc-kicker {
   display: inline-block;
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--purple-accent);
+  color: var(--bc-purple);
 }
+
+.sc-kicker--orange { color: var(--bc-orange); }
+.sc-kicker--green { color: var(--bc-green); }
+.sc-kicker--blue { color: var(--bc-blue); }
+.sc-kicker--purple { color: var(--bc-purple); }
+.sc-kicker--pink { color: var(--bc-pink); }
 
 .sc-mono-muted {
   font-family: var(--font-mono);
@@ -199,6 +228,7 @@
 .sc-badge {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   padding: 2px 8px;
   border-radius: var(--radius-none);
   font-size: 12px;
@@ -226,7 +256,22 @@
 .sc-badge--green {
   background-color: var(--badge-green-bg);
   color: var(--badge-green-text);
+  font-weight: 600;
 }
+
+/* Crisp 6px square color indicator dot for organization roles */
+.sc-badge--dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+}
+
+.sc-badge--dot-orange::before { background-color: var(--bc-orange); }
+.sc-badge--dot-green::before { background-color: var(--bc-green); }
+.sc-badge--dot-blue::before { background-color: var(--bc-blue); }
+.sc-badge--dot-purple::before { background-color: var(--bc-purple); }
+.sc-badge--dot-pink::before { background-color: var(--bc-pink); }
 
 .sc-tags {
   display: flex;
@@ -243,7 +288,14 @@
   font-size: 12px;
   line-height: 16px;
   color: var(--text-secondary);
+  transition: border-color 140ms ease, color 140ms ease;
 }
+
+.sc-tag--orange { border-color: color-mix(in srgb, var(--bc-orange) 45%, var(--border-grid)); color: var(--bc-orange); }
+.sc-tag--green { border-color: color-mix(in srgb, var(--bc-green) 45%, var(--border-grid)); color: var(--bc-green); }
+.sc-tag--blue { border-color: color-mix(in srgb, var(--bc-blue) 45%, var(--border-grid)); color: var(--bc-blue); }
+.sc-tag--purple { border-color: color-mix(in srgb, var(--bc-purple) 45%, var(--border-grid)); color: var(--bc-purple); }
+.sc-tag--pink { border-color: color-mix(in srgb, var(--bc-pink) 45%, var(--border-grid)); color: var(--bc-pink); }
 
 .sc-segmented {
   display: inline-flex;
@@ -312,7 +364,15 @@
 }
 
 .sc-keyword {
-  color: var(--purple-keyword);
+  color: var(--bc-purple);
+}
+
+.sc-punct {
+  color: var(--bc-orange);
+}
+
+.sc-fn-parens {
+  color: var(--bc-blue);
 }
 
 .sc-hero-lead {
@@ -350,10 +410,10 @@
   transition: color 140ms ease, border-color 140ms ease;
 }
 
-.sc-social-link:hover {
-  color: var(--purple-accent);
-  border-color: var(--purple-accent);
-}
+.sc-accent-hover--blue:hover { color: var(--bc-blue); border-color: var(--bc-blue); }
+.sc-accent-hover--pink:hover { color: var(--bc-pink); border-color: var(--bc-pink); }
+.sc-accent-hover--green:hover { color: var(--bc-green); border-color: var(--bc-green); }
+.sc-accent-hover--purple:hover { color: var(--bc-purple); border-color: var(--bc-purple); }
 
 .sc-hero-visual {
   display: flex;
@@ -370,6 +430,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   padding: 8px 12px;
   border-bottom: 1px solid var(--border-grid);
   font-family: var(--font-mono);
@@ -377,26 +438,35 @@
   color: var(--text-muted);
 }
 
+.sc-frame-filename {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sc-pixel-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.sc-pixel-dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+}
+
 .sc-status-dot {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--kernel-mint);
+  color: var(--bc-green);
 }
 
 .sc-status-dot::before {
   content: '';
   width: 6px;
   height: 6px;
-  background-color: var(--kernel-mint);
-}
-
-[data-theme='light'] .sc-status-dot {
-  color: #167a48;
-}
-
-[data-theme='light'] .sc-status-dot::before {
-  background-color: #167a48;
+  background-color: var(--bc-green);
 }
 
 .sc-hero-frame-body {
@@ -503,7 +573,7 @@
 }
 
 .sc-accent-text {
-  color: var(--purple-keyword);
+  color: var(--bc-pink);
 }
 
 .sc-section-subtitle {
@@ -528,7 +598,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Journey — Original Alternating Timeline Styled in AWS Builder Center
+   Journey — Alternating Timeline with 5-Color Mosaic Accents
    -------------------------------------------------------------------------- */
 
 .sc-journey-header {
@@ -562,8 +632,15 @@
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 1px;
-  background-color: var(--border-grid);
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    #0578ff 0%,
+    #ff6200 33%,
+    #6ee750 66%,
+    #ff4d8b 100%
+  );
+  opacity: 0.65;
   transform: translateX(-50%);
 }
 
@@ -573,9 +650,9 @@
   display: block;
   width: 14px;
   height: 14px;
-  margin-left: -6.5px;
-  background-color: var(--purple-active-bg);
-  border: 2px solid var(--purple-accent);
+  margin-left: -6px;
+  background-color: var(--bg-main);
+  border: 2px solid var(--text-heading);
   transform: rotate(45deg);
 }
 
@@ -583,14 +660,24 @@
   position: relative;
   padding: 24px;
   border: 1px solid var(--border-grid);
+  border-top: 2px solid var(--border-grid);
   background-color: var(--bg-main);
   transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .sc-journey-card:hover {
-  border-color: var(--purple-accent);
   background-color: var(--bg-elevated);
 }
+
+.sc-journey-card--blue { border-top-color: var(--bc-blue); }
+.sc-journey-card--orange { border-top-color: var(--bc-orange); }
+.sc-journey-card--green { border-top-color: var(--bc-green); }
+.sc-journey-card--pink { border-top-color: var(--bc-pink); }
+
+.sc-journey-card--blue:hover { border-color: var(--bc-blue); }
+.sc-journey-card--orange:hover { border-color: var(--bc-orange); }
+.sc-journey-card--green:hover { border-color: var(--bc-green); }
+.sc-journey-card--pink:hover { border-color: var(--bc-pink); }
 
 .sc-journey-card--right {
   grid-column: 2;
@@ -611,8 +698,12 @@
 
 .sc-journey-meta b {
   font-weight: 600;
-  color: var(--purple-accent);
 }
+
+.sc-journey-card--blue .sc-journey-meta b { color: var(--bc-blue); }
+.sc-journey-card--orange .sc-journey-meta b { color: var(--bc-orange); }
+.sc-journey-card--green .sc-journey-meta b { color: var(--bc-green); }
+.sc-journey-card--pink .sc-journey-meta b { color: var(--bc-pink); }
 
 .sc-journey-icon {
   display: inline-flex;
@@ -623,8 +714,12 @@
   margin: 18px 0 14px;
   border: 1px solid var(--border-grid);
   background-color: var(--bg-elevated);
-  color: var(--text-heading);
 }
+
+.sc-journey-card--blue .sc-journey-icon { color: var(--bc-blue); border-color: color-mix(in srgb, var(--bc-blue) 45%, var(--border-grid)); }
+.sc-journey-card--orange .sc-journey-icon { color: var(--bc-orange); border-color: color-mix(in srgb, var(--bc-orange) 45%, var(--border-grid)); }
+.sc-journey-card--green .sc-journey-icon { color: var(--bc-green); border-color: color-mix(in srgb, var(--bc-green) 45%, var(--border-grid)); }
+.sc-journey-card--pink .sc-journey-icon { color: var(--bc-pink); border-color: color-mix(in srgb, var(--bc-pink) 45%, var(--border-grid)); }
 
 .sc-journey-card h3 {
   font-family: var(--font-mono);
@@ -642,7 +737,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Events — Original 3-Column Horizontal Cards Styled in AWS Builder Center
+   Events — 3-Column Horizontal Cards with Mosaic Accents
    -------------------------------------------------------------------------- */
 
 .sc-events-list {
@@ -655,17 +750,18 @@
   display: grid;
   grid-template-columns: 120px minmax(0, 1fr) 210px;
   border: 1px solid var(--border-grid);
+  border-left: 3px solid var(--border-grid);
   background-color: var(--bg-main);
   transition: border-color 150ms ease;
 }
 
-.sc-event-card:hover {
-  border-color: var(--border-default);
-}
+.sc-event-card--orange { border-left-color: var(--bc-orange); }
+.sc-event-card--blue { border-left-color: var(--bc-blue); }
+.sc-event-card--purple { border-left-color: var(--bc-purple); }
 
-.sc-event-card--upcoming {
-  border-left: 3px solid var(--purple-keyword);
-}
+.sc-event-card--orange:hover { border-color: var(--bc-orange); }
+.sc-event-card--blue:hover { border-color: var(--bc-blue); }
+.sc-event-card--purple:hover { border-color: var(--bc-purple); }
 
 .sc-event-date {
   display: flex;
@@ -689,9 +785,13 @@
   margin-top: 6px;
   font-family: var(--font-mono);
   font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--purple-accent);
 }
+
+.sc-event-card--orange .sc-event-date span { color: var(--bc-orange); }
+.sc-event-card--blue .sc-event-date span { color: var(--bc-blue); }
+.sc-event-card--purple .sc-event-date span { color: var(--bc-purple); }
 
 .sc-event-main {
   padding: 22px 24px;
@@ -757,7 +857,7 @@
 .sc-event-actions button:hover,
 .sc-event-actions a:hover {
   background-color: var(--bg-hover);
-  color: var(--purple-accent);
+  color: var(--bc-blue);
 }
 
 .sc-event-actions a.sc-event-link--primary {
@@ -813,17 +913,9 @@
   background-color: var(--bg-elevated);
 }
 
-.sc-manifesto-card--purple {
-  border-top-color: var(--purple-keyword);
-}
-
-.sc-manifesto-card--orange {
-  border-top-color: var(--badge-orange-bg);
-}
-
-.sc-manifesto-card--blue {
-  border-top-color: var(--badge-new-text);
-}
+.sc-manifesto-card--purple { border-top-color: var(--bc-purple); }
+.sc-manifesto-card--orange { border-top-color: var(--bc-orange); }
+.sc-manifesto-card--green { border-top-color: var(--bc-green); }
 
 .sc-manifesto-top {
   display: flex;
@@ -834,9 +926,13 @@
 
 .sc-manifesto-num {
   font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-subtle);
+  font-size: 14px;
+  font-weight: 600;
 }
+
+.sc-manifesto-card--purple .sc-manifesto-num { color: var(--bc-purple); }
+.sc-manifesto-card--orange .sc-manifesto-num { color: var(--bc-orange); }
+.sc-manifesto-card--green .sc-manifesto-num { color: var(--bc-green); }
 
 .sc-manifesto-card h3 {
   font-family: var(--font-mono);
@@ -853,116 +949,103 @@
 }
 
 /* --------------------------------------------------------------------------
-   Team GO — Horizontal Scroll Track Styled in AWS Builder Center
+   Team GO — Restored v1 2-Column Builder Profile Card Grid
    -------------------------------------------------------------------------- */
 
-.sc-team-track {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  padding-bottom: 16px;
-  scroll-snap-type: x mandatory;
+.sc-team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
-.sc-team-card {
-  flex: 0 0 286px;
+.sc-member-card {
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
   border: 1px solid var(--border-grid);
   background-color: var(--bg-main);
-  scroll-snap-align: start;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.sc-team-card:hover {
-  border-color: var(--purple-accent);
+.sc-member-card:hover {
   background-color: var(--bg-elevated);
 }
 
-.sc-team-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--border-grid);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
-}
+.sc-member-card--orange:hover { border-color: var(--bc-orange); }
+.sc-member-card--green:hover { border-color: var(--bc-green); }
+.sc-member-card--blue:hover { border-color: var(--bc-blue); }
+.sc-member-card--purple:hover { border-color: var(--bc-purple); }
+.sc-member-card--pink:hover { border-color: var(--bc-pink); }
 
-.sc-team-photo {
-  height: 230px;
+.sc-member-avatar {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
   overflow: hidden;
-  border-bottom: 1px solid var(--border-grid);
+  border: 1px solid var(--border-grid);
   background-color: var(--bg-active);
 }
 
-.sc-team-photo img {
+.sc-member-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.sc-team-body {
+.sc-member-info {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   flex: 1;
-  padding: 16px;
+  min-width: 0;
 }
 
-.sc-team-body h3 {
-  font-size: 16px;
+.sc-member-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.sc-member-head h3 {
+  font-size: 15px;
   font-weight: 600;
   color: var(--text-heading);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.sc-team-role {
-  margin-top: 4px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--purple-accent);
-}
-
-.sc-team-body p {
-  margin-top: 8px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--text-muted);
-  flex: 1;
-}
-
-.sc-team-link {
+.sc-follow-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  align-self: flex-start;
-  margin-top: 14px;
-  padding: 5px 10px;
-  border: 1px solid var(--border-grid);
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--text-primary);
-  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+  white-space: nowrap;
+  padding: 3px 6px;
+  transition: color 140ms ease, background-color 140ms ease;
 }
 
-.sc-team-link:hover:not(.sc-team-link--muted) {
-  border-color: var(--purple-accent);
-  color: var(--purple-accent);
+.sc-follow-link:hover {
+  color: var(--bc-blue);
   background-color: var(--bg-hover);
 }
 
-.sc-team-link--muted {
+.sc-follow-muted {
+  font-family: var(--font-mono);
+  font-size: 11px;
   color: var(--text-disabled);
-  cursor: default;
+  white-space: nowrap;
 }
 
-.sc-drag-hint {
-  margin-top: 14px;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-subtle);
+.sc-member-work {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-muted);
 }
 
 /* --------------------------------------------------------------------------
@@ -979,12 +1062,18 @@
   padding: clamp(24px, 4vw, 40px);
   background-color: var(--bg-main);
   border-right: 1px solid var(--border-grid);
+  border-top: 2px solid transparent;
   display: flex;
   flex-direction: column;
 }
 
+.sc-panel--certs {
+  border-top-color: var(--bc-blue);
+}
+
 .sc-panel--community {
   border-right: 0;
+  border-top-color: var(--bc-green);
   background-color: var(--bg-elevated);
 }
 
@@ -1028,7 +1117,7 @@
 
 a.sc-cert-item:hover {
   background-color: var(--bg-hover);
-  color: var(--purple-accent);
+  color: var(--bc-blue);
 }
 
 .sc-cert-item--soon {
@@ -1072,16 +1161,19 @@ a.sc-cert-item:hover {
 .sc-panel-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
   margin-top: auto;
   padding-top: 28px;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--text-subtle);
 }
 
+.sc-meta-orange { color: var(--bc-orange); }
+.sc-meta-purple { color: var(--bc-purple); }
+.sc-meta-pink { color: var(--bc-pink); }
+
 /* --------------------------------------------------------------------------
-   FAQ Accordion
+   FAQ Accordion — 5-Color Mosaic Spectrum Indexes
    -------------------------------------------------------------------------- */
 
 .sc-faq-container {
@@ -1105,8 +1197,13 @@ a.sc-cert-item:hover {
 
 .sc-faq-item--open {
   background-color: var(--bg-elevated);
-  border-left-color: var(--purple-keyword);
 }
+
+.sc-faq-item--orange.sc-faq-item--open { border-left-color: var(--bc-orange); }
+.sc-faq-item--green.sc-faq-item--open { border-left-color: var(--bc-green); }
+.sc-faq-item--blue.sc-faq-item--open { border-left-color: var(--bc-blue); }
+.sc-faq-item--purple.sc-faq-item--open { border-left-color: var(--bc-purple); }
+.sc-faq-item--pink.sc-faq-item--open { border-left-color: var(--bc-pink); }
 
 .sc-faq-trigger {
   display: grid;
@@ -1126,8 +1223,14 @@ a.sc-cert-item:hover {
 .sc-faq-index {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--purple-accent);
+  font-weight: 600;
 }
+
+.sc-faq-item--orange .sc-faq-index { color: var(--bc-orange); }
+.sc-faq-item--green .sc-faq-index { color: var(--bc-green); }
+.sc-faq-item--blue .sc-faq-index { color: var(--bc-blue); }
+.sc-faq-item--purple .sc-faq-index { color: var(--bc-purple); }
+.sc-faq-item--pink .sc-faq-index { color: var(--bc-pink); }
 
 .sc-faq-question {
   font-size: 16px;
@@ -1157,13 +1260,18 @@ a.sc-cert-item:hover {
 }
 
 /* --------------------------------------------------------------------------
-   Final CTA — Minimalist Builder Center Surface (No Green Block)
+   Final CTA — Minimalist Card with 3px 5-Color Spectrum Top Border
    -------------------------------------------------------------------------- */
 
 .sc-final-cta {
   padding: clamp(48px, 6vw, 72px) 0;
   border-bottom: 1px solid var(--border-grid);
   background-color: var(--bg-main);
+}
+
+.sc-final-cta-card {
+  border: 1px solid var(--border-grid);
+  background-color: var(--bg-elevated);
 }
 
 .sc-final-cta-inner {
@@ -1173,9 +1281,6 @@ a.sc-cert-item:hover {
   justify-content: space-between;
   gap: 24px;
   padding: clamp(24px, 4vw, 40px);
-  border: 1px solid var(--border-grid);
-  border-left: 3px solid var(--purple-keyword);
-  background-color: var(--bg-elevated);
 }
 
 .sc-final-cta-inner h2 {
@@ -1252,7 +1357,7 @@ a.sc-cert-item:hover {
 }
 
 .sc-footer-col a:hover {
-  color: var(--purple-accent);
+  color: var(--bc-blue);
   text-decoration: underline;
 }
 
@@ -1319,7 +1424,7 @@ a.sc-cert-item:hover {
 }
 
 .sc-modal-code span {
-  color: var(--purple-accent);
+  color: var(--bc-orange);
 }
 
 .sc-modal-body {
@@ -1388,7 +1493,7 @@ a.sc-cert-item:hover {
 
   .sc-nav {
     position: fixed;
-    top: var(--topbar-height);
+    top: calc(var(--topbar-height) + 3px);
     left: 0;
     right: 0;
     flex-direction: column;
@@ -1494,7 +1599,8 @@ a.sc-cert-item:hover {
     margin-top: 0;
   }
 
-  .sc-manifesto-grid {
+  .sc-manifesto-grid,
+  .sc-team-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1522,8 +1628,8 @@ a.sc-cert-item:hover {
   }
 
   .sc-mosaic {
-    width: 18px;
-    height: 23px;
+    width: 20px;
+    height: 20px;
   }
 
   .sc-hero-actions .sc-btn,

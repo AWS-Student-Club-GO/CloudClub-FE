@@ -1,6 +1,6 @@
 /* ==========================================================================
    AWS StudentClub GO — AWS Builder Center (One Theme / Kernel) Design Tokens
-   Reference: https://builder.aws.com/
+   Reference: https://builder.aws.com/ + Official 5x5 Builder Center Mosaic
    ========================================================================== */
 
 :root,
@@ -14,10 +14,10 @@
   /* Core Surfaces */
   --bg-main: #080808;
   --bg-surface: #080808;
-  --bg-elevated: #141414;
+  --bg-elevated: #121212;
   --bg-hover: #1a1a1a;
   --bg-active: #242424;
-  --bg-subtle: #100f0d;
+  --bg-subtle: #0d0d0c;
   --bg-dropdown: #161512;
 
   /* Text Hierarchy */
@@ -29,22 +29,52 @@
   --text-disabled: #6b6b6b;
 
   /* Borders & Hairlines (1px structural grid) */
-  --border-grid: #3b3b3b;
-  --border-default: #6b6b6b;
-  --border-subtle: #242424;
+  --border-grid: #333333;
+  --border-default: #5f5f5f;
+  --border-subtle: #222222;
   --border-interactive: #6f6b63;
 
-  /* Builder Center Purple Spectrum */
+  /* Official 5-Color AWS Builder Center Mosaic Palette */
+  --bc-orange: #ff6200;
+  --bc-orange-deep: #a6360d;
+  --bc-orange-tint: rgba(255, 98, 0, 0.12);
+
+  --bc-green: #6ee750;
+  --bc-green-deep: #3b4400;
+  --bc-green-tint: rgba(110, 231, 80, 0.12);
+
+  --bc-blue: #0578ff;
+  --bc-blue-deep: #013357;
+  --bc-blue-tint: rgba(5, 120, 255, 0.14);
+
+  --bc-purple: #b052ff;
+  --bc-purple-deep: #580e98;
+  --bc-purple-tint: rgba(176, 82, 255, 0.14);
+
+  --bc-pink: #ff4d8b;
+  --bc-pink-deep: #8f0a3e;
+  --bc-pink-tint: rgba(255, 77, 139, 0.13);
+
+  /* Crisp 5-block spectrum strip */
+  --bc-spectrum: linear-gradient(
+    90deg,
+    #ff6200 0% 20%,
+    #6ee750 20% 40%,
+    #0578ff 40% 60%,
+    #b052ff 60% 80%,
+    #ff4d8b 80% 100%
+  );
+
+  /* Legacy / interactive aliases */
   --purple-active-bg: #7900be;
   --purple-active-text: #ffffff;
   --purple-keyword: #b052ff;
   --purple-accent: #ca9aff;
-  --purple-tint: rgba(176, 82, 255, 0.14);
 
   /* High-Contrast Buttons */
   --btn-primary-bg: #ffffff;
   --btn-primary-text: #080808;
-  --btn-primary-hover: #e1e1e1;
+  --btn-primary-hover: #e6e6e6;
 
   --btn-outline-bg: #080808;
   --btn-outline-border: #f5f5f5;
@@ -54,32 +84,22 @@
   --btn-outline-hover-text: #ca9aff;
 
   /* Semantic & Program Badges */
-  --badge-orange-bg: #ff9900;
+  --badge-orange-bg: #ff6200;
   --badge-orange-text: #080808;
-  --badge-grey-bg: #242424;
-  --badge-grey-text: #f9f9f9;
-  --badge-blue-bg: #004ba8;
+  --badge-grey-bg: #222222;
+  --badge-grey-text: #f5f5f5;
+  --badge-blue-bg: #0578ff;
   --badge-blue-text: #ffffff;
-  --badge-green-bg: #2d691f;
-  --badge-green-text: #ffffff;
-  --badge-new-text: #7598ff;
+  --badge-green-bg: #6ee750;
+  --badge-green-text: #080808;
 
-  /* Kernel Spotlight / Promo Accents */
-  --kernel-mint: #00e582;
-  --kernel-mint-soft: #8fffce;
-  --kernel-lime: #6ee750;
-  --kernel-ink: #080808;
-
-  /* Radii & Shadows (Zero-radius brutalist precision) */
+  /* Radii & Shadows (Zero-radius precision) */
   --radius-none: 0px;
   --radius-focus: 2px;
   --shadow-overlay: 0 4px 20px 1px rgba(0, 0, 0, 0.92);
-  --shadow-sticky: 0 4px 8px 1px rgba(0, 0, 0, 0.5);
 
   /* Layout Dimensions */
   --topbar-height: 64px;
-  --sidebar-left-width: 244px;
-  --sidebar-right-width: 344px;
 }
 
 [data-theme='light'] {
@@ -88,10 +108,10 @@
   /* Core Surfaces */
   --bg-main: #ffffff;
   --bg-surface: #ffffff;
-  --bg-elevated: #f9f9f9;
-  --bg-hover: #f5f5f5;
-  --bg-active: #eeedeb;
-  --bg-subtle: #f8f8f7;
+  --bg-elevated: #f9f9f8;
+  --bg-hover: #f3f3f1;
+  --bg-active: #eaeae6;
+  --bg-subtle: #f7f7f5;
   --bg-dropdown: #ffffff;
 
   /* Text Hierarchy */
@@ -103,17 +123,37 @@
   --text-disabled: #b7b7b7;
 
   /* Borders & Hairlines */
-  --border-grid: #e1e1e1;
-  --border-default: #b7b7b7;
+  --border-grid: #e0dfdc;
+  --border-default: #b7b5af;
   --border-subtle: #eeedeb;
   --border-interactive: #909090;
+
+  /* Accessible Light-Mode tones for the 5-Color Mosaic Palette */
+  --bc-orange: #d94e00;
+  --bc-orange-deep: #a6360d;
+  --bc-orange-tint: rgba(255, 98, 0, 0.1);
+
+  --bc-green: #2c8a18;
+  --bc-green-deep: #3b4400;
+  --bc-green-tint: rgba(110, 231, 80, 0.18);
+
+  --bc-blue: #0062d6;
+  --bc-blue-deep: #013357;
+  --bc-blue-tint: rgba(5, 120, 255, 0.1);
+
+  --bc-purple: #7e22ce;
+  --bc-purple-deep: #580e98;
+  --bc-purple-tint: rgba(176, 82, 255, 0.1);
+
+  --bc-pink: #d41c60;
+  --bc-pink-deep: #8f0a3e;
+  --bc-pink-tint: rgba(255, 77, 139, 0.1);
 
   /* Builder Center Purple Spectrum (Light) */
   --purple-active-bg: #ecddff;
   --purple-active-text: #080808;
-  --purple-keyword: #8d1ff5;
+  --purple-keyword: #7e22ce;
   --purple-accent: #7900be;
-  --purple-tint: rgba(121, 0, 190, 0.08);
 
   /* High-Contrast Buttons (Light) */
   --btn-primary-bg: #080808;
@@ -123,18 +163,22 @@
   --btn-outline-bg: #ffffff;
   --btn-outline-border: #242424;
   --btn-outline-text: #080808;
-  --btn-outline-hover-bg: #f9f9f9;
+  --btn-outline-hover-bg: #f5f5f5;
   --btn-outline-hover-border: #7900be;
   --btn-outline-hover-text: #7900be;
 
   /* Semantic & Program Badges (Light) */
+  --badge-orange-bg: #ff6200;
+  --badge-orange-text: #ffffff;
   --badge-grey-bg: #eeedeb;
   --badge-grey-text: #080808;
-  --badge-new-text: #295eff;
+  --badge-blue-bg: #0578ff;
+  --badge-blue-text: #ffffff;
+  --badge-green-bg: #2c8a18;
+  --badge-green-text: #ffffff;
 
   /* Shadows */
   --shadow-overlay: 0 4px 20px 1px rgba(0, 7, 22, 0.14);
-  --shadow-sticky: 0 4px 8px 1px rgba(0, 7, 22, 0.08);
 }
 
 /* ==========================================================================
@@ -203,17 +247,16 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--purple-accent);
+  outline: 2px solid var(--bc-blue);
   outline-offset: 2px;
   border-radius: var(--radius-focus);
 }
 
 ::selection {
-  background: var(--purple-active-bg);
-  color: var(--purple-active-text);
+  background: var(--bc-purple);
+  color: #ffffff;
 }
 
-/* Subtle Builder Center Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;

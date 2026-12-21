@@ -63,6 +63,7 @@ function App() {
   const [theme, setTheme] = useState(getInitialTheme)
   const [menuOpen, setMenuOpen] = useState(false)
   const [eventFilter, setEventFilter] = useState('all')
+  const [teamFilter, setTeamFilter] = useState('all')
   const [activeEvent, setActiveEvent] = useState(null)
   const [openFaq, setOpenFaq] = useState(0)
 
@@ -99,10 +100,19 @@ function App() {
     return EVENTS
   }, [eventFilter])
 
+  const filteredTeam = useMemo(() => {
+    if (teamFilter === 'captains') return TEAM_MEMBERS.filter((m) => m.captain)
+    if (teamFilter === 'org') return TEAM_MEMBERS.filter((m) => !m.captain)
+    return TEAM_MEMBERS
+  }, [teamFilter])
+
   const closeMenu = () => setMenuOpen(false)
 
   return (
     <div className="sc-shell">
+      {/* Crisp 3px 5-color AWS Builder Center mosaic spectrum bar */}
+      <div className="sc-spectrum-bar" aria-hidden="true" />
+
       {/* ====================================================================
           HEADER — Minimalist AWS Builder Center Topbar
          ==================================================================== */}
@@ -175,9 +185,11 @@ function App() {
 
               <h1 className="sc-hero-title">
                 <span className="sc-hero-line">
-                  <span className="sc-keyword">if</span> building:
+                  <span className="sc-keyword">if</span> building<span className="sc-punct">:</span>
                 </span>
-                <span className="sc-hero-line">student_club_go()</span>
+                <span className="sc-hero-line">
+                  student_club_go<span className="sc-fn-parens">()</span>
+                </span>
               </h1>
 
               <p className="sc-hero-lead">
@@ -196,7 +208,11 @@ function App() {
 
               <div className="sc-social-row" aria-label="Redes sociais">
                 {SOCIAL_LINKS.map((social) => (
-                  <ExternalLink key={social.label} className="sc-social-link" href={social.href}>
+                  <ExternalLink
+                    key={social.label}
+                    className={`sc-social-link sc-accent-hover--${social.accent}`}
+                    href={social.href}
+                  >
                     <span>{social.label}</span>
                     <ExternalIcon />
                   </ExternalLink>
@@ -205,8 +221,8 @@ function App() {
 
               <div className="sc-tags" aria-label="Tópicos">
                 {HERO_TOPICS.map((tag) => (
-                  <span className="sc-tag" key={tag}>
-                    {tag}
+                  <span className={`sc-tag sc-tag--${tag.accent}`} key={tag.label}>
+                    {tag.label}
                   </span>
                 ))}
               </div>
@@ -214,8 +230,18 @@ function App() {
 
             <div className="sc-hero-visual">
               <div className="sc-hero-frame">
+                <div className="sc-frame-spectrum" aria-hidden="true" />
                 <div className="sc-hero-frame-bar">
-                  <span>aws_studentclub_go.svg</span>
+                  <span className="sc-frame-filename">
+                    <span className="sc-pixel-dots" aria-hidden="true">
+                      <i style={{ background: '#ff6200' }} />
+                      <i style={{ background: '#6ee750' }} />
+                      <i style={{ background: '#0578ff' }} />
+                      <i style={{ background: '#b052ff' }} />
+                      <i style={{ background: '#ff4d8b' }} />
+                    </span>
+                    aws_studentclub_go.svg
+                  </span>
                   <span className="sc-status-dot">online</span>
                 </div>
                 <div className="sc-hero-frame-body">
@@ -236,7 +262,7 @@ function App() {
         <section className="sc-partners" aria-label="Parceiros e apoiadores">
           <div className="sc-container">
             <div className="sc-partners-head">
-              <span className="sc-kicker">Apoio &amp; Ecossistema</span>
+              <span className="sc-kicker sc-kicker--blue">Apoio &amp; Ecossistema</span>
               <span className="sc-mono-muted">Parceiros da comunidade</span>
             </div>
             <div className="sc-partners-grid">
@@ -260,12 +286,12 @@ function App() {
         </section>
 
         {/* ==================================================================
-            JOURNEY — Original alternating vertical timeline + Builder Center style
+            JOURNEY — Original alternating vertical timeline + 5-color accents
            ================================================================== */}
         <section id="jornada" className="sc-section">
           <div className="sc-container">
             <div className="sc-journey-header">
-              <span className="sc-kicker">A jornada de quem faz</span>
+              <span className="sc-kicker sc-kicker--orange">A jornada de quem faz</span>
               <h2 className="sc-section-title">O que acontece aqui.</h2>
               <p className="sc-section-lead">
                 Você não precisa saber tudo. Só precisa começar.
@@ -279,7 +305,9 @@ function App() {
 
               {JOURNEY_STEPS.map((step, index) => (
                 <article
-                  className={`sc-journey-card ${index % 2 ? 'sc-journey-card--right' : ''}`}
+                  className={`sc-journey-card sc-journey-card--${step.accent} ${
+                    index % 2 ? 'sc-journey-card--right' : ''
+                  }`}
                   key={step.number}
                 >
                   <div className="sc-journey-meta">
@@ -291,7 +319,7 @@ function App() {
                   </div>
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
-                  <span className="sc-tag">{step.tag}</span>
+                  <span className={`sc-tag sc-tag--${step.accent}`}>{step.tag}</span>
                 </article>
               ))}
             </div>
@@ -299,13 +327,13 @@ function App() {
         </section>
 
         {/* ==================================================================
-            EVENTS — Original 3-column horizontal cards + Builder Center style
+            EVENTS — Original 3-column horizontal cards + mosaic color accents
            ================================================================== */}
         <section id="eventos" className="sc-section sc-section--alt">
           <div className="sc-container">
             <div className="sc-split-heading">
               <div>
-                <span className="sc-kicker">Agenda // StudentClub</span>
+                <span className="sc-kicker sc-kicker--green">Agenda // StudentClub</span>
                 <h2 className="sc-section-title">Eventos não são plateia.</h2>
                 <p className="sc-section-subtitle">
                   São pontos de encontro para experimentar, perguntar, errar rápido e sair com novas conexões.
@@ -346,7 +374,7 @@ function App() {
             <div className="sc-events-list">
               {filteredEvents.map((event) => (
                 <article
-                  className={`sc-event-card ${event.status === 'upcoming' ? 'sc-event-card--upcoming' : ''}`}
+                  className={`sc-event-card sc-event-card--${event.accent}`}
                   key={event.id}
                 >
                   <div className="sc-event-date">
@@ -421,7 +449,7 @@ function App() {
         <section id="manifesto" className="sc-section">
           <div className="sc-container">
             <div className="sc-heading-block">
-              <span className="sc-kicker">Escolha seu caminho</span>
+              <span className="sc-kicker sc-kicker--pink">Escolha seu caminho</span>
               <h2 className="sc-section-title">
                 Nós somos <span className="sc-accent-text">a nuvem.</span>
               </h2>
@@ -449,52 +477,82 @@ function App() {
         </section>
 
         {/* ==================================================================
-            TEAM GO
+            TEAM GO — Restored v1 2-Column Builder Center Profile Cards + Filter
            ================================================================== */}
         <section id="time" className="sc-section sc-section--alt">
           <div className="sc-container">
             <div className="sc-split-heading">
               <div>
-                <span className="sc-kicker">Por trás do Club</span>
+                <span className="sc-kicker sc-kicker--purple">Por trás do Club</span>
                 <h2 className="sc-section-title">Time GO.</h2>
                 <p className="sc-section-subtitle">
                   Gente que organiza, comunica, cria, grava, conecta parceiros e mantém a comunidade no ar.
                 </p>
               </div>
-              <span className="sc-mono-muted">{TEAM_MEMBERS.length} organizadores</span>
+
+              <div className="sc-segmented" role="tablist" aria-label="Filtrar time">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={teamFilter === 'all'}
+                  className={teamFilter === 'all' ? 'sc-segmented-btn sc-segmented-btn--active' : 'sc-segmented-btn'}
+                  onClick={() => setTeamFilter('all')}
+                >
+                  Todos ({TEAM_MEMBERS.length})
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={teamFilter === 'captains'}
+                  className={teamFilter === 'captains' ? 'sc-segmented-btn sc-segmented-btn--active' : 'sc-segmented-btn'}
+                  onClick={() => setTeamFilter('captains')}
+                >
+                  Capitania
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={teamFilter === 'org'}
+                  className={teamFilter === 'org' ? 'sc-segmented-btn sc-segmented-btn--active' : 'sc-segmented-btn'}
+                  onClick={() => setTeamFilter('org')}
+                >
+                  Organização
+                </button>
+              </div>
             </div>
 
-            <div className="sc-team-track" aria-label="Integrantes do time GO">
-              {TEAM_MEMBERS.map((member, index) => (
-                <article className="sc-team-card" key={member.name}>
-                  <div className="sc-team-bar">
-                    <span>member_{String(index + 1).padStart(2, '0')}</span>
-                    <span className={`sc-badge ${member.captain ? 'sc-badge--orange' : 'sc-badge--grey'}`}>
-                      {member.captain ? 'Capitania' : member.role}
-                    </span>
-                  </div>
-
-                  <div className="sc-team-photo">
+            <div className="sc-team-grid">
+              {filteredTeam.map((member) => (
+                <article
+                  className={`sc-member-card sc-member-card--${member.accent}`}
+                  key={member.name}
+                >
+                  <div className="sc-member-avatar">
                     <img src={member.img} alt={member.name} loading="lazy" />
                   </div>
-
-                  <div className="sc-team-body">
-                    <h3>{member.name}</h3>
-                    <span className="sc-team-role">{member.role}</span>
-                    <p>{member.work}</p>
-                    {member.linkedin ? (
-                      <ExternalLink className="sc-team-link" href={member.linkedin}>
-                        <span>LinkedIn</span>
-                        <ExternalIcon />
-                      </ExternalLink>
+                  <div className="sc-member-info">
+                    <div className="sc-member-head">
+                      <h3>{member.name}</h3>
+                      {member.linkedin ? (
+                        <ExternalLink className="sc-follow-link" href={member.linkedin}>
+                          + LinkedIn
+                        </ExternalLink>
+                      ) : (
+                        <span className="sc-follow-muted">Em breve</span>
+                      )}
+                    </div>
+                    {member.captain ? (
+                      <span className="sc-badge sc-badge--orange">{member.role}</span>
                     ) : (
-                      <span className="sc-team-link sc-team-link--muted">Perfil em breve</span>
+                      <span className={`sc-badge sc-badge--grey sc-badge--dot sc-badge--dot-${member.accent}`}>
+                        {member.role}
+                      </span>
                     )}
+                    <p className="sc-member-work">{member.work}</p>
                   </div>
                 </article>
               ))}
             </div>
-            <p className="sc-drag-hint">← arraste para conhecer todo o time →</p>
           </div>
         </section>
 
@@ -504,8 +562,8 @@ function App() {
         <section id="certificados" className="sc-section">
           <div className="sc-container">
             <div className="sc-community-grid">
-              <div className="sc-panel">
-                <span className="sc-kicker">Seu histórico na nuvem</span>
+              <div className="sc-panel sc-panel--certs">
+                <span className="sc-kicker sc-kicker--blue">Seu histórico na nuvem</span>
                 <h2 className="sc-panel-title">Certificados dos encontros.</h2>
                 <p className="sc-panel-copy">
                   Participou de uma edição? Encontre e baixe o seu certificado oficial de participação.
@@ -541,7 +599,7 @@ function App() {
               </div>
 
               <div className="sc-panel sc-panel--community">
-                <span className="sc-kicker">Comunidade exclusiva</span>
+                <span className="sc-kicker sc-kicker--green">Comunidade exclusiva</span>
                 <h2 className="sc-panel-title">Entre para o grupo.</h2>
                 <p className="sc-panel-copy">
                   Receba avisos dos próximos encontros, oportunidades, vagas e troque ideia com quem também está construindo na nuvem.
@@ -559,9 +617,9 @@ function App() {
                 </div>
 
                 <div className="sc-panel-meta">
-                  <span>#goias</span>
-                  <span>#student-builders</span>
-                  <span>#aws-community</span>
+                  <span className="sc-meta-orange">#goias</span>
+                  <span className="sc-meta-purple">#student-builders</span>
+                  <span className="sc-meta-pink">#aws-community</span>
                 </div>
               </div>
             </div>
@@ -569,12 +627,12 @@ function App() {
         </section>
 
         {/* ==================================================================
-            FAQ
+            FAQ — 5-Color Mosaic Spectrum Indexes
            ================================================================== */}
         <section id="faq" className="sc-section sc-section--alt">
           <div className="sc-container sc-faq-container">
             <div className="sc-journey-header">
-              <span className="sc-kicker">Sem letras miúdas</span>
+              <span className="sc-kicker sc-kicker--pink">Sem letras miúdas</span>
               <h2 className="sc-section-title">Perguntas frequentes.</h2>
             </div>
 
@@ -583,7 +641,9 @@ function App() {
                 const isOpen = openFaq === index
                 return (
                   <article
-                    className={isOpen ? 'sc-faq-item sc-faq-item--open' : 'sc-faq-item'}
+                    className={`sc-faq-item sc-faq-item--${faq.accent} ${
+                      isOpen ? 'sc-faq-item--open' : ''
+                    }`}
                     key={faq.question}
                   >
                     <button
@@ -610,26 +670,31 @@ function App() {
         </section>
 
         {/* ==================================================================
-            FINAL CTA — Clean Minimalist Builder Center Surface (No Green Block)
+            FINAL CTA — Minimalist Card with 3px 5-Color Spectrum Top Border
            ================================================================== */}
         <section className="sc-final-cta">
-          <div className="sc-container sc-final-cta-inner">
-            <div>
-              <span className="sc-kicker">// proximo_passo</span>
-              <h2>A nuvem é grande. Comece em comunidade.</h2>
-              <p>
-                Acompanhe a agenda do AWS StudentClub GO no Meetup e participe dos próximos encontros presenciais e online.
-              </p>
-            </div>
-            <div className="sc-final-cta-actions">
-              <ExternalLink className="sc-btn sc-btn--primary" href={CLUB_LINKS.meetup}>
-                <span>Quero participar</span>
-                <ExternalIcon />
-              </ExternalLink>
-              <ExternalLink className="sc-btn sc-btn--outline" href={CLUB_LINKS.builderCenter}>
-                <span>AWS Builder Center</span>
-                <ExternalIcon />
-              </ExternalLink>
+          <div className="sc-container">
+            <div className="sc-final-cta-card">
+              <div className="sc-frame-spectrum" aria-hidden="true" />
+              <div className="sc-final-cta-inner">
+                <div>
+                  <span className="sc-kicker sc-kicker--orange">// proximo_passo</span>
+                  <h2>A nuvem é grande. Comece em comunidade.</h2>
+                  <p>
+                    Acompanhe a agenda do AWS StudentClub GO no Meetup e participe dos próximos encontros presenciais e online.
+                  </p>
+                </div>
+                <div className="sc-final-cta-actions">
+                  <ExternalLink className="sc-btn sc-btn--primary" href={CLUB_LINKS.meetup}>
+                    <span>Quero participar</span>
+                    <ExternalIcon />
+                  </ExternalLink>
+                  <ExternalLink className="sc-btn sc-btn--outline" href={CLUB_LINKS.builderCenter}>
+                    <span>AWS Builder Center</span>
+                    <ExternalIcon />
+                  </ExternalLink>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -714,6 +779,7 @@ function App() {
             aria-labelledby="sc-modal-title"
             onMouseDown={(event) => event.stopPropagation()}
           >
+            <div className="sc-frame-spectrum" aria-hidden="true" />
             <div className="sc-modal-bar">
               <span className="sc-modal-code">
                 event_details(<span>{String(activeEvent.id).padStart(2, '0')}</span>)

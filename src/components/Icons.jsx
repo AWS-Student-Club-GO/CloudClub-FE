@@ -1,32 +1,23 @@
 /* Minimalist 1.5px-stroke Cloudscape / AWS Builder Center icon primitives */
 
 export function BuilderMosaicIcon({ className = '' }) {
-  // Signature AWS Builder Center 4x5 colorful pixel mosaic block
-  const cells = [
-    // row 0
-    ['#ff9900', '#00e582', '#295eff', '#b052ff'],
-    // row 1
-    ['#2d691f', '#00c48c', '#7900be', '#e02496'],
-    // row 2
-    ['#00e582', '#00b8d9', '#b052ff', '#ff2d78'],
-    // row 3
-    ['#6ee750', '#0073bb', '#7900be', '#e02496'],
-    // row 4
-    ['#00b8d9', '#295eff', '#9227f5', '#ff5733'],
-  ]
+  // Official 5x5 AWS Builder Center mosaic checkerboard palette
+  const evenRow = ['#a6360d', '#6ee750', '#013357', '#b052ff', '#8f0a3e']
+  const oddRow = ['#ff6200', '#3b4400', '#0578ff', '#580e98', '#ff4d8b']
+  const cells = [evenRow, oddRow, evenRow, oddRow, evenRow]
 
   return (
     <svg
       className={className}
-      width="24"
-      height="30"
-      viewBox="0 0 24 30"
+      width="25"
+      height="25"
+      viewBox="0 0 25 25"
       fill="none"
       aria-hidden="true"
     >
       {cells.map((row, r) =>
         row.map((fill, c) => (
-          <rect key={`${r}-${c}`} x={c * 6} y={r * 6} width="6" height="6" fill={fill} />
+          <rect key={`${r}-${c}`} x={c * 5} y={r * 5} width="5" height="5" fill={fill} />
         )),
       )}
     </svg>
