@@ -35,9 +35,9 @@ const events = [
     title: 'AWS Student Club GO #3 | Talks, Coffee Break e Sorteios',
     location: 'Hub Goiás — Goiânia, GO',
     time: '14h às 18h · Presencial',
-    price: 'Evento gratuito (Vagas Limitadas)',
+    price: 'Evento encerrado',
     link: 'https://www.sympla.com.br/evento/aws-student-club-go-3-talks-coffee-break-e-sorteios/3558014',
-    description: 'O Student Club GO está de volta com mais um encontro presencial em Goiânia. Uma tarde de talks com profissionais que atuam em grandes polos de tecnologia, seguida de coffee break e sorteios. Programação: 14h abertura, 14h15 talk com Arthur representando o PagBank e o CEIA, 15h50 nossa segunda talk, 17h20 encerramento e sorteios (presencial), 17h30 coffee break e networking, 18h fim. Para estudantes e profissionais em início de carreira — não é necessário conhecimento prévio.',
+    description: 'Nosso terceiro encontro presencial em Goiânia: uma tarde de talks com profissionais que atuam em grandes polos de tecnologia, com participação de Arthur representando o PagBank e o CEIA, seguida de sorteios, coffee break e muito networking entre estudantes e profissionais em início de carreira.',
     accent: 'yellow',
   },
   {
@@ -287,7 +287,7 @@ function App() {
             </h1>
 
             <div className="hero-actions">
-              <a className="button button--primary" href="#eventos">VER PRÓXIMOS EVENTOS <span>→</span></a>
+              <a className="button button--primary" href="#eventos">VER NOSSOS EVENTOS <span>→</span></a>
               <a className="button button--secondary" href="#jornada">CONHECER O CLUB <span>↓</span></a>
             </div>
 
