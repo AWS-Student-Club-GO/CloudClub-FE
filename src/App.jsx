@@ -7,7 +7,6 @@ import aluraLogo from './assets/Alura.webp'
 import cloudClubLogo from './assets/CloudClub_Purple.png'
 import fiapLogo from './assets/Fiap-logo-novo-removebg-preview.png'
 import rocketseatLogo from './assets/RocketSeat.png'
-import ricardoImg from './assets/ricardo.png'
 import mariaImg from './assets/Maria.png'
 import lucasImg from './assets/Lucas.jpg'
 import allinnyImg from './assets/Allinny.jpg'
@@ -105,14 +104,12 @@ const journey = [
 ]
 
 const team = [
-  { name: 'Ricardo Neres', role: 'Capitão / Líder', work: 'CEO e DevOps @ Ya3', img: ricardoImg, linkedin: 'https://www.linkedin.com/in/9neres/', captain: true },
-  { name: 'Maria Paula', role: 'Capitã / Líder', work: 'Cybersegurança @ AIC Soluções', img: mariaImg, linkedin: 'https://www.linkedin.com/in/mariapaulacr', captain: true },
+  { name: 'Lucas Teófilo', role: 'Capitão / Líder', work: 'Desenvolvedor @ IndiceMor', img: lucasImg, linkedin: 'https://www.linkedin.com/in/lucas-teófilo-monteiro-finotti-941bb0197', captain: true },
+  { name: 'Janine', role: 'Capitã / Líder', work: 'Engenheira de Software', img: janineImg, linkedin: 'https://www.linkedin.com/in/janine-ferreira-leal-b95339265', captain: true },
+  { name: 'Maria Paula', role: 'Co-líder', work: 'Cybersegurança @ AIC Soluções', img: mariaImg, linkedin: 'https://www.linkedin.com/in/mariapaulacr' },
   { name: 'Pedro Cardoso', role: 'Desenvolvimento', work: 'Engenheiro de Software @ Decisão Sistemas', img: 'https://github.com/Printf-PedroCardoso.png', linkedin: 'https://www.linkedin.com/in/printf-pedro-c/' },
-  { name: 'Jéssica Canuto', role: 'Marketing', work: 'Analista de Suporte @ JM SISTEMAS,BPO & AUDITORIAS', img: 'https://avatars.githubusercontent.com/u/108158611?v=4', linkedin: 'https://www.linkedin.com/in/j%C3%A9ssica-canuto-637a7a263/' },
-  { name: 'Lucas Téofilo', role: 'Vice-líder', work: 'Desenvolvedor @ IndiceMor', img: lucasImg, linkedin: 'https://www.linkedin.com/in/lucas-teófilo-monteiro-finotti-941bb0197' },
   { name: 'Allinny', role: 'Planejamento', work: 'Engenheira de Software', img: allinnyImg, linkedin: 'https://www.linkedin.com/in/alinny-gomes-damascena-070871332' },
   { name: 'Marco', role: 'Áudio e vídeo', work: 'Engenheiro de Software', img: marcoImg, linkedin: 'https://www.linkedin.com/in/marco-antonio-oliveira-cavaco-9b3b24325' },
-  { name: 'Janine', role: 'Vice-líder', work: 'Engenheira de Software', img: janineImg, linkedin: 'https://www.linkedin.com/in/janine-ferreira-leal-b95339265' },
   { name: 'João Silva', role: 'Áudio e vídeo', work: 'Software Engineer', img: joaoImg, linkedin: 'https://www.linkedin.com/in/joaoplssilva' },
   { name: 'Júlia Almeida', role: 'Design', work: 'Engenheira de Software', img: juliaImg },
 ]
